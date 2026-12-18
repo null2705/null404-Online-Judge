@@ -99,10 +99,7 @@ COPY . /root/voj
 RUN $M2_HOME/bin/mvn package -DskipTests -Drevision=${VOJ_VERSION} -f voj/web/pom.xml && \
     mkdir -p /opt/voj && \
     cp voj/web/target/hweb.jar /opt/voj/hweb.jar && \
-    cp voj/sql/demo.sql voj/docker/web/start-web.sh /opt/voj/ && \
-    /etc/init.d/mariadb start && \
-    mysql voj < voj/sql/schema.sql && \
-    mysql voj < voj/sql/seed.sql
+    cp voj/sql/demo.sql voj/docker/web/start-web.sh /opt/voj/
 
 # Expose Ports
 EXPOSE 3306
