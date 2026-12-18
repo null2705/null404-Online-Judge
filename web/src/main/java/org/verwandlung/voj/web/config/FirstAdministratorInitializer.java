@@ -56,6 +56,22 @@ public class FirstAdministratorInitializer implements ApplicationRunner {
           credentials[1]);
       System.out.flush();
     }
+    // A temporary runtime environment variable lets the deployment owner recover the
+    // existing root account. Never print the supplied password; remove the variable after
+    // the successful deployment so it is not applied again on later restarts.
+    String resetPassword = System.getenv("VOJ_ADMIN_RESET_PASSWORD");
+    if (resetPassword != null && !resetPassword.isBlank()) {
+      if (userService.resetRootAdministratorPassword(resetPassword)) {
+        System.out.println(
+            "The root administrator password was reset. Remove VOJ_ADMIN_RESET_PASSWORD"
+                + " from the service environment now.");
+      } else {
+        LOGGER.error(
+            "VOJ_ADMIN_RESET_PASSWORD was supplied, but the root administrator could not be"
+                + " reset. Check that the password is 6 to 64 characters and root is an"
+                + " administrator.");
+      }
+    }
     if (userService.isDemoAdministratorLeft()) {
       LOGGER.warn(
           "The administrator root has the password root of the sample data (sql/demo.sql), which"
