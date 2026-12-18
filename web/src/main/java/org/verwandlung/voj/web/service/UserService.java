@@ -522,6 +522,26 @@ public class UserService {
         && isPasswordCorrect("root", user.getPassword());
   }
 
+  /**
+   * Resets the password of the existing root administrator when explicitly requested by the
+   * deployment operator. The account must already belong to the administrators group.
+   *
+   * @param password - the new plain-text password
+   * @return whether the root administrator password was updated
+   */
+  public boolean resetRootAdministratorPassword(String password) {
+    if (!isPasswordLegal(password)) {
+      return false;
+    }
+    User user = userMapper.getUserUsingUsername("root");
+    if (user == null
+        || user.getUserGroup() == null
+        || !"administrators".equals(user.getUserGroup().getUserGroupSlug())) {
+      return false;
+    }
+    return userMapper.updatePassword(user.getUid(), passwordEncoder.encode(password)) > 0;
+  }
+
   /** What {@link #provisionJudgerAccount} did. */
   public enum JudgerAccountProvision {
     /** The account was created. */
