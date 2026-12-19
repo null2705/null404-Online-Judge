@@ -1,4 +1,4 @@
-![Verwandlung Online Judge](https://raw.githubusercontent.com/hzxie/voj/refs/heads/master/web/src/main/resources/static/assets/img/logo.svg)
+![Null404 Online Judge](https://raw.githubusercontent.com/hzxie/voj/refs/heads/master/web/src/main/resources/static/assets/img/logo.svg)
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/SxfxeEFFqyS3JM5ftpk7cK/DNyawsGdEXznk4GzmBs8dx/tree/master.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/circleci/SxfxeEFFqyS3JM5ftpk7cK/DNyawsGdEXznk4GzmBs8dx/tree/master)
 [![Build status](https://ci.appveyor.com/api/projects/status/j62ns9p8whttittm?svg=true)](https://ci.appveyor.com/project/hzxie/voj)
@@ -12,7 +12,7 @@
 
 ## Introduction
 
-Verwandlung Online Judge is a self-hostable, open-source online judge for
+Null404 Online Judge is a self-hostable, open-source online judge for
 competitive programming. It presents algorithmic problems, accepts submissions in
 multiple languages, then compiles, runs and evaluates them against predefined test
 cases, reporting correctness, run time and memory usage.
@@ -39,7 +39,7 @@ It is built on [Spring Boot](https://spring.io/projects/spring-boot) with the
 
 ### Architecture
 
-Verwandlung has two components, the **web application** and one or more
+Null404 has two components, the **web application** and one or more
 **judgers**, sharing the database and communicating over ActiveMQ:
 
 ![Software Architecture](https://www.infinitescript.com/projects/Verwandlung/Software-Architecture.webp)
