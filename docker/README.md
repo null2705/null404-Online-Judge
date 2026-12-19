@@ -104,6 +104,7 @@ URL, or to move behind a reverse proxy. The most common variables:
 | `VOJ_JMS_BROKER_EMBEDDED` | web | `true` | Host the broker in the web process |
 | `VOJ_JUDGER_API_TOKEN` | web, judger | none (the web container generates one) | Shared test-data download secret, at least 16 characters (**must match** on both) |
 | `VOJ_JUDGER_USERNAME` / `VOJ_JUDGER_PASSWORD` | web, judger | `judger` / none (the web container generates one) | The account the judgers sign in as; the web app makes it a judger account with this password on every start (**must match** on both) |
+| `VOJ_ADMIN_USERNAME` / `VOJ_ADMIN_PASSWORD` | web | unset | Create the named administrator, or synchronize the password if that username is already an administrator; remove both after confirming login |
 | `VOJ_DEMO` | web | `0` | `1` loads the sample data on the first start (passwords = usernames) |
 | `VOJ_BASE_URL` | web | `http://localhost:8080/voj` | Public root used in e-mails/links |
 | `VOJ_CONTEXT_PATH` | web | `/voj` | Servlet context path (set `/` to serve at root) |
@@ -118,7 +119,13 @@ to the externally visible URL so generated links, e-mails and assets are correct
 There is no default account or token to guess. On its first start the web
 container creates an administrator with a random password and prints it once
 in the container log (`docker logs hweb`, or `docker compose logs web`), not
-in the log files of the web app. Without `VOJ_JUDGER_API_TOKEN` and
+in the log files of the web app. Alternatively, set both `VOJ_ADMIN_USERNAME`
+and `VOJ_ADMIN_PASSWORD` to create a named administrator (or set the password
+of an existing administrator with that username). Usernames must be 6–16
+characters, start with a letter, and contain only letters, digits or underscores;
+passwords must be 6–64 characters. The configured account is never printed with
+its password. Remove both variables after confirming that you can sign in; while
+they remain set, its password is synchronized on every web start. Without `VOJ_JUDGER_API_TOKEN` and
 `VOJ_JUDGER_PASSWORD`, it also generates the judger token and the password of
 the judgers' account, prints them once and keeps them in the database volume;
 `docker-compose.yml` instead requires both in `.env`, since it starts the judger
