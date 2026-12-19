@@ -48,6 +48,7 @@ public class FirstAdministratorInitializer implements ApplicationRunner {
     String[] credentials = null;
     boolean adminEnvironmentConfigured = adminUsername != null || adminPassword != null;
     if (adminEnvironmentConfigured) {
+      boolean adminProvisionSuccessful = false;
       if (adminUsername == null
           || adminUsername.isBlank()
           || adminPassword == null
@@ -61,6 +62,7 @@ public class FirstAdministratorInitializer implements ApplicationRunner {
         if (provision == UserService.AdministratorAccountProvision.CREATED
             || provision == UserService.AdministratorAccountProvision.PASSWORD_SET
             || provision == UserService.AdministratorAccountProvision.UNCHANGED) {
+          adminProvisionSuccessful = true;
           LOGGER.info(
               "The configured administrator account '{}' is {}. Remove VOJ_ADMIN_USERNAME and "
                   + "VOJ_ADMIN_PASSWORD from the service environment after confirming login.",
@@ -76,16 +78,7 @@ public class FirstAdministratorInitializer implements ApplicationRunner {
               provision);
         }
       }
-      if (adminUsername == null
-          || adminUsername.isBlank()
-          || adminPassword == null
-          || adminPassword.isBlank()
-          || userService.provisionAdministratorAccount(adminUsername, adminPassword)
-              == UserService.AdministratorAccountProvision.USERNAME_ILLEGAL
-          || userService.provisionAdministratorAccount(adminUsername, adminPassword)
-              == UserService.AdministratorAccountProvision.PASSWORD_ILLEGAL
-          || userService.provisionAdministratorAccount(adminUsername, adminPassword)
-              == UserService.AdministratorAccountProvision.NOT_AN_ADMINISTRATOR) {
+      if (!adminProvisionSuccessful) {
         credentials = userService.createFirstAdministratorIfNone();
       }
     } else {
