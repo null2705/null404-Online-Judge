@@ -1,4 +1,4 @@
-/* Verwandlung Online Judge - A cross-platform judge online system
+/* Null404 Online Judge - A cross-platform judge online system
  * Copyright (C) 2014-2026 Haozhe Xie <root@haozhexie.com>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ import org.verwandlung.hvoj.judger.core.Dispatcher;
 import org.verwandlung.hvoj.judger.core.SandboxAccountLock;
 
 /**
- * The application entry point of the Verwandlung Online Judge judger.
+ * The application entry point of the Null404 Online Judge judger.
  *
  * <p>The judger is a non-web Spring Boot application that, once started, takes the pending
  * submissions from the database and judges them on a thread of its own, which keeps the JVM
@@ -54,11 +54,11 @@ import org.verwandlung.hvoj.judger.core.SandboxAccountLock;
 public class VojJudgerApplication {
   /** The application entry point. */
   public static void main(String[] args) {
-    LOGGER.info("Starting Verwandlung Online Judge Judger...");
+    LOGGER.info("Starting Null404 Online Judge Judger...");
     new SpringApplicationBuilder(VojJudgerApplication.class)
         .web(WebApplicationType.NONE)
         .run(args);
-    LOGGER.info("Verwandlung Online Judge Judger started.");
+    LOGGER.info("Null404 Online Judge Judger started.");
   }
 
   /**
