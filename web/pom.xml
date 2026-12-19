@@ -10,7 +10,7 @@
 
 	<artifactId>hweb</artifactId>
 	<packaging>jar</packaging>
-	<name>Verwandlung Online Judge WebApp</name>
+	<name>Null404 Online Judge WebApp</name>
 
 	<dependencies>
 		<!-- Spring MVC (Boot swaps Logback for Log4j2 below). -->
