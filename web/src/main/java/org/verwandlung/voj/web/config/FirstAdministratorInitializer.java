@@ -43,7 +43,54 @@ public class FirstAdministratorInitializer implements ApplicationRunner {
    */
   @Override
   public void run(ApplicationArguments args) {
-    String[] credentials = userService.createFirstAdministratorIfNone();
+    String adminUsername = System.getenv("VOJ_ADMIN_USERNAME");
+    String adminPassword = System.getenv("VOJ_ADMIN_PASSWORD");
+    String[] credentials = null;
+    boolean adminEnvironmentConfigured = adminUsername != null || adminPassword != null;
+    if (adminEnvironmentConfigured) {
+      if (adminUsername == null
+          || adminUsername.isBlank()
+          || adminPassword == null
+          || adminPassword.isBlank()) {
+        LOGGER.error(
+            "VOJ_ADMIN_USERNAME and VOJ_ADMIN_PASSWORD must both be set and non-empty. "
+                + "A randomly generated first administrator will be used if none exists.");
+      } else {
+        UserService.AdministratorAccountProvision provision =
+            userService.provisionAdministratorAccount(adminUsername, adminPassword);
+        if (provision == UserService.AdministratorAccountProvision.CREATED
+            || provision == UserService.AdministratorAccountProvision.PASSWORD_SET
+            || provision == UserService.AdministratorAccountProvision.UNCHANGED) {
+          LOGGER.info(
+              "The configured administrator account '{}' is {}. Remove VOJ_ADMIN_USERNAME and "
+                  + "VOJ_ADMIN_PASSWORD from the service environment after confirming login.",
+              adminUsername,
+              provision.name().toLowerCase().replace('_', ' '));
+        } else {
+          LOGGER.error(
+              "Could not provision the configured administrator account '{}': {}. "
+                  + "Check the username (6-16 characters, starts with a letter, then letters, "
+                  + "digits or underscores) and password (6-64 characters), and make sure the "
+                  + "username is not already used by a non-administrator.",
+              adminUsername,
+              provision);
+        }
+      }
+      if (adminUsername == null
+          || adminUsername.isBlank()
+          || adminPassword == null
+          || adminPassword.isBlank()
+          || userService.provisionAdministratorAccount(adminUsername, adminPassword)
+              == UserService.AdministratorAccountProvision.USERNAME_ILLEGAL
+          || userService.provisionAdministratorAccount(adminUsername, adminPassword)
+              == UserService.AdministratorAccountProvision.PASSWORD_ILLEGAL
+          || userService.provisionAdministratorAccount(adminUsername, adminPassword)
+              == UserService.AdministratorAccountProvision.NOT_AN_ADMINISTRATOR) {
+        credentials = userService.createFirstAdministratorIfNone();
+      }
+    } else {
+      credentials = userService.createFirstAdministratorIfNone();
+    }
     if (credentials != null) {
       LOGGER.warn(
           "No administrator existed, so one was created: {}. Its password is on the standard"
