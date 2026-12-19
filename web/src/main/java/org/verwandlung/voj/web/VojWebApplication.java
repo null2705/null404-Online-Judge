@@ -1,4 +1,4 @@
-/* Verwandlung Online Judge - A cross-platform judge online system
+/* Null404 Online Judge - A cross-platform judge online system
  * Copyright (C) 2014-2026 Haozhe Xie <root@haozhexie.com>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
- * The entry point of the web application of Verwandlung Online Judge.
+ * The entry point of the web application of Null404 Online Judge.
  *
  * <p>The application is packaged as a self-contained executable JAR and runs standalone via {@code
  * java -jar hweb.jar} with embedded Tomcat. It runs scheduled jobs, such as
