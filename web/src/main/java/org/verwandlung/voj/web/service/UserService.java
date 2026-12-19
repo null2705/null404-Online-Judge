@@ -542,6 +542,68 @@ public class UserService {
     return userMapper.updatePassword(user.getUid(), passwordEncoder.encode(password)) > 0;
   }
 
+  /** What {@link #provisionAdministratorAccount} did. */
+  public enum AdministratorAccountProvision {
+    /** The administrator account was created. */
+    CREATED,
+    /** The existing administrator's password was set. */
+    PASSWORD_SET,
+    /** The administrator already had the configured password. */
+    UNCHANGED,
+    /** A user with that username exists but is not an administrator. */
+    NOT_AN_ADMINISTRATOR,
+    /** The configured username does not meet the username rules. */
+    USERNAME_ILLEGAL,
+    /** The configured password does not meet the password rules. */
+    PASSWORD_ILLEGAL
+  }
+
+  /**
+   * Creates or configures the administrator named by the deployment environment. An existing
+   * administrator with that username has its password synchronized; an existing non-administrator
+   * is never promoted. Remove the environment variables after the first successful deployment
+   * unless synchronizing the password on every restart is intentional.
+   *
+   * @param username - the configured administrator username
+   * @param password - the configured plain-text password
+   * @return what was done
+   */
+  public AdministratorAccountProvision provisionAdministratorAccount(
+      String username, String password) {
+    if (username == null || !username.matches("^[A-Za-z][A-Za-z0-9_]{5,15}$")) {
+      return AdministratorAccountProvision.USERNAME_ILLEGAL;
+    }
+    if (password == null || !isPasswordLegal(password)) {
+      return AdministratorAccountProvision.PASSWORD_ILLEGAL;
+    }
+
+    User user = userMapper.getUserUsingUsername(username);
+    if (user == null) {
+      UserGroup administrators = userGroupMapper.getUserGroupUsingSlug("administrators");
+      Language language = languageMapper.getAllLanguages().get(0);
+      user =
+          new User(
+              username,
+              passwordEncoder.encode(password),
+              username + "@localhost.invalid",
+              administrators,
+              language);
+      userMapper.createUser(user);
+      createUserMeta(user);
+      return AdministratorAccountProvision.CREATED;
+    }
+
+    if (user.getUserGroup() == null
+        || !"administrators".equals(user.getUserGroup().getUserGroupSlug())) {
+      return AdministratorAccountProvision.NOT_AN_ADMINISTRATOR;
+    }
+    if (isPasswordCorrect(password, user.getPassword())) {
+      return AdministratorAccountProvision.UNCHANGED;
+    }
+    userMapper.updatePassword(user.getUid(), passwordEncoder.encode(password));
+    return AdministratorAccountProvision.PASSWORD_SET;
+  }
+
   /** What {@link #provisionJudgerAccount} did. */
   public enum JudgerAccountProvision {
     /** The account was created. */
