@@ -1,4 +1,4 @@
-# Docker for Verwandlung Online Judge
+# Docker for Null404 Online Judge
 
 The images are built from the **repository root** as the build context (the
 Dockerfiles `COPY` in the source tree, they no longer clone from GitHub).
