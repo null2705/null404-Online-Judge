@@ -116,10 +116,11 @@ to the externally visible URL so generated links, e-mails and assets are correct
 
 ### First start
 
-There is no default account or token to guess. On its first start the web
-container creates an administrator with a random password and prints it once
-in the container log (`docker logs hweb`, or `docker compose logs web`), not
-in the log files of the web app. Alternatively, set both `VOJ_ADMIN_USERNAME`
+There is no default account or token to guess. Without the administrator
+variables below, the web container creates an administrator with a random
+password on its first start and prints it once in the container log
+(`docker logs hweb`, or `docker compose logs web`), not in the web app's log
+files. Alternatively, set both `VOJ_ADMIN_USERNAME`
 and `VOJ_ADMIN_PASSWORD` to create a named administrator (or set the password
 of an existing administrator with that username). Usernames must be 6–16
 characters, start with a letter, and contain only letters, digits or underscores;
