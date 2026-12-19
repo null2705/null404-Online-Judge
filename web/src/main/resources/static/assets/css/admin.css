@@ -1,5 +1,5 @@
 /*!
- * Verwandlung Online Judge - administration back-office UI.
+ * HÙNG VƯƠNG ONLINE JUDGE - administration back-office UI.
  * Admin-only chrome + components, pixel-aligned to the design (Admin.dc.html).
  * Builds on the shared theme tokens in app.css (--bg, --line, --accent, ...);
  * only loaded by layouts/admin.html, so the public bundle stays lean.

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
 		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.DiscussionReplyVoteMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.DiscussionReplyVoteMapper">
 	<!-- Methods -->
 	<!-- The up/down votes of each reply, and the one a user cast (report rows are not votes). -->
 	<select id="getVoteStatisticsOfReplies"
@@ -81,7 +81,7 @@
 		WHERE discussion_reply_id = #{discussionReplyId} AND vote_type = 2
 	</delete>
 	<insert id="castVote"
-		parameterType="org.verwandlung.voj.web.model.DiscussionReplyVote">
+		parameterType="org.verwandlung.hweb.model.DiscussionReplyVote">
 		INSERT INTO voj_discussion_reply_votes(discussion_reply_id, voter_uid, vote_type)
 		VALUES (#{discussionReplyId}, #{voterUid}, #{voteType})
 		ON DUPLICATE KEY UPDATE vote_time = CURRENT_TIMESTAMP

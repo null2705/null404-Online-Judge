@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -38,15 +38,15 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.messenger.ApplicationEventListener;
-import org.verwandlung.voj.web.model.PublicationStatus;
-import org.verwandlung.voj.web.model.Submission;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.service.SubmissionService;
-import org.verwandlung.voj.web.util.HttpSessionParser;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.messenger.ApplicationEventListener;
+import org.verwandlung.hweb.model.PublicationStatus;
+import org.verwandlung.hweb.model.Submission;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.service.SubmissionService;
+import org.verwandlung.hweb.util.HttpSessionParser;
 
 /**
  * Loads/displays information related to submissions.

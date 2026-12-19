@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import static org.mockito.Mockito.when;
 
@@ -29,9 +29,9 @@ import org.mockito.quality.Strictness;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.judger.mapper.UserMapper;
-import org.verwandlung.voj.judger.model.User;
-import org.verwandlung.voj.judger.model.UserGroup;
+import org.verwandlung.hvoj.judger.mapper.UserMapper;
+import org.verwandlung.hvoj.judger.model.User;
+import org.verwandlung.hvoj.judger.model.UserGroup;
 
 /**
  * Test class for JudgerAccount.
@@ -50,11 +50,11 @@ public class JudgerAccountTest {
   public void testAuthenticate() {
     User judger =
         new User(
-            "judger", "{bcrypt}stored-hash", "judger@voj.org", new UserGroup(4, "judgers", "J"));
+            "judger", "{bcrypt}stored-hash", "judger@hvoj.org", new UserGroup(4, "judgers", "J"));
     judger.setUid(1234);
     User user =
         new User(
-            "user", "{bcrypt}stored-hash", "user@voj.org", new UserGroup(2, "users", "U"));
+            "user", "{bcrypt}stored-hash", "user@hvoj.org", new UserGroup(2, "users", "U"));
     when(userMapper.getUserUsingUsername("judger")).thenReturn(judger);
     when(userMapper.getUserUsingUsername("user")).thenReturn(user);
     when(passwordEncoder.matches("secret", "{bcrypt}stored-hash")).thenReturn(true);

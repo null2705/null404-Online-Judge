@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.config;
+package org.verwandlung.hweb.config;
 
 import java.util.Collections;
 import java.util.Properties;
@@ -31,7 +31,7 @@ import org.springframework.core.io.ClassPathResource;
 
 /**
  * The persistence layer configuration. Replaces the Druid data source definition in the original
- * dispatcher-servlet.xml, and exposes voj.properties as a Spring Bean, so that JSPs can read
+ * dispatcher-servlet.xml, and exposes hvoj.properties as a Spring Bean, so that JSPs can read
  * information such as the build version number and CDN address via {@code
  * @propertyConfigurer.getProperty('...')}.
  *
@@ -79,7 +79,7 @@ public class PersistenceConfig {
   }
 
   /**
-   * Exposes voj.properties (plus the build-time version.properties) as a {@link
+   * Exposes hvoj.properties (plus the build-time version.properties) as a {@link
    * java.util.Properties} Bean named {@code propertyConfigurer}, so that the SpEL expression {@code
    * @propertyConfigurer.getProperty('...')} in JSPs remains usable. version.properties carries
    * build.version / product.version, filled in by Maven resource filtering at build time.
@@ -93,7 +93,7 @@ public class PersistenceConfig {
   public Properties propertyConfigurer(Environment environment) throws Exception {
     PropertiesFactoryBean propertiesFactoryBean = new PropertiesFactoryBean();
     propertiesFactoryBean.setLocations(
-        new ClassPathResource("voj.properties"), new ClassPathResource("version.properties"));
+        new ClassPathResource("hvoj.properties"), new ClassPathResource("version.properties"));
     propertiesFactoryBean.afterPropertiesSet();
     Properties raw = propertiesFactoryBean.getObject();
 

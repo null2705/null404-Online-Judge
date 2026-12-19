@@ -8,7 +8,7 @@ REM Launches the self-contained Spring Boot executable JAR. It is a headless
 REM (non-web) application that listens on ActiveMQ for submissions and judges
 REM them, so it expects MySQL and ActiveMQ to be reachable. Deployment config is
 REM read from VOJ_* environment variables at runtime (see
-REM judger\src\main\resources\voj.properties); the preflight and the launched jar
+REM judger\src\main\resources\hvoj.properties); the preflight and the launched jar
 REM honour the same ones.
 REM
 REM Build it first with scripts\build-jars.bat.
@@ -59,7 +59,7 @@ if not defined JAVA_BIN (
   popd & exit /b 1
 )
 
-set "JAR=%PROJECT_ROOT%\judger\target\voj.judger.jar"
+set "JAR=%PROJECT_ROOT%\judger\target\hvoj.judger.jar"
 if not exist "%JAR%" (
   echo ERROR: %JAR% not found. Build it first: scripts\build-jars.bat judger 1>&2
   popd & exit /b 1
@@ -72,7 +72,7 @@ if not "%SKIP_PREFLIGHT%"=="1" (
 echo ==^> Java:
 "%JAVA_BIN%" -version
 
-echo ==^> Starting voj.judger ...
+echo ==^> Starting hvoj.judger ...
 REM --enable-native-access grants the JNI runner native access; without it the JDK
 REM 24+ prints a restricted-method warning and a future JDK will block JNI outright.
 "%JAVA_BIN%" --enable-native-access=ALL-UNNAMED %JAVA_OPTS% -jar "%JAR%" %*

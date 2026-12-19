@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.mapper;
+package org.verwandlung.hweb.mapper;
 
 import java.util.Date;
 import java.util.List;
@@ -27,8 +27,8 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.model.BulletinBoardMessage;
-import org.verwandlung.voj.web.model.PublicationStatus;
+import org.verwandlung.hweb.model.BulletinBoardMessage;
+import org.verwandlung.hweb.model.PublicationStatus;
 
 /**
  * The test class for BulletinBoardMessageMapper.

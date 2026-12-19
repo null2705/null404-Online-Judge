@@ -2,16 +2,16 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.UserMetaMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.UserMetaMapper">
 	<!-- ResultMap -->
-	<resultMap id="UserMetaResultMap" type="org.verwandlung.voj.web.model.UserMeta">
+	<resultMap id="UserMetaResultMap" type="org.verwandlung.hweb.model.UserMeta">
 		<id property="metaId" column="meta_id" />
 		<result property="metaKey" column="meta_key" />
 		<result property="metaValue" column="meta_value" />
 		<association property="user" 
-			javaType="org.verwandlung.voj.web.model.User" 
+			javaType="org.verwandlung.hweb.model.User" 
 			column="uid"
-			select="org.verwandlung.voj.web.mapper.UserMapper.getUserUsingUid" />
+			select="org.verwandlung.hweb.mapper.UserMapper.getUserUsingUid" />
 	</resultMap>
 	
 	<!-- Methods -->
@@ -24,7 +24,7 @@
 		AND meta_value &gt;= #{startTime} AND meta_value &lt;= #{endTime}
 	</select>
 	<select id="getUserMetaUsingUser" 
-		parameterType="org.verwandlung.voj.web.model.User"
+		parameterType="org.verwandlung.hweb.model.User"
 		resultMap="UserMetaResultMap">
 		SELECT * 
 		FROM voj_usermeta 
@@ -48,7 +48,7 @@
 		</foreach>
 	</select>
 	<insert id="createUserMeta"
-		parameterType="org.verwandlung.voj.web.model.UserMeta"
+		parameterType="org.verwandlung.hweb.model.UserMeta"
 		keyProperty="metaId" 
 		keyColumn="meta_id"
 		useGeneratedKeys="true">
@@ -56,7 +56,7 @@
 		VALUES (#{user.uid}, #{metaKey}, #{metaValue})
 	</insert>
 	<update id="updateUserMeta"
-		parameterType="org.verwandlung.voj.web.model.UserMeta">
+		parameterType="org.verwandlung.hweb.model.UserMeta">
 		UPDATE voj_usermeta 
 		SET meta_value = #{metaValue} 
 		WHERE meta_id = #{metaId}

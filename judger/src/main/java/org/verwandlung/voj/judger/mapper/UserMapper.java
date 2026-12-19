@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.mapper;
+package org.verwandlung.hvoj.judger.mapper;
 
 import org.apache.ibatis.annotations.One;
 import org.apache.ibatis.annotations.Param;
@@ -22,8 +22,8 @@ import org.apache.ibatis.annotations.Result;
 import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
 
-import org.verwandlung.voj.judger.model.User;
-import org.verwandlung.voj.judger.model.UserGroup;
+import org.verwandlung.hvoj.judger.model.User;
+import org.verwandlung.hvoj.judger.model.UserGroup;
 
 /**
  * User Data Access Object.
@@ -43,7 +43,7 @@ public interface UserMapper {
         property = "userGroup",
         column = "user_group_id",
         javaType = UserGroup.class,
-        one = @One(select = "org.verwandlung.voj.judger.mapper.UserGroupMapper.getUserGroupUsingId"))
+        one = @One(select = "org.verwandlung.hvoj.judger.mapper.UserGroupMapper.getUserGroupUsingId"))
   })
   User getUserUsingUsername(@Param("username") String username);
 }

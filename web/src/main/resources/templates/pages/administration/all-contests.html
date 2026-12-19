@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.all-contests.title} + ' | ' + ${websiteName}">Contests</title>
+    <title th:text="#{hvoj.administration.all-contests.title} + ' | ' + ${websiteName}">Contests</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -13,33 +13,33 @@
         <form class="adm-toolbar" method="GET" th:action="@{/administration/all-contests}">
             <div class="adm-toolbar-search">
                 <span class="sigil">$</span>
-                <input name="keyword" type="text" th:value="${keyword}" th:placeholder="#{voj.administration.all-contests.search-placeholder}" />
-                <span class="count"><span th:text="${#lists.size(contests)}">0</span> <span th:text="#{voj.administration.all-contests.records}">records</span></span>
+                <input name="keyword" type="text" th:value="${keyword}" th:placeholder="#{hvoj.administration.all-contests.search-placeholder}" />
+                <span class="count"><span th:text="${#lists.size(contests)}">0</span> <span th:text="#{hvoj.administration.all-contests.records}">records</span></span>
             </div>
-            <button type="submit" class="adm-btn-ghost"><span>&#9698;</span> <span th:text="#{voj.administration.all-contests.filter}">filter</span></button>
-            <a class="adm-btn-accent" th:href="@{/administration/new-contest}" th:text="#{voj.administration.all-contests.new-contest}">+ new contest</a>
+            <button type="submit" class="adm-btn-ghost"><span>&#9698;</span> <span th:text="#{hvoj.administration.all-contests.filter}">filter</span></button>
+            <a class="adm-btn-accent" th:href="@{/administration/new-contest}" th:text="#{hvoj.administration.all-contests.new-contest}">+ new contest</a>
         </form>
 
         <!-- Bulk bar -->
         <div class="adm-bulk" data-adm="bulk">
-            <span class="sel"><span data-adm="bulk-count">0</span> <span th:text="#{voj.administration.all-contests.selected}">selected</span></span>
+            <span class="sel"><span data-adm="bulk-count">0</span> <span th:text="#{hvoj.administration.all-contests.selected}">selected</span></span>
             <div class="adm-flex1"></div>
-            <button type="button" class="adm-bulk-act c-err" data-adm="bulk-delete">&#10005; <span th:text="#{voj.administration.all-contests.delete}">delete</span></button>
-            <button type="button" class="adm-bulk-clear" data-adm="bulk-clear" th:text="#{voj.administration.all-contests.clear}">clear</button>
+            <button type="button" class="adm-bulk-act c-err" data-adm="bulk-delete">&#10005; <span th:text="#{hvoj.administration.all-contests.delete}">delete</span></button>
+            <button type="button" class="adm-bulk-clear" data-adm="bulk-clear" th:text="#{hvoj.administration.all-contests.clear}">clear</button>
         </div>
 
         <!-- Table -->
         <div class="adm-table" data-adm="table">
             <div class="adm-table-scroll"><div class="adm-table-inner cols-contests">
                 <div class="adm-table-head">
-                    <input type="checkbox" class="adm-check" data-adm="check-all" th:aria-label="#{voj.administration.include.select-all}" />
-                    <span th:text="#{voj.administration.all-contests.name}">NAME</span>
-                    <span th:text="#{voj.administration.all-contests.phase}">PHASE</span>
-                    <span th:text="#{voj.administration.all-contests.mode}">MODE</span>
-                    <span th:text="#{voj.administration.all-contests.starts}">STARTS</span>
-                    <span th:text="#{voj.administration.all-contests.duration}">DURATION</span>
-                    <span th:text="#{voj.administration.all-contests.entrants}">ENTRANTS</span>
-                    <span th:text="#{voj.administration.all-contests.visibility}">VISIBILITY</span>
+                    <input type="checkbox" class="adm-check" data-adm="check-all" th:aria-label="#{hvoj.administration.include.select-all}" />
+                    <span th:text="#{hvoj.administration.all-contests.name}">NAME</span>
+                    <span th:text="#{hvoj.administration.all-contests.phase}">PHASE</span>
+                    <span th:text="#{hvoj.administration.all-contests.mode}">MODE</span>
+                    <span th:text="#{hvoj.administration.all-contests.starts}">STARTS</span>
+                    <span th:text="#{hvoj.administration.all-contests.duration}">DURATION</span>
+                    <span th:text="#{hvoj.administration.all-contests.entrants}">ENTRANTS</span>
+                    <span th:text="#{hvoj.administration.all-contests.visibility}">VISIBILITY</span>
                     <span></span>
                 </div>
                 <div class="adm-table-row" data-adm="row" th:each="contest : ${contests}"
@@ -48,7 +48,7 @@
                     <a class="adm-cell head adm-row-link" th:href="@{/administration/edit-contest/{id}(id=${contest.contestId})}" th:text="${contest.contestName}">Contest</a>
                     <span>
                         <span class="adm-pill" th:classappend="${phase == 'LIVE'} ? 'c-accent' : (${phase == 'READY'} ? 'c-info' : 'c-muted')"
-                              th:text="${phase == 'LIVE'} ? #{voj.administration.all-contests.phase-running} : (${phase == 'READY'} ? #{voj.administration.all-contests.phase-upcoming} : #{voj.administration.all-contests.phase-ended})">Running</span>
+                              th:text="${phase == 'LIVE'} ? #{hvoj.administration.all-contests.phase-running} : (${phase == 'READY'} ? #{hvoj.administration.all-contests.phase-upcoming} : #{hvoj.administration.all-contests.phase-ended})">Running</span>
                     </span>
                     <span class="adm-cell txt" th:text="${contest.scoring}">ACM</span>
                     <span class="adm-cell muted" th:text="${@dateFormatter.dateTimeMediumShort(contest.startTime, language)}" th:data-time="${contest.startTime?.time}" data-format="datetime-short">starts</span>
@@ -57,18 +57,18 @@
                     <span>
                         <span class="adm-pill"
                               th:classappend="${contest.status == 'PUBLISHED'} ? 'c-accent' : (${contest.status == 'DRAFT'} ? 'c-warn' : 'c-err')"
-                              th:text="${contest.status == 'DRAFT'} ? #{voj.administration.status.draft} : (${contest.status == 'HIDDEN'} ? #{voj.administration.status.hidden} : #{voj.administration.status.published})">Published</span>
+                              th:text="${contest.status == 'DRAFT'} ? #{hvoj.administration.status.draft} : (${contest.status == 'HIDDEN'} ? #{hvoj.administration.status.hidden} : #{hvoj.administration.status.published})">Published</span>
                     </span>
                     <span class="adm-menu" aria-hidden="true">&#183;&#183;&#183;</span>
                 </div>
-                <div class="adm-table-empty" th:if="${#lists.isEmpty(contests)}" th:text="#{voj.administration.all-contests.no-records}">// no contests</div>
+                <div class="adm-table-empty" th:if="${#lists.isEmpty(contests)}" th:text="#{hvoj.administration.all-contests.no-records}">// no contests</div>
             </div></div>
         </div>
 
         <!-- Pager -->
         <div class="adm-pager" th:if="${totalPages > 1}"
              th:with="lowerBound=${currentPage - 3 > 0 ? currentPage - 3 : 1},upperBound=${currentPage + 3 < totalPages ? currentPage + 3 : totalPages}">
-            <span><span th:text="#{voj.administration.all-contests.page}">page</span> <span th:text="${currentPage}">1</span> / <span th:text="${totalPages}">1</span></span>
+            <span><span th:text="#{hvoj.administration.all-contests.page}">page</span> <span th:text="${currentPage}">1</span> / <span th:text="${totalPages}">1</span></span>
             <div class="adm-pager-btns">
                 <a class="nav" th:classappend="${currentPage <= 1} ? 'off'" th:href="@{/administration/all-contests(keyword=${keyword},page=${currentPage - 1})}">&#8592;</a>
                 <a class="num" th:each="pageNumber : ${#numbers.sequence(lowerBound, upperBound)}" th:classappend="${pageNumber == currentPage} ? 'active'" th:href="@{/administration/all-contests(keyword=${keyword},page=${pageNumber})}" th:text="${pageNumber}">1</a>
@@ -87,14 +87,14 @@
             del.addEventListener('click', function () {
                 var ids = window.admSelectedIds ? window.admSelectedIds() : [];
                 if (ids.length === 0) return;
-                vojConfirm([[#{voj.administration.all-contests.continue-or-not}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.all-contests.continue-or-not}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteContests.action}]],
                         data: { 'contests': JSON.stringify(ids) }, dataType: 'JSON',
                         success: function (result) {
                             if (result['isSuccessful']) { window.location.reload(); }
-                            else { vojAlert([[#{voj.administration.all-contests.delete-error}]]); }
+                            else { vojAlert([[#{hvoj.administration.all-contests.delete-error}]]); }
                         }
                     });
                 });

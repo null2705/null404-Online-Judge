@@ -17,7 +17,7 @@
          th:with="topicSlug=${discussionThread.discussionTopic.discussionTopicSlug},
                   creator=${discussionThread.discussionThreadCreator}">
         <section class="vw-section vw-section-narrow">
-            <a class="vw-backlink" th:href="@{/discussion}" th:text="'← ~/' + #{voj.include.header.nav-discussion}">&larr; ~/discussion</a>
+            <a class="vw-backlink" th:href="@{/discussion}" th:text="'← ~/' + #{hvoj.include.header.nav-discussion}">&larr; ~/discussion</a>
 
             <div class="vw-thread-layout">
                 <!-- MAIN -->
@@ -26,7 +26,7 @@
                         <span class="vw-cat-badge" id="thread-cat-badge"
                               th:classappend="${#strings.containsIgnoreCase(topicSlug,'solution')} ? 'vw-cat-solutions' : (${#strings.containsIgnoreCase(topicSlug,'announce')} ? 'vw-cat-announce' : (${#strings.containsIgnoreCase(topicSlug,'help')} ? 'vw-cat-help' : 'vw-cat-default'))"
                               th:text="${discussionThread.discussionTopic.discussionTopicName}">Help</span>
-                        <span id="edit-topic-chips" class="vw-composer-cats hide" th:if="${discussionTopics != null}" role="group" th:aria-label="#{voj.discussion.new-thread.discussion-topic}">
+                        <span id="edit-topic-chips" class="vw-composer-cats hide" th:if="${discussionTopics != null}" role="group" th:aria-label="#{hvoj.discussion.new-thread.discussion-topic}">
                             <button type="button" aria-pressed="false" th:each="discussionTopic : ${discussionTopics}"
                                   th:if="${discussionThread.problem != null or discussionTopic.discussionTopicSlug != 'solutions'}"
                                   class="vw-cat-chip"
@@ -46,19 +46,19 @@
 
                     <!-- POSTS (replies) -->
                     <div id="discussion-replies" class="vw-posts"></div>
-                    <div th:replace="~{fragments/chrome :: loadmore('more-discussion-replies', #{voj.discussion.thread.more-replies})}"></div>
+                    <div th:replace="~{fragments/chrome :: loadmore('more-discussion-replies', #{hvoj.discussion.thread.more-replies})}"></div>
 
                     <!-- REPLY BOX -->
-                    <div class="vw-alert vw-alert-warning" th:if="${discussionThread.locked}" th:text="#{voj.discussion.thread.thread-locked}">This thread is locked and no longer accepts new replies.</div>
+                    <div class="vw-alert vw-alert-warning" th:if="${discussionThread.locked}" th:text="#{hvoj.discussion.thread.thread-locked}">This thread is locked and no longer accepts new replies.</div>
                     <div id="editor" class="vw-replybox" th:if="${isLogin and (!discussionThread.locked or myProfile?.userGroup?.userGroupSlug == 'administrators')}">
-                        <div class="vw-eyebrow vw-side-label vw-side-label-accent" th:text="'// ' + #{voj.discussion.thread.leave-a-comment}">// YOUR REPLY</div>
+                        <div class="vw-eyebrow vw-side-label vw-side-label-accent" th:text="'// ' + #{hvoj.discussion.thread.leave-a-comment}">// YOUR REPLY</div>
                         <div class="vw-alert vw-alert-error alert-error hide" role="alert"></div>
                         <div class="markdown-editor">
                             <textarea id="wmd-input" class="wmd-input"></textarea>
                         </div>
                         <input type="hidden" id="csrf-token" th:value="${_csrf.token}" />
                         <div class="vw-replybox-foot">
-                            <button id="create-discussion-reply" class="vw-btn vw-btn-accent" th:text="#{voj.discussion.thread.comment}">Post reply</button>
+                            <button id="create-discussion-reply" class="vw-btn vw-btn-accent" th:text="#{hvoj.discussion.thread.comment}">Post reply</button>
                         </div>
                     </div>
                 </div>
@@ -67,15 +67,15 @@
                 <aside class="vw-thread-side">
                     <div class="vw-card">
                         <div class="vw-thread-meta-list">
-                            <div><span class="k" th:text="#{voj.discussion.thread.comments}">Replies</span><span class="v" id="number-of-comments" th:text="${topicSlug == 'solutions' ? discussionThread.numberOfReplies : (discussionThread.numberOfReplies <= 1 ? 0 : discussionThread.numberOfReplies - 1)}">0</span></div>
-                            <div><span class="k" th:text="#{voj.discussion.threads.author}">Author</span><a class="v vw-accent" th:href="@{/accounts/user/{id}(id=${creator.uid})}" th:text="${creator.username}">author</a></div>
-                            <div><span class="k" th:text="#{voj.discussion.thread.created}">Created</span><span class="v" th:text="${#dates.format(discussionThread.discussionThreadCreateTime, 'yyyy-MM-dd HH:mm')}" th:data-time="${discussionThread.discussionThreadCreateTime?.time}" data-format="relative">time</span></div>
+                            <div><span class="k" th:text="#{hvoj.discussion.thread.comments}">Replies</span><span class="v" id="number-of-comments" th:text="${topicSlug == 'solutions' ? discussionThread.numberOfReplies : (discussionThread.numberOfReplies <= 1 ? 0 : discussionThread.numberOfReplies - 1)}">0</span></div>
+                            <div><span class="k" th:text="#{hvoj.discussion.threads.author}">Author</span><a class="v vw-accent" th:href="@{/accounts/user/{id}(id=${creator.uid})}" th:text="${creator.username}">author</a></div>
+                            <div><span class="k" th:text="#{hvoj.discussion.thread.created}">Created</span><span class="v" th:text="${#dates.format(discussionThread.discussionThreadCreateTime, 'yyyy-MM-dd HH:mm')}" th:data-time="${discussionThread.discussionThreadCreateTime?.time}" data-format="relative">time</span></div>
                         </div>
                     </div>
 
                     <div class="vw-card">
                         <div class="vw-card-body">
-                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{voj.discussion.thread.participants}">// PARTICIPANTS</div>
+                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{hvoj.discussion.thread.participants}">// PARTICIPANTS</div>
                             <div id="participants" class="vw-participants">
                                 <a class="vw-participant" th:href="@{/accounts/user/{id}(id=${creator.uid})}" th:title="${creator.username}" th:text="${#strings.toUpperCase(#strings.substring(creator.username,0,1))}">A</a>
                             </div>
@@ -84,9 +84,9 @@
 
                     <th:block th:if="${myProfile != null and myProfile.uid == creator.uid and (!discussionThread.locked or myProfile.userGroup?.userGroupSlug == 'administrators')}">
                         <button class="vw-btn vw-btn-ghost vw-btn-block" id="edit-discussion-btn"
-                                th:text="#{voj.discussion.thread.edit-discussion}">Edit</button>
+                                th:text="#{hvoj.discussion.thread.edit-discussion}">Edit</button>
                         <button class="vw-btn vw-btn-block hide" id="cancel-edit-discussion-btn"
-                                th:text="#{voj.discussion.thread.cancel}">Cancel</button>
+                                th:text="#{hvoj.discussion.thread.cancel}">Cancel</button>
                     </th:block>
                 </aside>
             </div>
@@ -119,7 +119,7 @@
             /*[/]*/
         });
         var moreReplies = createLoadMore('#more-discussion-replies', {
-            doneText: [[#{voj.discussion.threads.no-more-discussion}]],
+            doneText: [[#{hvoj.discussion.threads.no-more-discussion}]],
             url: [[@{/discussion/{tid}/getDiscussionReplies.action(tid=${discussionThread.discussionThreadId})}]],
             data: function() { return { 'startIndex': replyOffset }; },
             render: function(result) {
@@ -163,9 +163,9 @@
                 isAuthor = creator['uid'] == [[${myProfile?.uid}]],
                 canModify = isAdministrator || (isAuthor && !isThreadLocked);
             var actions = (canModify
-                ? '<button type="button" class="vw-post-edit" title="' + [[#{voj.discussion.thread.edit}]] + '">' + [[#{voj.discussion.thread.edit}]] + '</button>'
+                ? '<button type="button" class="vw-post-edit" title="' + [[#{hvoj.discussion.thread.edit}]] + '">' + [[#{hvoj.discussion.thread.edit}]] + '</button>'
                 : '') + (canModify && replyId != openingPostId
-                ? '<button type="button" class="vw-post-delete" title="' + [[#{voj.discussion.thread.delete}]] + '">' + [[#{voj.discussion.thread.delete}]] + '</button>'
+                ? '<button type="button" class="vw-post-delete" title="' + [[#{hvoj.discussion.thread.delete}]] + '">' + [[#{hvoj.discussion.thread.delete}]] + '</button>'
                 : '');
             // Users cannot vote on or report their own reply, so those controls are hidden there.
             var voteButtons = isAuthor ? '' :
@@ -175,9 +175,9 @@
             /*[# th:if="${isLogin}"]*/
             var editor = '<div class="markdown-editor hide">' +
                          '<textarea id="wmd-input-' + replyId + '" class="wmd-input">' + escapeHtml(content) + '</textarea>' +
-                         '<div class="vw-replybox-foot"><button class="vw-btn vw-btn-accent vw-btn-sm vw-reply-save">' + [[#{voj.discussion.thread.update-reply}]] + '</button>' +
-                         '<button class="vw-btn vw-btn-sm vw-reply-cancel">' + [[#{voj.discussion.thread.cancel}]] + '</button></div></div>';
-            if ( !isAuthor ) { reportLink = '<button type="button" class="vw-post-report">' + [[#{voj.discussion.thread.report}]] + '</button>'; }
+                         '<div class="vw-replybox-foot"><button class="vw-btn vw-btn-accent vw-btn-sm vw-reply-save">' + [[#{hvoj.discussion.thread.update-reply}]] + '</button>' +
+                         '<button class="vw-btn vw-btn-sm vw-reply-cancel">' + [[#{hvoj.discussion.thread.cancel}]] + '</button></div></div>';
+            if ( !isAuthor ) { reportLink = '<button type="button" class="vw-post-report">' + [[#{hvoj.discussion.thread.report}]] + '</button>'; }
             /*[/]*/
             /*[# th:unless="${isLogin}"]*/
             var editor = '';
@@ -192,7 +192,7 @@
                 '</div>' +
                 '<div class="vw-minw0">' +
                 '<div class="vw-post-head">' +
-                (isOp ? '<span class="vw-post-op">' + [[#{voj.discussion.thread.op}]] + '</span>' : '') +
+                (isOp ? '<span class="vw-post-op">' + [[#{hvoj.discussion.thread.op}]] + '</span>' : '') +
                 '<span class="vw-post-when">' + formatDateTime(createTime, 'relative') + '</span>' +
                 '<div class="vw-header-spacer"></div>' +
                 voteButtons +
@@ -230,9 +230,9 @@
                 dataType: 'JSON',
                 success: function(result) {
                     if ( !result['isSuccessful'] ) {
-                        if ( result['isReputationEnough'] === false ) { vojAlert([[#{voj.discussion.thread.vote-need-reputation}]].replace('{0}', [[${minSolvedToVote}]])); }
-                        else if ( result['isNotSelfVote'] === false ) { vojAlert([[#{voj.discussion.thread.cannot-vote-self}]]); }
-                        else { vojAlert([[#{voj.discussion.thread.failed-to-vote}]]); }
+                        if ( result['isReputationEnough'] === false ) { vojAlert([[#{hvoj.discussion.thread.vote-need-reputation}]].replace('{0}', [[${minSolvedToVote}]])); }
+                        else if ( result['isNotSelfVote'] === false ) { vojAlert([[#{hvoj.discussion.thread.cannot-vote-self}]]); }
+                        else { vojAlert([[#{hvoj.discussion.thread.failed-to-vote}]]); }
                         return;
                     }
                     var post = $('.vw-post[data-value=' + replyId + ']'),
@@ -247,7 +247,7 @@
         }
         $('#discussion-replies').on('click', '.vw-post-report', function() {
             var link = $(this), post = link.closest('.vw-post'), id = post.attr('data-value');
-            vojConfirm([[#{voj.discussion.thread.report-confirm}]]).then(function(ok) {
+            vojConfirm([[#{hvoj.discussion.thread.report-confirm}]]).then(function(ok) {
                 if ( !ok ) { return; }
                 $.ajax({
                     type: 'POST',
@@ -257,12 +257,12 @@
                     success: function(result) {
                         if ( result['isSuccessful'] ) {
                             link.removeClass('vw-post-report').addClass('vw-post-reported is-reported')
-                                .removeAttr('title').text([[#{voj.discussion.thread.report-done}]]);
+                                .removeAttr('title').text([[#{hvoj.discussion.thread.report-done}]]);
                             return;
                         }
-                        if ( result['isReputationEnough'] === false ) { vojAlert([[#{voj.discussion.thread.report-need-reputation}]].replace('{0}', [[${minSolvedToReport}]])); return; }
-                        if ( result['isNotSelfReport'] === false ) { vojAlert([[#{voj.discussion.thread.cannot-report-self}]]); return; }
-                        vojAlert([[#{voj.discussion.thread.failed-to-report}]]);
+                        if ( result['isReputationEnough'] === false ) { vojAlert([[#{hvoj.discussion.thread.report-need-reputation}]].replace('{0}', [[${minSolvedToReport}]])); return; }
+                        if ( result['isNotSelfReport'] === false ) { vojAlert([[#{hvoj.discussion.thread.cannot-report-self}]]); return; }
+                        vojAlert([[#{hvoj.discussion.thread.failed-to-report}]]);
                     }
                 });
             });
@@ -278,7 +278,7 @@
         $('#discussion-replies').on('click', '.vw-reply-save', function() {
             var post = $(this).closest('.vw-post'), id = post.attr('data-value'),
                 editor = $('.markdown-editor', post), content = ensureReplyEditor(post).value();
-            $('.vw-reply-save', post).attr('disabled', 'disabled').html([[#{voj.discussion.thread.please-wait}]]);
+            $('.vw-reply-save', post).attr('disabled', 'disabled').html([[#{hvoj.discussion.thread.please-wait}]]);
             $.ajax({
                 type: 'POST',
                 url: [[@{/discussion/{tid}/editDiscussionReply.action(tid=${discussionThread.discussionThreadId})}]],
@@ -289,9 +289,9 @@
                         editor.addClass('hide');
                         $('.vw-post-body', post).html(renderMarkdown(content)).removeClass('hide');
                         typesetMath($('.vw-post-body', post)[0]);
-                    } else if ( result['isReplyContentLegal'] === false ) { vojAlert([[#{voj.discussion.thread.reply-too-long}]]); }
-                    else { vojAlert([[#{voj.discussion.thread.failed-to-update}]]); }
-                    $('.vw-reply-save', post).removeAttr('disabled').html([[#{voj.discussion.thread.update-reply}]]);
+                    } else if ( result['isReplyContentLegal'] === false ) { vojAlert([[#{hvoj.discussion.thread.reply-too-long}]]); }
+                    else { vojAlert([[#{hvoj.discussion.thread.failed-to-update}]]); }
+                    $('.vw-reply-save', post).removeAttr('disabled').html([[#{hvoj.discussion.thread.update-reply}]]);
                 }
             });
         });
@@ -301,7 +301,7 @@
         });
         $('#discussion-replies').on('click', '.vw-post-delete', function() {
             var post = $(this).closest('.vw-post'), id = post.attr('data-value');
-            vojConfirm([[#{voj.discussion.thread.continue-or-not}]]).then(function(ok) {
+            vojConfirm([[#{hvoj.discussion.thread.continue-or-not}]]).then(function(ok) {
                 if ( !ok ) { return; }
                 $.ajax({
                     type: 'POST',
@@ -315,14 +315,14 @@
                             // A deleted reply that was part of a loaded page shifts the later ones back by one.
                             if ( serverReplyIds[id] ) { delete serverReplyIds[id]; replyOffset = Math.max(0, replyOffset - 1); }
                         }
-                        else { vojAlert([[#{voj.discussion.thread.failed-to-delete}]]); }
+                        else { vojAlert([[#{hvoj.discussion.thread.failed-to-delete}]]); }
                     }
                 });
             });
         });
         $('#create-discussion-reply').click(function() {
             $('.alert-error', '#editor').addClass('hide');
-            $(this).attr('disabled', 'disabled').html([[#{voj.discussion.thread.please-wait}]]);
+            $(this).attr('disabled', 'disabled').html([[#{hvoj.discussion.thread.please-wait}]]);
             $.ajax({
                 type: 'POST',
                 url: [[@{/discussion/{tid}/createDiscussionReply.action(tid=${discussionThread.discussionThreadId})}]],
@@ -339,22 +339,22 @@
                 displayDiscussionReplyRecords([result['discussionReply']]);
             } else {
                 var msg = '';
-                if ( !result['isDiscussionThreadExists'] ) { msg += [[#{voj.discussion.thread.thread-not-exists}]] + '<br>'; }
-                else if ( result['isDiscussionThreadLocked'] ) { msg += [[#{voj.discussion.thread.thread-locked}]] + '<br>'; }
-                if ( !result['isReplyCreatorExists'] ) { msg += [[#{voj.discussion.thread.user-not-login}]] + '<br>'; }
-                if ( result['isReplyContentEmpty'] ) { msg += [[#{voj.discussion.thread.empty-reply}]] + '<br>'; }
-                else if ( result['isReplyContentLegal'] === false ) { msg += [[#{voj.discussion.thread.reply-too-long}]] + '<br>'; }
-                if ( result['isPostDelayElapsed'] === false ) { msg += [[#{voj.discussion.thread.post-delay-active}]].replace('{0}', [[${postDelayMinutes}]]) + '<br>'; }
+                if ( !result['isDiscussionThreadExists'] ) { msg += [[#{hvoj.discussion.thread.thread-not-exists}]] + '<br>'; }
+                else if ( result['isDiscussionThreadLocked'] ) { msg += [[#{hvoj.discussion.thread.thread-locked}]] + '<br>'; }
+                if ( !result['isReplyCreatorExists'] ) { msg += [[#{hvoj.discussion.thread.user-not-login}]] + '<br>'; }
+                if ( result['isReplyContentEmpty'] ) { msg += [[#{hvoj.discussion.thread.empty-reply}]] + '<br>'; }
+                else if ( result['isReplyContentLegal'] === false ) { msg += [[#{hvoj.discussion.thread.reply-too-long}]] + '<br>'; }
+                if ( result['isPostDelayElapsed'] === false ) { msg += [[#{hvoj.discussion.thread.post-delay-active}]].replace('{0}', [[${postDelayMinutes}]]) + '<br>'; }
                 $('.alert-error', '#editor').html(msg).removeClass('hide');
             }
-            $('#create-discussion-reply').removeAttr('disabled').html([[#{voj.discussion.thread.comment}]]);
+            $('#create-discussion-reply').removeAttr('disabled').html([[#{hvoj.discussion.thread.comment}]]);
         }
     </script>
     </th:block>
     <th:block th:if="${myProfile != null and myProfile.uid == discussionThread.discussionThreadCreator.uid}">
     <script type="text/javascript" th:inline="javascript">
-        var editLabel = [[#{voj.discussion.thread.edit-discussion}]],
-            saveLabel = [[#{voj.discussion.thread.save-changes}]];
+        var editLabel = [[#{hvoj.discussion.thread.edit-discussion}]],
+            saveLabel = [[#{hvoj.discussion.thread.save-changes}]];
 
         // Topic chip picker (only active while editing).
         // Single-select topic buttons: .active is the look, aria-pressed the state.
@@ -392,8 +392,8 @@
         function saveDiscussion() {
             var title = ($('#discussion-thread-title').val() || '').trim(),
                 slug  = $('#discussion-thread-topic').val();
-            if ( title === '' ) { vojAlert([[#{voj.discussion.new-thread.discussion-thread-title-empty}]]); return; }
-            $('#edit-discussion-btn').attr('disabled', 'disabled').text([[#{voj.discussion.thread.please-wait}]]);
+            if ( title === '' ) { vojAlert([[#{hvoj.discussion.new-thread.discussion-thread-title-empty}]]); return; }
+            $('#edit-discussion-btn').attr('disabled', 'disabled').text([[#{hvoj.discussion.thread.please-wait}]]);
             $.ajax({
                 type: 'POST',
                 url: [[@{/discussion/editDiscussionThread.action}]],
@@ -410,9 +410,9 @@
                         exitEditMode();
                         return;
                     }
-                    if ( result['isThreadTitleEmpty'] ) { vojAlert([[#{voj.discussion.new-thread.discussion-thread-title-empty}]]); }
-                    else if ( result['isThreadTitleLegal'] === false ) { vojAlert([[#{voj.discussion.new-thread.discussion-thread-title-too-long}]]); }
-                    else { vojAlert([[#{voj.discussion.thread.failed-to-update-thread}]]); }
+                    if ( result['isThreadTitleEmpty'] ) { vojAlert([[#{hvoj.discussion.new-thread.discussion-thread-title-empty}]]); }
+                    else if ( result['isThreadTitleLegal'] === false ) { vojAlert([[#{hvoj.discussion.new-thread.discussion-thread-title-too-long}]]); }
+                    else { vojAlert([[#{hvoj.discussion.thread.failed-to-update-thread}]]); }
                     $('#edit-discussion-btn').removeAttr('disabled').text(saveLabel);
                 }
             });

@@ -14,14 +14,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.verwandlung.voj.web.mapper.BulletinBoardMessageMapper;
-import org.verwandlung.voj.web.model.BulletinBoardMessage;
-import org.verwandlung.voj.web.model.PublicationStatus;
+import org.verwandlung.hweb.mapper.BulletinBoardMessageMapper;
+import org.verwandlung.hweb.model.BulletinBoardMessage;
+import org.verwandlung.hweb.model.PublicationStatus;
 
 import java.util.Date;
 import java.util.HashMap;

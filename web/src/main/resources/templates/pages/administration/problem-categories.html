@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.problem-categories.title} + ' | ' + ${websiteName}">Problem Categories</title>
+    <title th:text="#{hvoj.administration.problem-categories.title} + ' | ' + ${websiteName}">Problem Categories</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -12,56 +12,56 @@
         <!-- PROBLEM TAXONOMY -->
         <div class="adm-setgroup">
             <div class="adm-setgroup-head">
-                <div class="t" th:text="'// ' + #{voj.administration.problem-categories.taxonomy}">// PROBLEM TAXONOMY</div>
-                <div class="d" th:text="#{voj.administration.problem-categories.taxonomy-desc}">Categories used across the problem set.</div>
+                <div class="t" th:text="'// ' + #{hvoj.administration.problem-categories.taxonomy}">// PROBLEM TAXONOMY</div>
+                <div class="d" th:text="#{hvoj.administration.problem-categories.taxonomy-desc}">Categories used across the problem set.</div>
             </div>
             <div class="adm-setgroup-body">
                 <div class="adm-taxchips">
-                    <div class="lbl" th:text="#{voj.administration.problem-categories.tags-label}">Problem tags</div>
-                    <div class="hint" th:text="#{voj.administration.problem-categories.tags-hint}">Free-form labels selectable when editing a problem.</div>
+                    <div class="lbl" th:text="#{hvoj.administration.problem-categories.tags-label}">Problem tags</div>
+                    <div class="hint" th:text="#{hvoj.administration.problem-categories.tags-hint}">Free-form labels selectable when editing a problem.</div>
                     <div class="adm-taxbox" id="problem-tags">
                         <span class="adm-taxchip" th:each="problemTag : ${problemTags}" th:attr="data-id=${problemTag.problemTagId}">
                             <span th:text="${problemTag.problemTagName}">Tag</span>
-                            <button type="button" class="x" th:title="#{voj.administration.problem-categories.delete}" th:aria-label="#{voj.administration.problem-categories.delete} + ': ' + ${problemTag.problemTagName}">&#10005;</button>
+                            <button type="button" class="x" th:title="#{hvoj.administration.problem-categories.delete}" th:aria-label="#{hvoj.administration.problem-categories.delete} + ': ' + ${problemTag.problemTagName}">&#10005;</button>
                         </span>
-                        <input id="new-tag-input" class="adm-taxinput" type="text" maxlength="32" th:placeholder="#{voj.administration.problem-categories.tag-add-placeholder}" />
+                        <input id="new-tag-input" class="adm-taxinput" type="text" maxlength="32" th:placeholder="#{hvoj.administration.problem-categories.tag-add-placeholder}" />
                     </div>
                 </div>
                 <div class="adm-catlist">
                     <div class="adm-catlist-title">
-                        <div class="lbl" th:text="#{voj.administration.problem-categories.problem-categories}">Problem categories</div>
-                        <span class="total"><span id="category-total" th:text="${#lists.size(problemCategories)}">0</span> <span th:text="#{voj.administration.problem-categories.total}">total</span></span>
+                        <div class="lbl" th:text="#{hvoj.administration.problem-categories.problem-categories}">Problem categories</div>
+                        <span class="total"><span id="category-total" th:text="${#lists.size(problemCategories)}">0</span> <span th:text="#{hvoj.administration.problem-categories.total}">total</span></span>
                     </div>
-                    <div class="hint" th:text="#{voj.administration.problem-categories.categories-hint}">Top-level groupings shown in the problem set filter.</div>
+                    <div class="hint" th:text="#{hvoj.administration.problem-categories.categories-hint}">Top-level groupings shown in the problem set filter.</div>
 
                     <div class="adm-catlist-table" id="problem-categories">
                         <div class="adm-catlist-row adm-catlist-head">
                             <span></span>
-                            <span th:text="#{voj.administration.problem-categories.name}">NAME</span>
-                            <span class="used" th:text="#{voj.administration.problem-categories.used-by}">USED BY</span>
+                            <span th:text="#{hvoj.administration.problem-categories.name}">NAME</span>
+                            <span class="used" th:text="#{hvoj.administration.problem-categories.used-by}">USED BY</span>
                             <span></span>
                         </div>
                         <div class="adm-catlist-row adm-catlist-item" th:each="problemCategory,loop : ${problemCategories}"
                              th:attr="data-value=${problemCategory.problemCategoryId},data-slug=${problemCategory.problemCategorySlug},data-parent=${problemCategory.parentProblemCategoryId}"
                              th:with="dotClass=${ {'c-accent','c-info','c-warn','c-err','c-info','c-accent','c-warn'}[loop.index % 7] }">
-                            <span class="adm-catlist-grip" th:title="#{voj.administration.problem-categories.categories-hint}">
+                            <span class="adm-catlist-grip" th:title="#{hvoj.administration.problem-categories.categories-hint}">
                                 <span class="adm-catlist-dot" th:classappend="${dotClass}"></span>
                             </span>
                             <input class="adm-catlist-name" type="text" maxlength="32" th:value="${problemCategory.problemCategoryName}"
                                    th:readonly="${problemCategory.problemCategorySlug == 'uncategorized'}" />
-                            <span class="adm-catlist-uses"><span th:text="${problemCategoryProblems[problemCategory.problemCategoryId]}">0</span> <span th:text="#{voj.administration.problem-categories.unit}">problems</span></span>
-                            <button type="button" class="adm-catlist-x" th:if="${problemCategory.problemCategorySlug != 'uncategorized'}" th:title="#{voj.administration.problem-categories.delete}" th:aria-label="#{voj.administration.problem-categories.delete} + ': ' + ${problemCategory.problemCategoryName}">&#10005;</button>
+                            <span class="adm-catlist-uses"><span th:text="${problemCategoryProblems[problemCategory.problemCategoryId]}">0</span> <span th:text="#{hvoj.administration.problem-categories.unit}">problems</span></span>
+                            <button type="button" class="adm-catlist-x" th:if="${problemCategory.problemCategorySlug != 'uncategorized'}" th:title="#{hvoj.administration.problem-categories.delete}" th:aria-label="#{hvoj.administration.problem-categories.delete} + ': ' + ${problemCategory.problemCategoryName}">&#10005;</button>
                             <span th:unless="${problemCategory.problemCategorySlug != 'uncategorized'}"></span>
                         </div>
                         <div class="adm-catlist-row adm-catlist-add">
                             <span class="plus">+</span>
-                            <input id="new-category-input" type="text" maxlength="32" th:placeholder="#{voj.administration.problem-categories.add-placeholder}" />
+                            <input id="new-category-input" type="text" maxlength="32" th:placeholder="#{hvoj.administration.problem-categories.add-placeholder}" />
                             <span></span>
                             <span></span>
                         </div>
                     </div>
 
-                    <div class="adm-catlist-note" th:text="#{voj.administration.problem-categories.note}">Renaming a category updates it on every problem already using it.</div>
+                    <div class="adm-catlist-note" th:text="#{hvoj.administration.problem-categories.note}">Renaming a category updates it on every problem already using it.</div>
                 </div>
             </div>
         </div>
@@ -88,20 +88,20 @@
             }
 
             function editError(result) {
-                if (!result['isProblemCategoryEditable']) { return [[#{voj.administration.problem-categories.problem-category-not-editable}]]; }
-                if (!result['isProblemCategoryExists']) { return [[#{voj.administration.problem-categories.problem-category-not-exists}]]; }
-                if (result['isProblemCategoryNameEmpty']) { return [[#{voj.administration.problem-categories.problem-category-name-empty}]]; }
-                if (!result['isProblemCategoryNameLegal']) { return [[#{voj.administration.problem-categories.problem-category-name-illegal}]]; }
-                return [[#{voj.administration.problem-categories.problem-category-name-illegal}]];
+                if (!result['isProblemCategoryEditable']) { return [[#{hvoj.administration.problem-categories.problem-category-not-editable}]]; }
+                if (!result['isProblemCategoryExists']) { return [[#{hvoj.administration.problem-categories.problem-category-not-exists}]]; }
+                if (result['isProblemCategoryNameEmpty']) { return [[#{hvoj.administration.problem-categories.problem-category-name-empty}]]; }
+                if (!result['isProblemCategoryNameLegal']) { return [[#{hvoj.administration.problem-categories.problem-category-name-illegal}]]; }
+                return [[#{hvoj.administration.problem-categories.problem-category-name-illegal}]];
             }
 
             function createError(result) {
-                if (result['isProblemCategoryNameEmpty']) { return [[#{voj.administration.problem-categories.problem-category-name-empty}]]; }
-                if (!result['isProblemCategoryNameLegal']) { return [[#{voj.administration.problem-categories.problem-category-name-illegal}]]; }
-                if (result['isProblemCategorySlugEmpty']) { return [[#{voj.administration.problem-categories.problem-category-slug-empty}]]; }
-                if (!result['isProblemCategorySlugLegal']) { return [[#{voj.administration.problem-categories.problem-category-slug-illegal}]]; }
-                if (result['isProblemCategorySlugExists']) { return [[#{voj.administration.problem-categories.problem-category-slug-exists}]]; }
-                return [[#{voj.administration.problem-categories.problem-category-name-illegal}]];
+                if (result['isProblemCategoryNameEmpty']) { return [[#{hvoj.administration.problem-categories.problem-category-name-empty}]]; }
+                if (!result['isProblemCategoryNameLegal']) { return [[#{hvoj.administration.problem-categories.problem-category-name-illegal}]]; }
+                if (result['isProblemCategorySlugEmpty']) { return [[#{hvoj.administration.problem-categories.problem-category-slug-empty}]]; }
+                if (!result['isProblemCategorySlugLegal']) { return [[#{hvoj.administration.problem-categories.problem-category-slug-illegal}]]; }
+                if (result['isProblemCategorySlugExists']) { return [[#{hvoj.administration.problem-categories.problem-category-slug-exists}]]; }
+                return [[#{hvoj.administration.problem-categories.problem-category-name-illegal}]];
             }
 
             function refreshTotal() {
@@ -156,10 +156,10 @@
 
             // ----- tags: add (press Enter) -----
             function tagError(result) {
-                if (result['isProblemTagNameEmpty']) { return [[#{voj.administration.problem-categories.problem-tag-name-empty}]]; }
-                if (!result['isProblemTagNameLegal']) { return [[#{voj.administration.problem-categories.problem-tag-name-illegal}]]; }
-                if (result['isProblemTagSlugExists']) { return [[#{voj.administration.problem-categories.problem-tag-slug-exists}]]; }
-                return [[#{voj.administration.problem-categories.problem-tag-name-illegal}]];
+                if (result['isProblemTagNameEmpty']) { return [[#{hvoj.administration.problem-categories.problem-tag-name-empty}]]; }
+                if (!result['isProblemTagNameLegal']) { return [[#{hvoj.administration.problem-categories.problem-tag-name-illegal}]]; }
+                if (result['isProblemTagSlugExists']) { return [[#{hvoj.administration.problem-categories.problem-tag-slug-exists}]]; }
+                return [[#{hvoj.administration.problem-categories.problem-tag-name-illegal}]];
             }
             $('#new-tag-input').on('keydown', function (e) {
                 if (e.key !== 'Enter' && e.keyCode !== 13) { return; }
@@ -182,7 +182,7 @@
             $('#problem-tags').on('click', '.adm-taxchip .x', function () {
                 var chip = $(this).closest('.adm-taxchip');
                 var index = $('#problem-tags .adm-taxchip .x').index(this);
-                vojConfirm([[#{voj.administration.problem-categories.continue-or-not}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.problem-categories.continue-or-not}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteProblemTag.action}]],
@@ -200,7 +200,7 @@
             $cat.on('click', '.adm-catlist-x', function () {
                 var row = $(this).closest('.adm-catlist-item');
                 var index = $cat.find('.adm-catlist-x').index(this);
-                vojConfirm([[#{voj.administration.problem-categories.continue-or-not}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.problem-categories.continue-or-not}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteProblemCategories.action}]],

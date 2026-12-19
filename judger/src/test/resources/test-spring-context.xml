@@ -23,7 +23,7 @@
 	
 	<!-- Base Components -->
 	<context:annotation-config />
-	<context:component-scan base-package="org.verwandlung.voj.judger" />
+	<context:component-scan base-package="org.verwandlung.hvoj.judger" />
 
 	<!-- Property File Location -->
 	<bean
@@ -34,7 +34,7 @@
 			</list>
 		</property>
 	</bean>
-	<util:properties id="propertyConfigurer" location="classpath:/voj.properties" />
+	<util:properties id="propertyConfigurer" location="classpath:/hvoj.properties" />
 	<context:property-placeholder properties-ref="propertyConfigurer" />
 	
 	<!-- JDBC Data Source. It is assumed you have MySQL running on localhost 
@@ -60,7 +60,7 @@
 		<property name="dataSource" ref="dataSource" />
 	</bean>
 	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
-		<property name="basePackage" value="org.verwandlung.voj.judger.mapper" />
+		<property name="basePackage" value="org.verwandlung.hvoj.judger.mapper" />
 	</bean>
 	<bean id="transactionManager"
 		class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
@@ -70,7 +70,7 @@
 
 	<!-- Provision the test database on context startup: build the schema, then
 	     load the reference data and the test fixtures. This replaces the manual
-	     "mysql test < voj.sql" step the CI configs used to run; schema.sql drops
+	     "mysql test < hvoj.sql" step the CI configs used to run; schema.sql drops
 	     and recreates every table, so it is safe to re-run. -->
 	<bean class="org.springframework.jdbc.datasource.init.DataSourceInitializer">
 		<property name="dataSource" ref="dataSource" />
@@ -103,5 +103,5 @@
 		<property name="connectionFactory" ref="connectionFactory" />
 		<property name="defaultDestination" ref="defaultDestination" />
 	</bean>
-	<bean id="messageSender" class="org.verwandlung.voj.judger.messenger.MessageSender"></bean>
+	<bean id="messageSender" class="org.verwandlung.hvoj.judger.messenger.MessageSender"></bean>
 </beans>

@@ -15,13 +15,13 @@
     <meta charset="UTF-8" />
     <!--/* color-scheme meta + pre-paint theme resolution (stored override, else system). */-->
     <th:block th:replace="~{fragments/chrome :: theme-head}"></th:block>
-    <title th:text="${websiteName}">Verwandlung Online Judge</title>
+    <title th:text="${websiteName}">null404</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Haozhe Xie" />
     <meta name="robots" content="noindex" />
-    <link th:href="|${cdnUrl}/img/favicon.svg?v=${version}|" rel="icon" type="image/svg+xml" />
-    <link th:href="|${cdnUrl}/img/favicon.ico?v=${version}|" rel="alternate icon" type="image/x-icon" />
-    <link th:href="|${cdnUrl}/img/apple-touch-icon.png?v=${version}|" rel="apple-touch-icon" />
+    <link th:href="@{/favicon.svg}" rel="icon" type="image/svg+xml" />
+    <link th:href="@{/favicon.svg}" rel="alternate icon" type="image/x-icon" />
+    <link th:href="@{/favicon.svg}" rel="apple-touch-icon" />
     <link rel="stylesheet" type="text/css" th:href="|${cdnUrl}/css/app.css?v=${version}|" />
 </head>
 <body>
@@ -30,7 +30,7 @@
         <!-- Minimal header (no navigation). -->
         <header class="vw-header vw-header-min">
             <a class="vw-logo" th:href="@{/}">
-                <span class="b">&lt;</span><span class="n">verwandlung</span><span class="b">&gt;</span><span class="vw-cursor">_</span>
+                <span class="b">&lt;</span><span class="n">null404</span><span class="b">&gt;</span><span class="vw-cursor">_</span>
             </a>
             <div class="vw-header-spacer"></div>
             <button th:replace="~{fragments/chrome :: theme-toggle('vw-toggle')}"></button>
@@ -43,8 +43,8 @@
         <footer class="vw-footer" th:if="${requestId != null and requestId != ''}">
             <div class="vw-footer-inner">
                 <span>
-                    <span class="vw-footer-prompt">verwandlung@oj:~$ </span>
-                    <span th:text="#{voj.include.footer.copyright}">Copyright</span> &copy;
+                    <span class="vw-footer-prompt">null404@oj:~$ </span>
+                    <span th:text="#{hvoj.include.footer.copyright}">Copyright</span> &copy;
                     <span th:text="${#dates.year(#dates.createNow())}">2026</span>
                     <span th:utext="${copyright}">Infinite Script</span>.
                 </span>

@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -31,8 +31,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 
-import org.verwandlung.voj.judger.mapper.LanguageMapper;
-import org.verwandlung.voj.judger.model.Language;
+import org.verwandlung.hvoj.judger.mapper.LanguageMapper;
+import org.verwandlung.hvoj.judger.model.Language;
 
 /**
  * Database-free tests for SupportedLanguages.

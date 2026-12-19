@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,15 +32,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.interceptor.AdministrationSection;
-import org.verwandlung.voj.web.model.DiscussionReply;
-import org.verwandlung.voj.web.model.DiscussionThread;
-import org.verwandlung.voj.web.service.DiscussionService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.util.HttpSessionParser;
-import org.verwandlung.voj.web.util.JsonUtils;
-import org.verwandlung.voj.web.util.Pagination;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.interceptor.AdministrationSection;
+import org.verwandlung.hweb.model.DiscussionReply;
+import org.verwandlung.hweb.model.DiscussionThread;
+import org.verwandlung.hweb.service.DiscussionService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.util.HttpSessionParser;
+import org.verwandlung.hweb.util.JsonUtils;
+import org.verwandlung.hweb.util.Pagination;
 
 /**
  * The discussion administration: threads, replies, topics and the moderation queue.

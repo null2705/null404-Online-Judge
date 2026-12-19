@@ -1,5 +1,5 @@
 /*!
- * Verwandlung Online Judge - administration chrome behaviour (vanilla JS).
+ * HÙNG VƯƠNG ONLINE JUDGE - administration chrome behaviour (vanilla JS).
  * Navigation drawer/sidebar + switches / segmented controls (class + ARIA state)
  * + checkbox data-table selection / bulk bar.
  * The theme toggle reuses [data-vw="theme-toggle"], handled by theme.js.

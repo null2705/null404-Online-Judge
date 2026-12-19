@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.File;
 import java.lang.management.ManagementFactory;
@@ -31,8 +31,8 @@ import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.model.Language;
-import org.verwandlung.voj.judger.model.Problem;
+import org.verwandlung.hvoj.judger.model.Language;
+import org.verwandlung.hvoj.judger.model.Problem;
 
 /**
  * Decides what a compilation or a run of a submission gets: its command line, its environment and

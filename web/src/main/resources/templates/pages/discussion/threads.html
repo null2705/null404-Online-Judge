@@ -7,22 +7,22 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="#{voj.discussion.threads.title} + ' | ' + ${websiteName}">Discussion</title>
+    <title th:text="#{hvoj.discussion.threads.title} + ' | ' + ${websiteName}">Discussion</title>
 </head>
 <body>
     <div layout:fragment="content">
         <!-- PAGE HEADER -->
         <section class="vw-pagehead">
-            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{voj.include.header.nav-discussion}">~/discussion</div>
+            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{hvoj.include.header.nav-discussion}">~/discussion</div>
             <div class="vw-pagehead-row">
                 <div>
-                    <h1 th:text="#{voj.discussion.threads.title}">Discussion</h1>
-                    <div class="sub" th:text="#{voj.discussion.threads.subtitle}">ask questions, share solutions</div>
+                    <h1 th:text="#{hvoj.discussion.threads.title}">Discussion</h1>
+                    <div class="sub" th:text="#{hvoj.discussion.threads.subtitle}">ask questions, share solutions</div>
                 </div>
-                <a class="vw-btn vw-btn-accent" th:if="${isLogin}" th:href="@{/discussion/new}">+ <span th:text="#{voj.discussion.threads.new-discussion}">New thread</span></a>
+                <a class="vw-btn vw-btn-accent" th:if="${isLogin}" th:href="@{/discussion/new}">+ <span th:text="#{hvoj.discussion.threads.new-discussion}">New thread</span></a>
             </div>
             <div class="vw-chipfilter">
-                <a th:href="@{/discussion}" th:classappend="${selectedTopicSlug == null or selectedTopicSlug == ''} ? 'active'" th:text="#{voj.discussion.threads.all}">All</a>
+                <a th:href="@{/discussion}" th:classappend="${selectedTopicSlug == null or selectedTopicSlug == ''} ? 'active'" th:text="#{hvoj.discussion.threads.all}">All</a>
                 <a th:each="entry : ${discussionTopics}"
                    th:href="@{/discussion(topicSlug=${entry.key.discussionTopicSlug})}"
                    th:classappend="${selectedTopicSlug == entry.key.discussionTopicSlug} ? 'active'"
@@ -35,10 +35,10 @@
             <div class="vw-tablewrap">
                 <div class="vw-table vw-table-threads">
                     <div class="vw-table-head">
-                        <div th:text="#{voj.discussion.threads.col-thread}">THREAD</div>
-                        <div class="vw-thide" th:text="#{voj.discussion.threads.col-category}">CATEGORY</div>
-                        <div th:text="#{voj.discussion.threads.col-replies}">REPLIES</div>
-                        <div class="vw-thide" th:text="#{voj.discussion.threads.col-activity}">LAST ACTIVITY</div>
+                        <div th:text="#{hvoj.discussion.threads.col-thread}">THREAD</div>
+                        <div class="vw-thide" th:text="#{hvoj.discussion.threads.col-category}">CATEGORY</div>
+                        <div th:text="#{hvoj.discussion.threads.col-replies}">REPLIES</div>
+                        <div class="vw-thide" th:text="#{hvoj.discussion.threads.col-activity}">LAST ACTIVITY</div>
                     </div>
                     <div id="discussion-threads">
                         <a class="vw-table-row discussion-thread" th:each="discussionThread : ${discussionThreads}"
@@ -75,14 +75,14 @@
                     </div>
                 </div>
             </div>
-            <div th:replace="~{fragments/chrome :: loadmore('more-discussion-threads', #{voj.discussion.threads.more-discussion})}"></div>
+            <div th:replace="~{fragments/chrome :: loadmore('more-discussion-threads', #{hvoj.discussion.threads.more-discussion})}"></div>
         </section>
     </div>
 
     <th:block layout:fragment="scripts">
     <script type="text/javascript" th:inline="javascript">
         createLoadMore('#more-discussion-threads', {
-            doneText: [[#{voj.discussion.threads.no-more-discussion}]],
+            doneText: [[#{hvoj.discussion.threads.no-more-discussion}]],
             url: [[@{/discussion/getDiscussionThreads.action}]],
             data: function() {
                 return { 'startIndex': $('.discussion-thread').length, 'topicSlug': [[${selectedTopicSlug}]], 'problemId': [[${problemId}]] };

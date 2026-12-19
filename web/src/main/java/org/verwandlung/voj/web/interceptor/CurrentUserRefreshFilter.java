@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.interceptor;
+package org.verwandlung.hweb.interceptor;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -35,11 +35,11 @@ import org.springframework.security.web.context.HttpSessionSecurityContextReposi
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.VojUserDetails;
-import org.verwandlung.voj.web.service.UserService;
-import org.verwandlung.voj.web.util.LogSanitizer;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.VojUserDetails;
+import org.verwandlung.hweb.service.UserService;
+import org.verwandlung.hweb.util.LogSanitizer;
 
 /**
  * Re-validates the logged-in user on every request.

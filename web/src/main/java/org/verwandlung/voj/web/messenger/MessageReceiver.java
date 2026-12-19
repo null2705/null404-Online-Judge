@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.messenger;
+package org.verwandlung.hweb.messenger;
 
 import jakarta.jms.JMSException;
 import jakarta.jms.MapMessage;
@@ -26,7 +26,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
-import org.verwandlung.voj.web.util.LogSanitizer;
+import org.verwandlung.hweb.util.LogSanitizer;
 
 /**
  * The message receiving service. Receives the progress of the judgings, which the judgers publish

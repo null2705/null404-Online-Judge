@@ -3,8 +3,8 @@
 The images are built from the **repository root** as the build context (the
 Dockerfiles `COPY` in the source tree, they no longer clone from GitHub).
 
-The published `zjhzxhz/voj.web` and `zjhzxhz/voj.judger` images on
-[Docker Hub](https://hub.docker.com/r/zjhzxhz/voj.web/) are built and pushed
+The published `zjhzxhz/hweb` and `zjhzxhz/voj.judger` images on
+[Docker Hub](https://hub.docker.com/r/zjhzxhz/hweb/) are built and pushed
 automatically by the [`docker.yml`](../.github/workflows/docker.yml) GitHub
 Actions workflow on every push to `master`. Docker Hub itself does not build
 anything.
@@ -25,7 +25,7 @@ scripts/run-docker.sh
 
 `scripts/run-docker.sh` builds both images, generates a strong random judger API
 token and judger password (and, when building locally, a database password), and
-starts the `voj.web` and `voj.judger` containers on a shared network, passing the
+starts the `hweb` and `hvoj.judger` containers on a shared network, passing the
 secrets in as environment variables (printed once at the end). To run the
 published images instead of building locally, use `VOJ_PULL=1 scripts/run-docker.sh`.
 
@@ -92,13 +92,13 @@ examples are in [`reverse-proxy/`](reverse-proxy/). Three things matter:
 
 The images are **generic**: every deployment knob (database, message queue, mail,
 URLs, the judger token) is read from a `VOJ_*` environment variable **at run
-time**, resolved by the app from `voj.properties`. Nothing is baked into the jar,
+time**, resolved by the app from `hvoj.properties`. Nothing is baked into the jar,
 so you reconfigure with `docker run -e ...` — no rebuild to change a password, a
 URL, or to move behind a reverse proxy. The most common variables:
 
 | Variable | Applies to | Default | Purpose |
 | --- | --- | --- | --- |
-| `VOJ_DB_HOST` / `VOJ_DB_PORT` / `VOJ_DB_NAME` | web, judger | `voj.web` (image) / `3306` / `voj` | Database location |
+| `VOJ_DB_HOST` / `VOJ_DB_PORT` / `VOJ_DB_NAME` | web, judger | `hweb` (image) / `3306` / `voj` | Database location |
 | `VOJ_DB_USERNAME` / `VOJ_DB_PASSWORD` | web, judger | `voj` / `voj` | Database credentials |
 | `VOJ_JMS_BROKER_URL` | web, judger | `tcp://0.0.0.0:61616` (web) | ActiveMQ connector |
 | `VOJ_JMS_BROKER_EMBEDDED` | web | `true` | Host the broker in the web process |
@@ -117,7 +117,7 @@ to the externally visible URL so generated links, e-mails and assets are correct
 
 There is no default account or token to guess. On its first start the web
 container creates an administrator with a random password and prints it once
-in the container log (`docker logs voj.web`, or `docker compose logs web`), not
+in the container log (`docker logs hweb`, or `docker compose logs web`), not
 in the log files of the web app. Without `VOJ_JUDGER_API_TOKEN` and
 `VOJ_JUDGER_PASSWORD`, it also generates the judger token and the password of
 the judgers' account, prints them once and keeps them in the database volume;
@@ -149,7 +149,7 @@ scripts/build-docker.sh web
 scripts/build-docker.sh judger
 
 # Equivalent raw docker command (note: context is the repo root "." )
-docker build -t zjhzxhz/voj.web -f docker/web/Dockerfile .
+docker build -t zjhzxhz/hweb -f docker/web/Dockerfile .
 docker build -t zjhzxhz/voj.judger -f docker/judger/Dockerfile .
 ```
 
@@ -160,13 +160,13 @@ remember to start the web container with a matching `-e VOJ_DB_PASSWORD=...`:
 ```
 docker build \
   --build-arg MYSQL_USER_PASS=s3cr3t \
-  -t zjhzxhz/voj.web -f docker/web/Dockerfile .
+  -t zjhzxhz/hweb -f docker/web/Dockerfile .
 ```
 
 You can also pull the prebuilt images from Docker Hub:
 
 ```
-docker pull zjhzxhz/voj.web
+docker pull zjhzxhz/hweb
 docker pull zjhzxhz/voj.judger
 ```
 
@@ -183,15 +183,15 @@ docker network create voj
 # Web (MySQL + ActiveMQ + the Spring Boot web app with embedded Tomcat live here)
 # By default the broker is embedded in the web process (saves a JVM, ~150 MB+);
 # run with -e VOJ_JMS_BROKER_EMBEDDED=false to use a standalone broker.
-docker run -d --name voj.web --network voj --restart unless-stopped -p 8080:8080 \
+docker run -d --name hweb --network voj --restart unless-stopped -p 8080:8080 \
   -e VOJ_JUDGER_API_TOKEN=your-shared-secret \
   -e VOJ_JUDGER_PASSWORD=your-judger-password \
-  zjhzxhz/voj.web
+  zjhzxhz/hweb
 
-# Judger (resolves "voj.web" over the shared network; the token and the password
+# Judger (resolves "hweb" over the shared network; the token and the password
 # must match the web's). A judger that runs into a fatal error exits for Docker to
 # restart it.
-docker run -d --name voj.judger --network voj --restart unless-stopped \
+docker run -d --name hvoj.judger --network voj --restart unless-stopped \
   -e VOJ_JUDGER_API_TOKEN=your-shared-secret \
   -e VOJ_JUDGER_PASSWORD=your-judger-password \
   zjhzxhz/voj.judger

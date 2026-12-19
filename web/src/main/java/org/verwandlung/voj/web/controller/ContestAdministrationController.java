@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
@@ -38,18 +38,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.interceptor.AdministrationSection;
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.model.Problem;
-import org.verwandlung.voj.web.model.ProblemDifficulty;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.service.ProblemService;
-import org.verwandlung.voj.web.util.JsonUtils;
-import org.verwandlung.voj.web.util.LogSanitizer;
-import org.verwandlung.voj.web.util.Pagination;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.interceptor.AdministrationSection;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.model.Problem;
+import org.verwandlung.hweb.model.ProblemDifficulty;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.service.ProblemService;
+import org.verwandlung.hweb.util.JsonUtils;
+import org.verwandlung.hweb.util.LogSanitizer;
+import org.verwandlung.hweb.util.Pagination;
 
 /**
  * The contest administration: contests and their contestants.

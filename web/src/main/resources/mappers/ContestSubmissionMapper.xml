@@ -2,29 +2,29 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.ContestSubmissionMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.ContestSubmissionMapper">
 	<!-- ResultMap -->
 	<!-- A contest submission with only what the contest pages and the leaderboards read: the
 	     identifiers, the time, the verdict and the score. The leaderboards load every submission of
 	     a contest, so this is a single join instead of one nested query (with the source code) per
 	     submission. -->
-	<resultMap id="ContestSubmissionResultMap" type="org.verwandlung.voj.web.model.ContestSubmission">
-		<association property="contest" javaType="org.verwandlung.voj.web.model.Contest">
+	<resultMap id="ContestSubmissionResultMap" type="org.verwandlung.hweb.model.ContestSubmission">
+		<association property="contest" javaType="org.verwandlung.hweb.model.Contest">
 			<id property="contestId" column="contest_id" />
 		</association>
-		<association property="submission" javaType="org.verwandlung.voj.web.model.Submission">
+		<association property="submission" javaType="org.verwandlung.hweb.model.Submission">
 			<id property="submissionId" column="submission_id" />
 			<result property="submitTime" column="submission_submit_time" />
 			<result property="usedTime" column="submission_used_time" />
 			<result property="usedMemory" column="submission_used_memory" />
 			<result property="judgeScore" column="submission_judge_score" />
-			<association property="problem" javaType="org.verwandlung.voj.web.model.Problem">
+			<association property="problem" javaType="org.verwandlung.hweb.model.Problem">
 				<id property="problemId" column="problem_id" />
 			</association>
-			<association property="user" javaType="org.verwandlung.voj.web.model.User">
+			<association property="user" javaType="org.verwandlung.hweb.model.User">
 				<id property="uid" column="uid" />
 			</association>
-			<association property="judgeResult" javaType="org.verwandlung.voj.web.model.JudgeResult">
+			<association property="judgeResult" javaType="org.verwandlung.hweb.model.JudgeResult">
 				<id property="judgeResultSlug" column="submission_judge_result" />
 				<result property="judgeResultName" column="judge_result_name" />
 			</association>
@@ -81,7 +81,7 @@
 		WHERE submission_id = #{submissionId}
 	</select>
 	<insert id="createContestSubmission" 
-		parameterType="org.verwandlung.voj.web.model.ContestSubmission">
+		parameterType="org.verwandlung.hweb.model.ContestSubmission">
 		INSERT INTO voj_contest_submissions (contest_id, submission_id)
 		VALUES (#{contest.contestId}, #{submission.submissionId})
 	</insert>

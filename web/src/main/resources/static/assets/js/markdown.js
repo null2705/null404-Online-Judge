@@ -1,5 +1,5 @@
 /*!
- * Markdown helpers for VOJ.
+ * Markdown helpers for hvoj.
  *
  *   renderMarkdown(text)     -> sanitized HTML via markdown-it (display + editor preview).
  *   createMarkdownEditor(el) -> a lightweight write/preview editor wrapped around a <textarea>.

@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.mapper;
+package org.verwandlung.hweb.mapper;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -24,9 +24,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.model.ContestContestant;
-import org.verwandlung.voj.web.model.User;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.model.ContestContestant;
+import org.verwandlung.hweb.model.User;
 
 import java.util.List;
 

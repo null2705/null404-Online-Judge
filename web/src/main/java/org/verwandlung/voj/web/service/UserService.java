@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -45,23 +45,23 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.EmailValidationMapper;
-import org.verwandlung.voj.web.mapper.LanguageMapper;
-import org.verwandlung.voj.web.mapper.UserGroupMapper;
-import org.verwandlung.voj.web.mapper.UserMapper;
-import org.verwandlung.voj.web.mapper.UserMetaMapper;
-import org.verwandlung.voj.web.model.EmailValidation;
-import org.verwandlung.voj.web.model.Language;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.UserMeta;
-import org.verwandlung.voj.web.util.DigestUtils;
-import org.verwandlung.voj.web.util.FailureLimiter;
-import org.verwandlung.voj.web.util.HtmlTextFilter;
-import org.verwandlung.voj.web.util.InputValidator;
-import org.verwandlung.voj.web.util.JsonUtils;
-import org.verwandlung.voj.web.util.MailSender;
-import org.verwandlung.voj.web.util.OffensiveWordFilter;
+import org.verwandlung.hweb.mapper.EmailValidationMapper;
+import org.verwandlung.hweb.mapper.LanguageMapper;
+import org.verwandlung.hweb.mapper.UserGroupMapper;
+import org.verwandlung.hweb.mapper.UserMapper;
+import org.verwandlung.hweb.mapper.UserMetaMapper;
+import org.verwandlung.hweb.model.EmailValidation;
+import org.verwandlung.hweb.model.Language;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.UserMeta;
+import org.verwandlung.hweb.util.DigestUtils;
+import org.verwandlung.hweb.util.FailureLimiter;
+import org.verwandlung.hweb.util.HtmlTextFilter;
+import org.verwandlung.hweb.util.InputValidator;
+import org.verwandlung.hweb.util.JsonUtils;
+import org.verwandlung.hweb.util.MailSender;
+import org.verwandlung.hweb.util.OffensiveWordFilter;
 
 /**
  * The business logic layer of the User class.

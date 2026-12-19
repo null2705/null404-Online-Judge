@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.config;
+package org.verwandlung.hvoj.judger.config;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,10 +23,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 
-import org.verwandlung.voj.judger.core.IsolateRunner;
-import org.verwandlung.voj.judger.core.Runner;
-import org.verwandlung.voj.judger.core.SandboxRunner;
-import org.verwandlung.voj.judger.util.FileSystemUtils;
+import org.verwandlung.hvoj.judger.core.IsolateRunner;
+import org.verwandlung.hvoj.judger.core.Runner;
+import org.verwandlung.hvoj.judger.core.SandboxRunner;
+import org.verwandlung.hvoj.judger.util.FileSystemUtils;
 
 /**
  * Selects the {@link SandboxRunner} by {@code judger.sandbox}. Both backends carry out the same

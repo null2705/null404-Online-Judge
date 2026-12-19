@@ -23,7 +23,7 @@
     <!-- Analytics (rendered only when configured). The gtag.js snippet is async, so placing it
          high in <head> — Google's recommendation — captures the pageview early without blocking. -->
     <th:block th:if="${googleAnalyticsCode != null and googleAnalyticsCode != ''}" th:utext="${googleAnalyticsCode}"></th:block>
-    <title th:text="${websiteName}">Verwandlung Online Judge</title>
+    <title th:text="${websiteName}">null404</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Search engine and link-preview metadata. Detail pages supply pageDescription (and their
          own og:title); the other pages fall back to the site-wide description and <title>. -->
@@ -41,9 +41,9 @@
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
     <!-- Icon -->
-    <link th:href="|${cdnUrl}/img/favicon.svg?v=${version}|" rel="icon" type="image/svg+xml" />
-    <link th:href="|${cdnUrl}/img/favicon.ico?v=${version}|" rel="alternate icon" type="image/x-icon" />
-    <link th:href="|${cdnUrl}/img/apple-touch-icon.png?v=${version}|" rel="apple-touch-icon" />
+    <link th:href="@{/favicon.svg}" rel="icon" type="image/svg+xml" />
+    <link th:href="@{/favicon.svg}" rel="alternate icon" type="image/x-icon" />
+    <link th:href="@{/favicon.svg}" rel="apple-touch-icon" />
     <!-- UI system (self-hosted fonts + theme variables + components live in app.css). -->
     <link rel="stylesheet" type="text/css" th:href="|${cdnUrl}/css/app.css?v=${version}|" />
 </head>

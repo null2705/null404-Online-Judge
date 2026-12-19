@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.util;
+package org.verwandlung.hweb.util;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,8 +27,8 @@ import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.web.mapper.OffensiveWordMapper;
-import org.verwandlung.voj.web.service.OptionService;
+import org.verwandlung.hweb.mapper.OffensiveWordMapper;
+import org.verwandlung.hweb.service.OptionService;
 
 /**
  * The offensive word filtering class.

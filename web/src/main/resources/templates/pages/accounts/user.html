@@ -8,7 +8,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="#{voj.accounts.user.title} + ': ' + ${user.username} + ' | ' + ${websiteName}">User</title>
+    <title th:text="#{hvoj.accounts.user.title} + ': ' + ${user.username} + ' | ' + ${websiteName}">User</title>
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
 </head>
 <body>
@@ -27,12 +27,12 @@
                     <div class="vw-profile-meta">
                         <span th:if="${!#strings.isEmpty(displayName)}" th:text="${displayName} + ' · '">Display Name · </span>
                         <span th:if="${!#strings.isEmpty(location)}" th:text="${location} + ' · '">Location · </span>
-                        <span th:text="#{voj.accounts.user.joined-on} + ' ' + ${@dateFormatter.parseDateLong(registerTime, language)}">joined</span>
+                        <span th:text="#{hvoj.accounts.user.joined-on} + ' ' + ${@dateFormatter.parseDateLong(registerTime, language)}">joined</span>
                     </div>
                     <p class="vw-profile-bio markdown" th:if="${!#strings.isEmpty(aboutMe)}" th:text="${aboutMe}">bio</p>
                     <div class="vw-profile-contact">
                         <span th:if="${isLogin and myProfile != null and (myProfile.uid == user.uid or (myProfile.userGroup != null and myProfile.userGroup.userGroupSlug == 'administrators'))}">&#9993; <span th:text="${user.email}">email</span></span>
-                        <span th:if="${isLogin and myProfile != null and myProfile.uid == user.uid and !user.emailVerified}"><span th:text="#{voj.accounts.user.email-unverified}">Unverified</span> &middot; <button type="button" class="vw-resend-verification" id="resend-verification" th:text="#{voj.accounts.user.resend-verification}">Resend verification email</button></span>
+                        <span th:if="${isLogin and myProfile != null and myProfile.uid == user.uid and !user.emailVerified}"><span th:text="#{hvoj.accounts.user.email-unverified}">Unverified</span> &middot; <button type="button" class="vw-resend-verification" id="resend-verification" th:text="#{hvoj.accounts.user.resend-verification}">Resend verification email</button></span>
                         <span th:if="${!#strings.isEmpty(website)}">&#9740; <a th:href="${website}" target="_blank" th:text="${website}">website</a></span>
                         <span th:if="${socialLinks != null and !#strings.isEmpty(socialLinks['GitHub'])}">&#9881; <a th:href="|https://github.com/${socialLinks['GitHub']}|" target="_blank" th:text="|github.com/${socialLinks['GitHub']}|">github</a></span>
                     </div>
@@ -41,7 +41,7 @@
                 <!--/* Owner-only edit trigger. Opens the // edit-profile modal (below), which
                        posts to /accounts/updateProfile.action. */-->
                 <button type="button" class="vw-edit-btn" id="edit-profile-btn"
-                        th:if="${isLogin and myProfile != null and myProfile.uid == user.uid}">$ <span th:text="#{voj.accounts.user.edit-profile}">edit-profile</span></button>
+                        th:if="${isLogin and myProfile != null and myProfile.uid == user.uid}">$ <span th:text="#{hvoj.accounts.user.edit-profile}">edit-profile</span></button>
             </div>
         </section>
 
@@ -50,16 +50,16 @@
             <!-- LEFT: STATS -->
             <div class="vw-profile-side">
                 <div class="vw-pstats">
-                    <div class="vw-pstat"><div class="v vw-accent" th:text="${accepted}">0</div><div class="k" th:text="#{voj.accounts.user.accepted}">SOLVED</div></div>
-                    <div class="vw-pstat"><div class="v" th:text="${#numbers.formatInteger(total, 1, 'COMMA')}">0</div><div class="k" th:text="#{voj.accounts.user.submit}">SUBMISSIONS</div></div>
-                    <div class="vw-pstat"><div class="v" th:text="${total == 0 ? '0%' : #numbers.formatDecimal(accepted * 100.0 / total, 1, 0) + '%'}">0%</div><div class="k" th:text="#{voj.accounts.user.acceptance}">ACCEPTANCE</div></div>
-                    <div class="vw-pstat"><div class="v" th:text="${contestsAttended}">0</div><div class="k" th:text="#{voj.accounts.user.contests}">CONTESTS</div></div>
+                    <div class="vw-pstat"><div class="v vw-accent" th:text="${accepted}">0</div><div class="k" th:text="#{hvoj.accounts.user.accepted}">SOLVED</div></div>
+                    <div class="vw-pstat"><div class="v" th:text="${#numbers.formatInteger(total, 1, 'COMMA')}">0</div><div class="k" th:text="#{hvoj.accounts.user.submit}">SUBMISSIONS</div></div>
+                    <div class="vw-pstat"><div class="v" th:text="${total == 0 ? '0%' : #numbers.formatDecimal(accepted * 100.0 / total, 1, 0) + '%'}">0%</div><div class="k" th:text="#{hvoj.accounts.user.acceptance}">ACCEPTANCE</div></div>
+                    <div class="vw-pstat"><div class="v" th:text="${contestsAttended}">0</div><div class="k" th:text="#{hvoj.accounts.user.contests}">CONTESTS</div></div>
                 </div>
 
                 <!-- SOLVED BY DIFFICULTY -->
                 <div class="vw-card" th:if="${solvedByDifficulty != null and !solvedByDifficulty.isEmpty()}">
                     <div class="vw-card-body">
-                        <div class="vw-side-label" th:text="'// ' + #{voj.accounts.user.solved-by-difficulty}">// SOLVED BY DIFFICULTY</div>
+                        <div class="vw-side-label" th:text="'// ' + #{hvoj.accounts.user.solved-by-difficulty}">// SOLVED BY DIFFICULTY</div>
                         <div class="vw-pdiff-row" th:each="d : ${solvedByDifficulty}">
                             <div class="vw-pdiff-head">
                                 <span class="vw-pdiff-name" th:classappend="|vw-pdiff-${d['slug']}|" th:text="${d['name']}">Easy</span>
@@ -76,7 +76,7 @@
                 <div class="vw-card">
                     <div class="vw-card-body">
                         <div class="vw-between vw-mb-14">
-                            <div class="vw-eyebrow vw-block-label vw-mb0" th:text="'// ' + #{voj.accounts.user.activity}">// ACTIVITY</div>
+                            <div class="vw-eyebrow vw-block-label vw-mb0" th:text="'// ' + #{hvoj.accounts.user.activity}">// ACTIVITY</div>
                             <span id="heatmap-total" class="vw-muted"></span>
                         </div>
                         <div id="submissions-calendar"></div>
@@ -85,10 +85,10 @@
 
                 <div class="vw-card">
                     <div class="vw-card-strip vw-between">
-                        <span>// <span th:text="#{voj.accounts.user.recent-submissions}">RECENT SUBMISSIONS</span></span>
-                        <a class="vw-link-sm" th:href="@{/submission(username=${user.username})}" th:text="#{voj.common.all} + ' →'">all &rarr;</a>
+                        <span>// <span th:text="#{hvoj.accounts.user.recent-submissions}">RECENT SUBMISSIONS</span></span>
+                        <a class="vw-link-sm" th:href="@{/submission(username=${user.username})}" th:text="#{hvoj.common.all} + ' →'">all &rarr;</a>
                     </div>
-                    <p class="vw-muted vw-card-body" th:if="${recentSubmissions == null or recentSubmissions.isEmpty()}" th:text="#{voj.accounts.user.no-submissions}">No Submissions.</p>
+                    <p class="vw-muted vw-card-body" th:if="${recentSubmissions == null or recentSubmissions.isEmpty()}" th:text="#{hvoj.accounts.user.no-submissions}">No Submissions.</p>
                     <div th:unless="${recentSubmissions == null or recentSubmissions.isEmpty()}">
                         <a class="vw-recent-row" th:each="submission : ${recentSubmissions}"
                            th:href="@{/submission/{id}(id=${submission.submissionId})}"
@@ -114,59 +114,59 @@
         <dialog class="vw-pmodal" id="edit-profile-modal" aria-labelledby="edit-profile-title"
              th:if="${isLogin and myProfile != null and myProfile.uid == user.uid}">
                 <div class="vw-pmodal-head">
-                    <span class="vw-pmodal-eyebrow" id="edit-profile-title" th:text="'// ' + #{voj.accounts.user.edit-profile}">// edit-profile</span>
-                    <button type="button" class="vw-pmodal-close" data-edit-dismiss th:title="#{voj.include.header.close}" th:aria-label="#{voj.include.header.close}"><span aria-hidden="true">&#10005;</span></button>
+                    <span class="vw-pmodal-eyebrow" id="edit-profile-title" th:text="'// ' + #{hvoj.accounts.user.edit-profile}">// edit-profile</span>
+                    <button type="button" class="vw-pmodal-close" data-edit-dismiss th:title="#{hvoj.include.header.close}" th:aria-label="#{hvoj.include.header.close}"><span aria-hidden="true">&#10005;</span></button>
                 </div>
                 <form id="edit-profile-form" method="POST">
                     <div class="vw-pmodal-body">
                         <div class="vw-alert vw-alert-error hide" id="edit-profile-error" role="alert"></div>
                         <div class="vw-pmodal-grid">
                             <div class="vw-pmodal-field">
-                                <label class="vw-label" for="edit-display-name" th:text="#{voj.accounts.user.display-name}">Display Name</label>
+                                <label class="vw-label" for="edit-display-name" th:text="#{hvoj.accounts.user.display-name}">Display Name</label>
                                 <input class="vw-input" id="edit-display-name" name="displayName" type="text" maxlength="64" autocomplete="name" autofocus th:value="${displayName}" />
                             </div>
                             <div class="vw-pmodal-field">
-                                <label class="vw-label" for="edit-username" th:text="#{voj.accounts.user.username} + ' · ' + #{voj.accounts.user.locked}">Username · Locked</label>
+                                <label class="vw-label" for="edit-username" th:text="#{hvoj.accounts.user.username} + ' · ' + #{hvoj.accounts.user.locked}">Username · Locked</label>
                                 <input class="vw-input" id="edit-username" type="text" readonly th:value="${user.username}" />
                             </div>
                         </div>
                         <div class="vw-pmodal-grid">
                             <div class="vw-pmodal-field">
-                                <label class="vw-label" for="edit-location" th:text="#{voj.accounts.dashboard.location}">Location</label>
+                                <label class="vw-label" for="edit-location" th:text="#{hvoj.accounts.dashboard.location}">Location</label>
                                 <input class="vw-input" id="edit-location" name="location" type="text" maxlength="128"
-                                       th:value="${location}" th:placeholder="#{voj.accounts.dashboard.location-example}" />
+                                       th:value="${location}" th:placeholder="#{hvoj.accounts.dashboard.location-example}" />
                             </div>
                             <div class="vw-pmodal-field">
-                                <label class="vw-label" for="edit-email" th:text="#{voj.accounts.dashboard.email}">Email</label>
+                                <label class="vw-label" for="edit-email" th:text="#{hvoj.accounts.dashboard.email}">Email</label>
                                 <input class="vw-input" id="edit-email" name="email" type="email" maxlength="64" autocomplete="email" spellcheck="false" th:value="${user.email}" />
                             </div>
                         </div>
                         <div class="vw-pmodal-field">
-                            <label class="vw-label" for="edit-password" th:text="#{voj.accounts.dashboard.current-password}">Current Password</label>
+                            <label class="vw-label" for="edit-password" th:text="#{hvoj.accounts.dashboard.current-password}">Current Password</label>
                             <input class="vw-input" id="edit-password" type="password" autocomplete="current-password"
-                                   th:placeholder="#{voj.accounts.dashboard.current-password-hint}" />
+                                   th:placeholder="#{hvoj.accounts.dashboard.current-password-hint}" />
                         </div>
                         <div class="vw-pmodal-grid">
                             <div class="vw-pmodal-field">
-                                <label class="vw-label" for="edit-website" th:text="#{voj.accounts.dashboard.website}">Website</label>
+                                <label class="vw-label" for="edit-website" th:text="#{hvoj.accounts.dashboard.website}">Website</label>
                                 <input class="vw-input" id="edit-website" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" maxlength="255"
                                        th:value="${website}" placeholder="https://" />
                             </div>
                             <div class="vw-pmodal-field">
-                                <label class="vw-label" for="edit-github" th:text="#{voj.accounts.user.github}">GitHub</label>
-                                <input class="vw-input" id="edit-github" type="text" maxlength="64" spellcheck="false" autocapitalize="off" th:placeholder="#{voj.accounts.user.username}"
+                                <label class="vw-label" for="edit-github" th:text="#{hvoj.accounts.user.github}">GitHub</label>
+                                <input class="vw-input" id="edit-github" type="text" maxlength="64" spellcheck="false" autocapitalize="off" th:placeholder="#{hvoj.accounts.user.username}"
                                        th:value="${socialLinks != null ? socialLinks['GitHub'] : ''}" />
                             </div>
                         </div>
                         <div class="vw-pmodal-field">
-                            <label class="vw-label" for="edit-about-me" th:text="#{voj.accounts.user.about-me}">About Me</label>
+                            <label class="vw-label" for="edit-about-me" th:text="#{hvoj.accounts.user.about-me}">About Me</label>
                             <textarea class="vw-input" id="edit-about-me" name="aboutMe" rows="3" maxlength="256"
-                                      th:placeholder="#{voj.accounts.dashboard.introduce-yourself}" th:text="${aboutMe}"></textarea>
+                                      th:placeholder="#{hvoj.accounts.dashboard.introduce-yourself}" th:text="${aboutMe}"></textarea>
                         </div>
                     </div>
                     <div class="vw-pmodal-foot">
-                        <button type="button" class="vw-btn vw-btn-sm" data-edit-dismiss th:text="#{voj.accounts.user.cancel}">Cancel</button>
-                        <button type="submit" class="vw-btn vw-btn-sm vw-btn-accent" id="edit-profile-submit">$ <span th:text="#{voj.accounts.user.save-changes}">Save Changes</span></button>
+                        <button type="button" class="vw-btn vw-btn-sm" data-edit-dismiss th:text="#{hvoj.accounts.user.cancel}">Cancel</button>
+                        <button type="submit" class="vw-btn vw-btn-sm vw-btn-accent" id="edit-profile-submit">$ <span th:text="#{hvoj.accounts.user.save-changes}">Save Changes</span></button>
                     </div>
                 </form>
         </dialog>
@@ -188,9 +188,9 @@
                 success: function(result) {
                     VojHeatmap.render('#submissions-calendar', result['totalSubmissions'], {
                         totalElement: '#heatmap-total',
-                        totalLabel: [[#{voj.common.heatmap.submissions-last-year}]],
-                        lessLabel:  [[#{voj.common.heatmap.less}]],
-                        moreLabel:  [[#{voj.common.heatmap.more}]]
+                        totalLabel: [[#{hvoj.common.heatmap.submissions-last-year}]],
+                        lessLabel:  [[#{hvoj.common.heatmap.less}]],
+                        moreLabel:  [[#{hvoj.common.heatmap.more}]]
                     });
                 }
             });
@@ -206,16 +206,16 @@
                 dataType: 'JSON',
                 success: function(result) {
                     if (result['isSuccessful']) {
-                        vojAlert([[#{voj.accounts.user.verification-sent}]]);
+                        vojAlert([[#{hvoj.accounts.user.verification-sent}]]);
                     } else if (result['isRateLimited']) {
-                        vojAlert([[#{voj.accounts.user.verification-rate-limited}]]);
+                        vojAlert([[#{hvoj.accounts.user.verification-rate-limited}]]);
                     } else if (result['isEmailVerified']) {
                         window.location.reload();
                     } else {
-                        vojAlert([[#{voj.accounts.user.verification-failed}]]);
+                        vojAlert([[#{hvoj.accounts.user.verification-failed}]]);
                     }
                 },
-                error: function() { vojAlert([[#{voj.accounts.user.verification-failed}]]); },
+                error: function() { vojAlert([[#{hvoj.accounts.user.verification-failed}]]); },
                 complete: function() { $button.prop('disabled', false); }
             });
         });
@@ -239,7 +239,7 @@
         function onUpdateProfile() {
             var $submit = $('#edit-profile-submit');
             $('#edit-profile-error').addClass('hide').empty();
-            $submit.attr('disabled', 'disabled').html([[#{voj.accounts.dashboard.please-wait}]]);
+            $submit.attr('disabled', 'disabled').html([[#{hvoj.accounts.dashboard.please-wait}]]);
 
             var social = existingSocialLinks || {};
             var github = $('#edit-github').val().trim();
@@ -260,8 +260,8 @@
                 dataType: 'JSON',
                 success: function(result) { processUpdateProfileResult(result); },
                 error: function() {
-                    $('#edit-profile-error').html([[#{voj.accounts.dashboard.invalid-token}]]).removeClass('hide');
-                    $('#edit-profile-submit').removeAttr('disabled').html('$ ' + [[#{voj.accounts.user.save-changes}]]);
+                    $('#edit-profile-error').html([[#{hvoj.accounts.dashboard.invalid-token}]]).removeClass('hide');
+                    $('#edit-profile-submit').removeAttr('disabled').html('$ ' + [[#{hvoj.accounts.user.save-changes}]]);
                 }
             });
         }
@@ -269,7 +269,7 @@
             if (result['isSuccessful']) {
                 var reload = function() { window.location.reload(); };
                 if (result['isEmailVerificationSent']) {
-                    vojAlert([[#{voj.accounts.dashboard.email-verification-sent}]]).then(reload);
+                    vojAlert([[#{hvoj.accounts.dashboard.email-verification-sent}]]).then(reload);
                 } else {
                     reload();
                 }
@@ -277,33 +277,33 @@
             }
             var errorMessage = '';
             if (result['isEmailEmpty']) {
-                errorMessage += [[#{voj.accounts.dashboard.email-empty}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.email-empty}]] + '<br>';
             } else if (!result['isEmailLegal']) {
-                errorMessage += [[#{voj.accounts.dashboard.email-illegal}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.email-illegal}]] + '<br>';
             } else if (result['isEmailExists']) {
-                errorMessage += [[#{voj.accounts.dashboard.email-existing}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.email-existing}]] + '<br>';
             } else if (result['isPasswordCheckThrottled']) {
-                errorMessage += [[#{voj.accounts.dashboard.password-check-throttled}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.password-check-throttled}]] + '<br>';
             } else if (result['isPasswordCorrect'] === false) {
-                errorMessage += [[#{voj.accounts.dashboard.current-password-incorrect}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.current-password-incorrect}]] + '<br>';
             }
             if (!result['isDisplayNameLegal']) {
-                errorMessage += [[#{voj.accounts.user.display-name-illegal}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.user.display-name-illegal}]] + '<br>';
             }
             if (!result['isLocationLegal']) {
-                errorMessage += [[#{voj.accounts.dashboard.location-illegal}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.location-illegal}]] + '<br>';
             }
             if (!result['isWebsiteLegal']) {
-                errorMessage += [[#{voj.accounts.dashboard.website-legal}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.website-legal}]] + '<br>';
             }
             if (!result['isSocialLinksLegal']) {
-                errorMessage += [[#{voj.accounts.dashboard.social-links-illegal}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.social-links-illegal}]] + '<br>';
             }
             if (!result['isAboutMeLegal']) {
-                errorMessage += [[#{voj.accounts.dashboard.about-me-legal}]] + '<br>';
+                errorMessage += [[#{hvoj.accounts.dashboard.about-me-legal}]] + '<br>';
             }
             $('#edit-profile-error').html(errorMessage).removeClass('hide');
-            $('#edit-profile-submit').removeAttr('disabled').html('$ ' + [[#{voj.accounts.user.save-changes}]]);
+            $('#edit-profile-submit').removeAttr('disabled').html('$ ' + [[#{hvoj.accounts.user.save-changes}]]);
         }
     </script>
     </th:block>

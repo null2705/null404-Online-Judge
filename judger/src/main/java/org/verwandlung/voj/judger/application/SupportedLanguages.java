@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -36,9 +36,9 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.core.Preprocessor;
-import org.verwandlung.voj.judger.mapper.LanguageMapper;
-import org.verwandlung.voj.judger.model.Language;
+import org.verwandlung.hvoj.judger.core.Preprocessor;
+import org.verwandlung.hvoj.judger.mapper.LanguageMapper;
+import org.verwandlung.hvoj.judger.model.Language;
 
 /**
  * The languages this judger supports: those whose compiler it finds on its host (see {@link

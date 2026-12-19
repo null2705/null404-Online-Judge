@@ -1,9 +1,9 @@
 # Configuration Reference
 
-Both components are configured through a `voj.properties` file on the classpath:
+Both components are configured through a `hvoj.properties` file on the classpath:
 
-- Web application: [`web/src/main/resources/voj.properties`](../web/src/main/resources/voj.properties)
-- Judger: [`judger/src/main/resources/voj.properties`](../judger/src/main/resources/voj.properties)
+- Web application: [`web/src/main/resources/hvoj.properties`](../web/src/main/resources/hvoj.properties)
+- Judger: [`judger/src/main/resources/hvoj.properties`](../judger/src/main/resources/hvoj.properties)
 
 The committed files ship with local-development defaults and placeholder secrets.
 Override them for any real deployment. The Docker images bake these values in at

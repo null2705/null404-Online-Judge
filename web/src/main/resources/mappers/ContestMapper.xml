@@ -2,9 +2,9 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.ContestMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.ContestMapper">
 	<!-- ResultMap -->
-	<resultMap id="ContestResultMap" type="org.verwandlung.voj.web.model.Contest">
+	<resultMap id="ContestResultMap" type="org.verwandlung.hweb.model.Contest">
 		<id property="contestId" column="contest_id" />
 		<result property="contestName" column="contest_name" />
 		<result property="contestNotes" column="contest_notes" />
@@ -58,7 +58,7 @@
 		WHERE contest_id = #{contestId}
 	</select>
 	<insert id="createContest" 
-		parameterType="org.verwandlung.voj.web.model.Contest"
+		parameterType="org.verwandlung.hweb.model.Contest"
 		keyProperty="contestId"
 		keyColumn="contest_id"
 		useGeneratedKeys="true">
@@ -66,7 +66,7 @@
 		VALUES (#{contestName}, #{contestNotes}, #{startTime}, #{endTime}, #{status}, #{scoring}, #{penalty}, #{freeze}, #{openRegistration})
 	</insert>
 	<update id="updateContest" 
-		parameterType="org.verwandlung.voj.web.model.Contest">
+		parameterType="org.verwandlung.hweb.model.Contest">
 		UPDATE voj_contests 
 		SET contest_name = #{contestName}, contest_notes = #{contestNotes}, contest_start_time = #{startTime}, contest_end_time = #{endTime}, contest_status = #{status}, contest_scoring = #{scoring}, contest_penalty = #{penalty}, contest_freeze = #{freeze}, contest_open_registration = #{openRegistration}
 		WHERE contest_id = #{contestId}

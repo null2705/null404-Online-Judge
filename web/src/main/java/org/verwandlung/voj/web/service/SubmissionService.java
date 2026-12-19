@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -40,17 +40,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.JudgeResultMapper;
-import org.verwandlung.voj.web.mapper.LanguageMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.mapper.SubmissionMapper;
-import org.verwandlung.voj.web.model.JudgeResult;
-import org.verwandlung.voj.web.model.Language;
-import org.verwandlung.voj.web.model.Problem;
-import org.verwandlung.voj.web.model.PublicationStatus;
-import org.verwandlung.voj.web.model.Submission;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.util.Pagination;
+import org.verwandlung.hweb.mapper.JudgeResultMapper;
+import org.verwandlung.hweb.mapper.LanguageMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.mapper.SubmissionMapper;
+import org.verwandlung.hweb.model.JudgeResult;
+import org.verwandlung.hweb.model.Language;
+import org.verwandlung.hweb.model.Problem;
+import org.verwandlung.hweb.model.PublicationStatus;
+import org.verwandlung.hweb.model.Submission;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.util.Pagination;
 
 /**
  * The business logic layer of the Submission class.

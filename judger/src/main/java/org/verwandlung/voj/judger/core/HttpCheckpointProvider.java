@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -39,7 +39,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.exception.NoCheckpointsException;
+import org.verwandlung.hvoj.judger.exception.NoCheckpointsException;
 
 /**
  * Downloads a problem's checkpoints from the web application over HTTP.

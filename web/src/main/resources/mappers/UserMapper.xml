@@ -2,28 +2,28 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.UserMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.UserMapper">
 	<!-- ResultMap -->
 	<resultMap id="UserResultMap" 
-		type="org.verwandlung.voj.web.model.User">
+		type="org.verwandlung.hweb.model.User">
 		<id property="uid" column="uid" />
 		<result property="username" column="username" />
 		<result property="password" column="password" />
 		<result property="email" column="email" />
 		<result property="isEmailVerified" column="is_email_verified" />
 		<association property="userGroup" 
-			javaType="org.verwandlung.voj.web.model.UserGroup" 
+			javaType="org.verwandlung.hweb.model.UserGroup" 
 			column="user_group_id"
-			select="org.verwandlung.voj.web.mapper.UserGroupMapper.getUserGroupUsingId" />
+			select="org.verwandlung.hweb.mapper.UserGroupMapper.getUserGroupUsingId" />
 		<association property="preferLanguage" 
-			javaType="org.verwandlung.voj.web.model.Language" 
+			javaType="org.verwandlung.hweb.model.Language" 
 			column="prefer_language_id"
-			select="org.verwandlung.voj.web.mapper.LanguageMapper.getLanguageUsingId" />
+			select="org.verwandlung.hweb.mapper.LanguageMapper.getLanguageUsingId" />
 	</resultMap>
 	
 	<!-- Methods -->
 	<select id="getNumberOfUsersUsingUserGroup" 
-		parameterType="org.verwandlung.voj.web.model.UserGroup"
+		parameterType="org.verwandlung.hweb.model.UserGroup"
 		resultType="long">
 		SELECT COUNT(*) 
 		FROM voj_users 
@@ -89,7 +89,7 @@
 		LIMIT #{offset}, #{limit}
 	</select>
 	<insert id="createUser" 
-		parameterType="org.verwandlung.voj.web.model.User"
+		parameterType="org.verwandlung.hweb.model.User"
 		keyProperty="uid" 
 		keyColumn="uid"
 		useGeneratedKeys="true">
@@ -97,7 +97,7 @@
 		VALUES (#{username}, #{password}, #{email}, #{userGroup.userGroupId}, #{preferLanguage.languageId}, #{isEmailVerified})
 	</insert>
 	<update id="updateUser"
-		parameterType="org.verwandlung.voj.web.model.User">
+		parameterType="org.verwandlung.hweb.model.User">
 		UPDATE voj_users
 		SET username = #{username}, password = #{password}, email = #{email}, user_group_id = #{userGroup.userGroupId}, prefer_language_id = #{preferLanguage.languageId}
 		WHERE uid = #{uid}

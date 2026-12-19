@@ -3,17 +3,17 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/auth}" lang="en">
 <head>
-    <title th:text="#{voj.accounts.register.title} + ' | ' + ${websiteName}">Create Account</title>
+    <title th:text="#{hvoj.accounts.register.title} + ' | ' + ${websiteName}">Create Account</title>
 </head>
 <body>
     <a layout:fragment="auth-action" class="vw-header-link vw-header-link-accent"
-       th:href="@{/accounts/login}" th:text="#{voj.accounts.register.sign-in} + ' →'">sign in &rarr;</a>
+       th:href="@{/accounts/login}" th:text="#{hvoj.accounts.register.sign-in} + ' →'">sign in &rarr;</a>
     <div layout:fragment="content">
         <section class="vw-auth">
             <div class="vw-auth-inner">
                 <div class="vw-auth-head">
-                    <div class="vw-eyebrow" th:text="'// ' + #{voj.accounts.register.eyebrow}">// REGISTER</div>
-                    <h1 th:text="#{voj.accounts.register.create-account}">Create account.</h1>
+                    <div class="vw-eyebrow" th:text="'// ' + #{hvoj.accounts.register.eyebrow}">// REGISTER</div>
+                    <h1 th:text="#{hvoj.accounts.register.create-account}">Create account.</h1>
                 </div>
 
                 <div class="vw-card vw-card-glow">
@@ -24,43 +24,43 @@
                     <div class="vw-card-body">
                         <div class="vw-alert vw-alert-error alert-error hide" role="alert"></div>
                         <div class="vw-alert vw-alert-warning" th:unless="${isAllowRegister}">
-                            <h5 th:text="#{voj.accounts.register.registration-closed}">Online Registration Closed</h5>
-                            <p th:text="#{voj.accounts.register.registration-closed-message}">Online registration is now closed.</p>
+                            <h5 th:text="#{hvoj.accounts.register.registration-closed}">Online Registration Closed</h5>
+                            <p th:text="#{hvoj.accounts.register.registration-closed-message}">Online registration is now closed.</p>
                         </div>
 
                         <form id="register-form" method="POST" th:if="${isAllowRegister}">
                             <div class="vw-formrow">
-                                <label class="vw-label" for="username" th:text="#{voj.accounts.register.username}">Username</label>
+                                <label class="vw-label" for="username" th:text="#{hvoj.accounts.register.username}">Username</label>
                                 <div class="vw-field"><span class="sigil">$</span><input id="username" name="username" type="text" maxlength="16" autocomplete="username" spellcheck="false" autocapitalize="off" required /></div>
                             </div>
                             <div class="vw-formrow">
-                                <label class="vw-label" for="email" th:text="#{voj.accounts.register.email}">Email</label>
+                                <label class="vw-label" for="email" th:text="#{hvoj.accounts.register.email}">Email</label>
                                 <input id="email" class="vw-input" name="email" type="email" maxlength="64" autocomplete="email" required />
                             </div>
                             <div class="vw-formrow">
-                                <label class="vw-label" for="password" th:text="#{voj.accounts.register.password}">Password</label>
+                                <label class="vw-label" for="password" th:text="#{hvoj.accounts.register.password}">Password</label>
                                 <input id="password" class="vw-input" name="password" type="password" maxlength="64" autocomplete="new-password" required />
                             </div>
                             <div class="vw-formrow">
-                                <label class="vw-label" for="language-preference" th:text="#{voj.accounts.register.language-preference}">Language Preference</label>
+                                <label class="vw-label" for="language-preference" th:text="#{hvoj.accounts.register.language-preference}">Language Preference</label>
                                 <select id="language-preference" class="vw-input">
                                     <option th:each="language : ${languages}" th:value="${language.languageSlug}" th:text="${language.languageName}">Language</option>
                                 </select>
                             </div>
                             <p class="vw-muted vw-auth-fineprint" th:with="termsUrl=@{/terms},privacyUrl=@{/privacy}"
-                               th:utext="#{voj.accounts.register.agree-terms(${termsUrl}, ${privacyUrl})}">By creating an account you agree to the Terms and Privacy Policy.</p>
+                               th:utext="#{hvoj.accounts.register.agree-terms(${termsUrl}, ${privacyUrl})}">By creating an account you agree to the Terms and Privacy Policy.</p>
                             <input id="csrf-token" type="hidden" th:value="${_csrf.token}" />
                             <div class="vw-formrow" th:if="${turnstileEnabled == '1'}">
                                 <div class="cf-turnstile" th:attr="data-sitekey=${turnstileSiteKey}"></div>
                             </div>
-                            <button class="vw-btn vw-btn-accent vw-btn-block" type="submit">$ <span th:text="#{voj.accounts.register.create-account}">create account</span></button>
+                            <button class="vw-btn vw-btn-accent vw-btn-block" type="submit">$ <span th:text="#{hvoj.accounts.register.create-account}">create account</span></button>
                         </form>
                     </div>
                 </div>
 
                 <p class="vw-auth-foot">
-                    <span th:text="#{voj.accounts.register.already-have-account}">Already have an account?</span>
-                    <a class="vw-accent" th:href="@{/accounts/login}" th:text="#{voj.accounts.register.sign-in}">Sign in &rarr;</a>
+                    <span th:text="#{hvoj.accounts.register.already-have-account}">Already have an account?</span>
+                    <a class="vw-accent" th:href="@{/accounts/login}" th:text="#{hvoj.accounts.register.sign-in}">Sign in &rarr;</a>
                 </p>
             </div>
         </section>
@@ -77,7 +77,7 @@
         function onSubmit() {
             $('.alert-error').addClass('hide');
             $('button[type=submit]', '#register-form').attr('disabled', 'disabled');
-            $('button[type=submit]', '#register-form').html([[#{voj.accounts.register.please-wait}]]);
+            $('button[type=submit]', '#register-form').html([[#{hvoj.accounts.register.please-wait}]]);
 
             var username            = $('#username').val(),
                 password            = $('#password').val(),
@@ -105,48 +105,48 @@
                 var forwardUrl = [[${forwardUrl} ?: '']] || [[@{/}]];
                 window.location.href = forwardUrl;
             } else if ( result['isCaptchaValid'] === false ) {
-                $('.alert-error').html([[#{voj.accounts.captcha-invalid}]]);
+                $('.alert-error').html([[#{hvoj.accounts.captcha-invalid}]]);
                 $('.alert-error').removeClass('hide');
                 if ( window.turnstile ) { turnstile.reset(); }
-                $('button[type=submit]', '#register-form').html('$ ' + [[#{voj.accounts.register.create-account}]]);
+                $('button[type=submit]', '#register-form').html('$ ' + [[#{hvoj.accounts.register.create-account}]]);
                 $('button[type=submit]', '#register-form').removeAttr('disabled');
                 $('html, body').animate({ scrollTop: 0 }, 100);
                 return;
             } else {
                 var errorMessage  = '';
                 if ( result['isUsernameEmpty'] ) {
-                    errorMessage += [[#{voj.accounts.register.username-empty}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.username-empty}]] + '<br>';
                 } else if ( !result['isUsernameLegal'] ) {
                     var username = $('#username').val();
                     if ( username.length < 6 || username.length > 16 ) {
-                        errorMessage += [[#{voj.accounts.register.username-length-illegal}]] + '<br>';
+                        errorMessage += [[#{hvoj.accounts.register.username-length-illegal}]] + '<br>';
                     } else if ( !username[0].match(/[a-z]/i) ) {
-                        errorMessage += [[#{voj.accounts.register.username-beginning-illegal}]] + '<br>';
+                        errorMessage += [[#{hvoj.accounts.register.username-beginning-illegal}]] + '<br>';
                     } else {
-                        errorMessage += [[#{voj.accounts.register.username-character-illegal}]] + '<br>';
+                        errorMessage += [[#{hvoj.accounts.register.username-character-illegal}]] + '<br>';
                     }
                 } else if ( result['isUsernameExists'] ) {
-                    errorMessage += [[#{voj.accounts.register.username-existing}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.username-existing}]] + '<br>';
                 }
                 if ( result['isPasswordEmpty'] ) {
-                    errorMessage += [[#{voj.accounts.register.password-empty}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.password-empty}]] + '<br>';
                 } else if ( !result['isPasswordLegal'] ) {
-                    errorMessage += [[#{voj.accounts.register.password-illegal}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.password-illegal}]] + '<br>';
                 }
                 if ( result['isEmailEmpty'] ) {
-                    errorMessage += [[#{voj.accounts.register.email-empty}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.email-empty}]] + '<br>';
                 } else if ( !result['isEmailLegal'] ) {
-                    errorMessage += [[#{voj.accounts.register.email-illegal}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.email-illegal}]] + '<br>';
                 } else if ( result['isEmailExists'] ) {
-                    errorMessage += [[#{voj.accounts.register.email-existing}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.email-existing}]] + '<br>';
                 }
                 if ( !result['isLanguageLegal'] ) {
-                    errorMessage += [[#{voj.accounts.register.language-empty}]] + '<br>';
+                    errorMessage += [[#{hvoj.accounts.register.language-empty}]] + '<br>';
                 }
                 $('.alert-error').html(errorMessage);
                 $('.alert-error').removeClass('hide');
             }
-            $('button[type=submit]', '#register-form').html('$ ' + [[#{voj.accounts.register.create-account}]]);
+            $('button[type=submit]', '#register-form').html('$ ' + [[#{hvoj.accounts.register.create-account}]]);
             $('button[type=submit]', '#register-form').removeAttr('disabled');
             $('html, body').animate({ scrollTop: 0 }, 100);
         }

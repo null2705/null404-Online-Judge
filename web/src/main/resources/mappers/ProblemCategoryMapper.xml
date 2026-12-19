@@ -2,17 +2,17 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.ProblemCategoryMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.ProblemCategoryMapper">
 	<!-- ResultMap -->
 	<resultMap id="ProblemCategoryResultMap" 
-		type="org.verwandlung.voj.web.model.ProblemCategory">
+		type="org.verwandlung.hweb.model.ProblemCategory">
 		<id property="problemCategoryId" column="problem_category_id" />
 		<result property="problemCategorySlug" column="problem_category_slug" />
 		<result property="problemCategoryName" column="problem_category_name" />
 		<result property="parentProblemCategoryId" column="problem_category_parent_id" />
 	</resultMap>
 	<resultMap id="ProblemCategoryRelationshipResultMap"
-		type="org.verwandlung.voj.web.model.ProblemCategoryRelationship">
+		type="org.verwandlung.hweb.model.ProblemCategoryRelationship">
 		<id property="problemId" column="problem_id" />
 		<id property="problemCategoryId" column="problem_category_id" />
 		<result property="problemCategorySlug" column="problem_category_slug" />
@@ -59,7 +59,7 @@
 		WHERE problem_category_slug = #{problemCategorySlug}
 	</select>
 	<insert id="createProblemCategory" 
-		parameterType="org.verwandlung.voj.web.model.ProblemCategory"
+		parameterType="org.verwandlung.hweb.model.ProblemCategory"
 		keyProperty="problemCategoryId" 
 		keyColumn="problem_category_id"
 		useGeneratedKeys="true">
@@ -72,7 +72,7 @@
 		VALUES (#{problemId}, #{problemCategory.problemCategoryId})
 	</insert>
 	<update id="updateProblemCategory"
-		parameterType="org.verwandlung.voj.web.model.ProblemCategory">
+		parameterType="org.verwandlung.hweb.model.ProblemCategory">
 		UPDATE voj_problem_categories 
 		SET problem_category_slug = #{problemCategorySlug}, problem_category_name = #{problemCategoryName}, problem_category_parent_id = #{parentProblemCategoryId}
 		WHERE problem_category_id = #{problemCategoryId}

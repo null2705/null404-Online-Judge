@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -47,11 +47,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
-import org.verwandlung.voj.judger.application.ApplicationDispatcher;
-import org.verwandlung.voj.judger.exception.NoCheckpointsException;
-import org.verwandlung.voj.judger.model.Checkpoint;
-import org.verwandlung.voj.judger.model.Problem;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.application.ApplicationDispatcher;
+import org.verwandlung.hvoj.judger.exception.NoCheckpointsException;
+import org.verwandlung.hvoj.judger.model.Checkpoint;
+import org.verwandlung.hvoj.judger.model.Problem;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * Test class for Judge: the steps of a judging, with each step mocked.

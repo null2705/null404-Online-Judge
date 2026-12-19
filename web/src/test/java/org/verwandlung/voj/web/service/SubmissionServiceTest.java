@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.util.List;
 import java.util.Map;
@@ -27,10 +27,10 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.ContestSubmissionMapper;
-import org.verwandlung.voj.web.model.Submission;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
+import org.verwandlung.hweb.mapper.ContestSubmissionMapper;
+import org.verwandlung.hweb.model.Submission;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
 
 /**
  * The test class for SubmissionService.

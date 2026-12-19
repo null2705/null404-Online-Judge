@@ -2,9 +2,9 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.ProblemMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.ProblemMapper">
 	<!-- ResultMap -->
-	<resultMap id="ProblemResultMap" type="org.verwandlung.voj.web.model.Problem">
+	<resultMap id="ProblemResultMap" type="org.verwandlung.hweb.model.Problem">
 		<id property="problemId" column="problem_id" />
 		<result property="status" column="problem_status" />
 		<result property="problemName" column="problem_name" />
@@ -18,7 +18,7 @@
 		<result property="sampleInput" column="problem_sample_input" />
 		<result property="sampleOutput" column="problem_sample_output" />
 		<result property="hint" column="problem_hint" />
-		<association property="problemDifficulty" javaType="org.verwandlung.voj.web.model.ProblemDifficulty">
+		<association property="problemDifficulty" javaType="org.verwandlung.hweb.model.ProblemDifficulty">
 			<id property="problemDifficultyId" column="problem_difficulty_id" />
 			<result property="problemDifficultySlug" column="problem_difficulty_slug" />
 			<result property="problemDifficultyName" column="problem_difficulty_name" />
@@ -171,7 +171,7 @@
 		ORDER BY p.problem_id
 	</select>
 	<insert id="createProblem" 
-		parameterType="org.verwandlung.voj.web.model.Problem"
+		parameterType="org.verwandlung.hweb.model.Problem"
 		keyProperty="problemId" 
 		keyColumn="problem_id"
 		useGeneratedKeys="true">
@@ -179,7 +179,7 @@
 		VALUES (#{status}, #{problemName}, #{problemDifficulty.problemDifficultyId}, #{timeLimit}, #{memoryLimit}, #{description}, #{inputFormat}, #{outputFormat}, #{sampleInput}, #{sampleOutput}, #{hint})
 	</insert>
 	<update id="updateProblem"
-		parameterType="org.verwandlung.voj.web.model.Problem">
+		parameterType="org.verwandlung.hweb.model.Problem">
 		UPDATE voj_problems 
 		SET problem_status = #{status}, problem_name = #{problemName}, problem_difficulty_id = #{problemDifficulty.problemDifficultyId}, problem_time_limit = #{timeLimit}, problem_memory_limit = #{memoryLimit}, problem_description = #{description}, problem_input_format = #{inputFormat}, problem_output_format = #{outputFormat}, problem_sample_input = #{sampleInput}, problem_sample_output = #{sampleOutput}, problem_hint = #{hint} 
 		WHERE problem_id = #{problemId}

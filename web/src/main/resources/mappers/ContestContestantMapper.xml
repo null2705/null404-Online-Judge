@@ -2,20 +2,20 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.ContestContestantMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.ContestContestantMapper">
 	<!-- ResultMap -->
-	<resultMap id="ContestContestantResultMap" type="org.verwandlung.voj.web.model.ContestContestant">
+	<resultMap id="ContestContestantResultMap" type="org.verwandlung.hweb.model.ContestContestant">
 		<result property="score" column="contestant_score" />
 		<result property="time" column="contestant_time" />
 		<result property="rank" column="contestant_rank" />
 		<association property="contest" 
-			javaType="org.verwandlung.voj.web.model.Contest" 
+			javaType="org.verwandlung.hweb.model.Contest" 
 			column="contest_id"
-			select="org.verwandlung.voj.web.mapper.ContestMapper.getContest" />
+			select="org.verwandlung.hweb.mapper.ContestMapper.getContest" />
 		<association property="contestant" 
-			javaType="org.verwandlung.voj.web.model.User" 
+			javaType="org.verwandlung.hweb.model.User" 
 			column="contestant_uid"
-			select="org.verwandlung.voj.web.mapper.UserMapper.getUserUsingUid" />
+			select="org.verwandlung.hweb.mapper.UserMapper.getUserUsingUid" />
 	</resultMap>
 
 	<!-- A leaderboard row: the contestant's identifier and username (the only user fields the
@@ -23,7 +23,7 @@
 	     fields are mapped as flat nested properties, not as a nested association: a result map with
 	     a nested association but no top-level id makes MyBatis merge the rows whose other columns
 	     (score and time) are equal, so tied contestants would vanish from the leaderboard. -->
-	<resultMap id="ContestContestantRankingResultMap" type="org.verwandlung.voj.web.model.ContestContestant">
+	<resultMap id="ContestContestantRankingResultMap" type="org.verwandlung.hweb.model.ContestContestant">
 		<result property="score" column="contestant_score" />
 		<result property="time" column="contestant_time" />
 		<result property="contestant.uid" column="contestant_uid" />
@@ -127,7 +127,7 @@
 	</select>
 	<select id="getContestantsOfContest"
 			parameterType="long"
-			resultType="org.verwandlung.voj.web.model.User">
+			resultType="org.verwandlung.hweb.model.User">
 		SELECT u.uid AS uid, u.username AS username
 		FROM voj_contest_contestants cc
 		JOIN voj_users u ON u.uid = cc.contestant_uid
@@ -143,7 +143,7 @@
 		AND contestant_uid = #{contestantUid}
 	</select>
 	<insert id="createContestContestant" 
-		parameterType="org.verwandlung.voj.web.model.ContestContestant">
+		parameterType="org.verwandlung.hweb.model.ContestContestant">
 		INSERT INTO voj_contest_contestants (contest_id, contestant_uid)
 		VALUES (#{contest.contestId}, #{contestant.uid})
 	</insert>

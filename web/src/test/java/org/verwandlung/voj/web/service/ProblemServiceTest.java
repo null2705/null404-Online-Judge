@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.util.List;
 import java.util.Map;
@@ -30,15 +30,15 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.ContestSubmissionMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.mapper.SubmissionMapper;
-import org.verwandlung.voj.web.model.Checkpoint;
-import org.verwandlung.voj.web.model.Problem;
-import org.verwandlung.voj.web.model.ProblemDifficulty;
-import org.verwandlung.voj.web.model.ProblemFilter;
-import org.verwandlung.voj.web.model.ProblemCategory;
-import org.verwandlung.voj.web.model.ProblemTag;
+import org.verwandlung.hweb.mapper.ContestSubmissionMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.mapper.SubmissionMapper;
+import org.verwandlung.hweb.model.Checkpoint;
+import org.verwandlung.hweb.model.Problem;
+import org.verwandlung.hweb.model.ProblemDifficulty;
+import org.verwandlung.hweb.model.ProblemFilter;
+import org.verwandlung.hweb.model.ProblemCategory;
+import org.verwandlung.hweb.model.ProblemTag;
 
 /**
  * The test class for ProblemService.

@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.discussion-topics.title} + ' | ' + ${websiteName}">Topics</title>
+    <title th:text="#{hvoj.administration.discussion-topics.title} + ' | ' + ${websiteName}">Topics</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -13,20 +13,20 @@
 
         <!-- Create -->
         <div class="adm-card">
-            <div class="adm-card-head plain" th:text="#{voj.administration.discussion-topics.new-topic}">// NEW TOPIC</div>
+            <div class="adm-card-head plain" th:text="#{hvoj.administration.discussion-topics.new-topic}">// NEW TOPIC</div>
             <div class="adm-card-body">
                 <div class="adm-grid-2">
                     <label class="adm-flabel">
-                        <span th:text="#{voj.administration.discussion-topics.slug}">SLUG</span>
+                        <span th:text="#{hvoj.administration.discussion-topics.slug}">SLUG</span>
                         <input id="topic-slug" class="adm-input" type="text" maxlength="16" />
                     </label>
                     <label class="adm-flabel">
-                        <span th:text="#{voj.administration.discussion-topics.name}">NAME</span>
+                        <span th:text="#{hvoj.administration.discussion-topics.name}">NAME</span>
                         <input id="topic-name" class="adm-input" type="text" maxlength="32" />
                     </label>
                 </div>
                 <div class="adm-form-actions">
-                    <button type="button" class="adm-btn-save" id="create-topic" th:text="'$ ' + #{voj.administration.discussion-topics.create}">$ create</button>
+                    <button type="button" class="adm-btn-save" id="create-topic" th:text="'$ ' + #{hvoj.administration.discussion-topics.create}">$ create</button>
                 </div>
             </div>
         </div>
@@ -36,17 +36,17 @@
             <div class="adm-table-inner cols-topics">
                 <div class="adm-table-head">
                     <span>#</span>
-                    <span th:text="#{voj.administration.discussion-topics.slug}">SLUG</span>
-                    <span th:text="#{voj.administration.discussion-topics.name}">NAME</span>
+                    <span th:text="#{hvoj.administration.discussion-topics.slug}">SLUG</span>
+                    <span th:text="#{hvoj.administration.discussion-topics.name}">NAME</span>
                     <span></span>
                 </div>
                 <div class="adm-table-row adm-cursor-default" data-adm="row" th:each="topic : ${discussionTopics}" th:attr="data-topic=${topic.discussionTopicId}">
                     <span class="adm-cell mono muted" th:text="'#' + ${topic.discussionTopicId}">#1</span>
                     <span class="adm-cell mono" th:text="${topic.discussionTopicSlug}">slug</span>
                     <span class="adm-cell head" th:text="${topic.discussionTopicName}">name</span>
-                    <button type="button" class="adm-bulk-clear c-err" th:data-topic="${topic.discussionTopicId}" th:text="#{voj.administration.discussion-topics.delete}">delete</button>
+                    <button type="button" class="adm-bulk-clear c-err" th:data-topic="${topic.discussionTopicId}" th:text="#{hvoj.administration.discussion-topics.delete}">delete</button>
                 </div>
-                <div class="adm-table-empty" th:if="${#lists.isEmpty(discussionTopics)}" th:text="#{voj.administration.discussion-topics.no-records}">// no topics</div>
+                <div class="adm-table-empty" th:if="${#lists.isEmpty(discussionTopics)}" th:text="#{hvoj.administration.discussion-topics.no-records}">// no topics</div>
             </div>
         </div>
 
@@ -56,7 +56,7 @@
     <th:block layout:fragment="scripts">
     <script type="text/javascript" th:inline="javascript">
         window.admDeleteTopic = function (btn) {
-            vojConfirm([[#{voj.administration.discussion-topics.continue-or-not}]]).then(function (ok) {
+            vojConfirm([[#{hvoj.administration.discussion-topics.continue-or-not}]]).then(function (ok) {
                 if (!ok) return;
                 var id = btn.getAttribute('data-topic');
                 $.ajax({
@@ -75,13 +75,13 @@
         document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('create-topic').addEventListener('click', function () {
                 var slug = $('#topic-slug').val(), name = $('#topic-name').val();
-                if (!slug || !name) { $('.alert-error').text([[#{voj.administration.discussion-topics.empty-error}]]).removeClass('hide'); return; }
+                if (!slug || !name) { $('.alert-error').text([[#{hvoj.administration.discussion-topics.empty-error}]]).removeClass('hide'); return; }
                 $.ajax({
                     type: 'POST', url: [[@{/administration/createTopic.action}]],
                     data: { discussionTopicSlug: slug, discussionTopicName: name }, dataType: 'JSON',
                     success: function (result) {
                         if (result['isSuccessful']) { window.location.reload(); }
-                        else { $('.alert-error').text([[#{voj.administration.discussion-topics.create-error}]]).removeClass('hide'); }
+                        else { $('.alert-error').text([[#{hvoj.administration.discussion-topics.create-error}]]).removeClass('hide'); }
                     }
                 });
             });

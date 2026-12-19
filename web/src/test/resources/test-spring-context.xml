@@ -28,19 +28,19 @@
 	<!-- Exclude MailConfig: it would contribute a real JavaMailSenderImpl that wins the
 	     by-type injection into MailSender. The tests inject the mock 'mailSender' bean below.
 	     Exclude the application class too: it would scan the package again without these
-	     exclusions, load the production voj.properties and run the scheduled jobs, which the
+	     exclusions, load the production hvoj.properties and run the scheduled jobs, which the
 	     tests run themselves. -->
-	<context:component-scan base-package="org.verwandlung.voj.web">
+	<context:component-scan base-package="org.verwandlung.hweb">
 		<context:exclude-filter type="assignable"
-			expression="org.verwandlung.voj.web.config.MailConfig" />
+			expression="org.verwandlung.hweb.config.MailConfig" />
 		<context:exclude-filter type="assignable"
-			expression="org.verwandlung.voj.web.VojWebApplication" />
+			expression="org.verwandlung.hweb.VojWebApplication" />
 	</context:component-scan>
 
 	<!-- Property File Location -->
 	<!-- Load ONLY voj-test.properties: it is self-contained and carries test-specific values
 	     (the "test" database with createDatabaseIfNotExist, the in-VM vm:// broker, empty mail
-	     settings). Do NOT also load the production voj.properties here - its jdbc.url points at the
+	     settings). Do NOT also load the production hvoj.properties here - its jdbc.url points at the
 	     "voj" database, and when both files were merged that production value won, so the tests tried
 	     to connect to a non-existent "voj" database (passing locally only where one happened to
 	     exist, failing on CI). -->
@@ -81,7 +81,7 @@
 		<property name="mapperLocations" value="classpath:/mappers/*.xml"></property>
 	</bean>
 	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
-		<property name="basePackage" value="org.verwandlung.voj.web.mapper" />
+		<property name="basePackage" value="org.verwandlung.hweb.mapper" />
 		<property name="sqlSessionFactoryBeanName" value="sessionFactory"></property>
 	</bean>
 	<bean id="transactionManager"
@@ -92,7 +92,7 @@
 
 	<!-- Provision the test database on context startup: build the schema, then
 	     load the reference data and the test fixtures. This replaces the manual
-	     "mysql test < voj.sql" step the CI configs used to run; schema.sql drops
+	     "mysql test < hvoj.sql" step the CI configs used to run; schema.sql drops
 	     and recreates every table, so it is safe to re-run. -->
 	<bean class="org.springframework.jdbc.datasource.init.DataSourceInitializer">
 		<property name="dataSource" ref="dataSource" />
@@ -129,7 +129,7 @@
 	     that trigger mail delivery from spawning background threads that fail with
 	     AuthenticationFailedException and clutter the test log. -->
 	<bean id="mailSender"
-		class="org.verwandlung.voj.web.util.TestMailSenderFactory"
+		class="org.verwandlung.hweb.util.TestMailSenderFactory"
 		factory-method="createMailSender" />
 	<!-- vojMailSender (MailSender) is picked up by component scanning and
 	     constructor-injected with the Thymeleaf engine and JavaMailSender. -->

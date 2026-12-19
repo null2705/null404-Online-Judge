@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -29,15 +29,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.CheckpointMapper;
-import org.verwandlung.voj.web.mapper.ProblemCategoryMapper;
-import org.verwandlung.voj.web.mapper.ProblemDifficultyMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.mapper.ProblemTagMapper;
-import org.verwandlung.voj.web.model.*;
+import org.verwandlung.hweb.mapper.CheckpointMapper;
+import org.verwandlung.hweb.mapper.ProblemCategoryMapper;
+import org.verwandlung.hweb.mapper.ProblemDifficultyMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.mapper.ProblemTagMapper;
+import org.verwandlung.hweb.model.*;
 import com.fasterxml.jackson.core.type.TypeReference;
-import org.verwandlung.voj.web.util.JsonUtils;
-import org.verwandlung.voj.web.util.SlugifyUtils;
+import org.verwandlung.hweb.util.JsonUtils;
+import org.verwandlung.hweb.util.SlugifyUtils;
 
 /**
  * The business logic layer of the Problem class.

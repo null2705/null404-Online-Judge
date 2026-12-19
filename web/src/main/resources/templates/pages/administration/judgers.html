@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.judgers.title} + ' | ' + ${websiteName}">Judgers</title>
+    <title th:text="#{hvoj.administration.judgers.title} + ' | ' + ${websiteName}">Judgers</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -15,10 +15,10 @@
         <!-- Judge cluster -->
         <div class="adm-panel adm-panel-flush">
             <div class="adm-panel-bar">
-                <span class="adm-label" th:text="#{voj.administration.judgers.judge-cluster}">// JUDGE CLUSTER</span>
+                <span class="adm-label" th:text="#{hvoj.administration.judgers.judge-cluster}">// JUDGE CLUSTER</span>
                 <span class="adm-sub">
-                    <span th:text="${onlineJudgers}">0</span> <span th:text="#{voj.administration.judgers.online}">online</span>
-                    &middot; <span th:text="${queueDepth}">0</span> <span th:text="#{voj.administration.judgers.queued}">queued</span>
+                    <span th:text="${onlineJudgers}">0</span> <span th:text="#{hvoj.administration.judgers.online}">online</span>
+                    &middot; <span th:text="${queueDepth}">0</span> <span th:text="#{hvoj.administration.judgers.queued}">queued</span>
                 </span>
             </div>
             <div class="adm-nodes" th:if="${!#lists.isEmpty(nodes)}">
@@ -29,8 +29,8 @@
                     </div>
                     <div class="adm-node-track"><div class="fill" th:classappend="${node.cpuLoad > 85 ? 'c-err' : (node.cpuLoad > 60 ? 'c-warn' : 'c-accent')}" th:attr="data-pct=${node.cpuLoad}"></div></div>
                     <div class="adm-node-foot">
-                        <span><span th:text="#{voj.administration.judgers.cpu}">CPU</span> <span th:text="${node.cpuLoad}">0</span>%</span>
-                        <span><span th:text="#{voj.administration.judgers.memory}">MEM</span> <span th:text="${node.memoryUsage}">0</span>%</span>
+                        <span><span th:text="#{hvoj.administration.judgers.cpu}">CPU</span> <span th:text="${node.cpuLoad}">0</span>%</span>
+                        <span><span th:text="#{hvoj.administration.judgers.memory}">MEM</span> <span th:text="${node.memoryUsage}">0</span>%</span>
                     </div>
                     <div class="adm-node-foot adm-mt5">
                         <span class="adm-cell muted" th:text="${node.description}">node</span>
@@ -38,51 +38,51 @@
                     </div>
                     <div class="adm-node-foot adm-mt5">
                         <span th:classappend="${node.isReady} ? 'c-accent' : 'c-warn'"
-                              th:text="${node.isReady} ? #{voj.administration.judgers.ready} : #{voj.administration.judgers.not-ready}">taking submissions</span>
+                              th:text="${node.isReady} ? #{hvoj.administration.judgers.ready} : #{hvoj.administration.judgers.not-ready}">taking submissions</span>
                     </div>
                     <div class="adm-tagbox adm-mt5">
                         <th:block th:each="languageId : ${node.languageIds}" th:with="languageName=${languageNames.get(languageId)}">
                             <span class="adm-tagchip" th:if="${languageName != null}" th:text="${languageName}">C++</span>
                         </th:block>
-                        <span class="adm-cell muted" th:if="${#lists.isEmpty(node.languageIds)}" th:text="#{voj.administration.judgers.node-no-languages}">no languages</span>
+                        <span class="adm-cell muted" th:if="${#lists.isEmpty(node.languageIds)}" th:text="#{hvoj.administration.judgers.node-no-languages}">no languages</span>
                     </div>
                 </div>
             </div>
-            <div class="adm-table-empty" th:if="${#lists.isEmpty(nodes)}" th:text="#{voj.administration.judgers.no-judgers}">// no judgers online</div>
+            <div class="adm-table-empty" th:if="${#lists.isEmpty(nodes)}" th:text="#{hvoj.administration.judgers.no-judgers}">// no judgers online</div>
         </div>
 
         <!-- Languages header -->
         <div class="adm-lang-header">
             <div>
-                <div class="adm-label" th:text="#{voj.administration.judgers.languages}">// LANGUAGES</div>
-                <div class="desc" th:text="#{voj.administration.judgers.languages-desc}">Compile &amp; run commands per language. Disable to hide from submitters.</div>
+                <div class="adm-label" th:text="#{hvoj.administration.judgers.languages}">// LANGUAGES</div>
+                <div class="desc" th:text="#{hvoj.administration.judgers.languages-desc}">Compile &amp; run commands per language. Disable to hide from submitters.</div>
             </div>
             <button type="button" class="adm-btn-accent" id="toggle-quickadd"
-                    th:text="#{voj.administration.judgers.add-language}"
-                    th:attr="data-add=#{voj.administration.judgers.add-language},data-close=#{voj.administration.judgers.close}">+ add language</button>
+                    th:text="#{hvoj.administration.judgers.add-language}"
+                    th:attr="data-add=#{hvoj.administration.judgers.add-language},data-close=#{hvoj.administration.judgers.close}">+ add language</button>
         </div>
 
         <!-- Quick add -->
         <div class="adm-quickadd hide" id="quickadd">
-            <div class="adm-quickadd-bar" th:text="#{voj.administration.judgers.quick-add}">// QUICK ADD</div>
+            <div class="adm-quickadd-bar" th:text="#{hvoj.administration.judgers.quick-add}">// QUICK ADD</div>
             <div class="adm-quickadd-grid" id="quickadd-grid"></div>
             <div class="adm-quickadd-foot">
                 <div class="txt">
-                    <div class="t" th:text="#{voj.administration.judgers.not-listed}">Not listed?</div>
-                    <div class="d" th:text="#{voj.administration.judgers.not-listed-desc}">Add a blank language and fill in the commands yourself.</div>
+                    <div class="t" th:text="#{hvoj.administration.judgers.not-listed}">Not listed?</div>
+                    <div class="d" th:text="#{hvoj.administration.judgers.not-listed-desc}">Add a blank language and fill in the commands yourself.</div>
                 </div>
-                <button type="button" class="adm-customlang" id="custom-lang" th:text="#{voj.administration.judgers.custom-language}">+ custom language</button>
+                <button type="button" class="adm-customlang" id="custom-lang" th:text="#{hvoj.administration.judgers.custom-language}">+ custom language</button>
             </div>
         </div>
 
         <!-- Placeholders -->
         <div class="adm-placeholders">
-            <span class="t" th:text="#{voj.administration.judgers.placeholders}">PLACEHOLDERS</span>
-            <span class="ph"><code>{filename}</code><span class="d" th:text="#{voj.administration.judgers.placeholder-filename}">source basename</span></span>
+            <span class="t" th:text="#{hvoj.administration.judgers.placeholders}">PLACEHOLDERS</span>
+            <span class="ph"><code>{filename}</code><span class="d" th:text="#{hvoj.administration.judgers.placeholder-filename}">source basename</span></span>
         </div>
 
         <!-- No languages -->
-        <p id="no-languages" class="adm-table-empty" th:classappend="${#lists.isEmpty(languages)} ? '' : 'hide'" th:text="#{voj.administration.judgers.no-languages}">// no languages</p>
+        <p id="no-languages" class="adm-table-empty" th:classappend="${#lists.isEmpty(languages)} ? '' : 'hide'" th:text="#{hvoj.administration.judgers.no-languages}">// no languages</p>
 
         <!-- Language cards -->
         <div id="languages" class="adm-stack18">
@@ -90,26 +90,26 @@
                 <div class="adm-langcard-head">
                     <button type="button" role="switch" class="adm-switch sm lang-enabled" th:classappend="${language.enabled} ? 'on'"><span class="knob"></span></button>
                     <input class="adm-langname language-name" type="text" th:value="${language.languageName}" maxlength="16"
-                           th:aria-label="#{voj.administration.judgers.language-name}" />
+                           th:aria-label="#{hvoj.administration.judgers.language-name}" />
                     <span class="ext" th:text="${language.languageSlug}">slug</span>
                     <div class="adm-flex1"></div>
-                    <button type="button" class="del-lang" th:aria-label="#{voj.administration.include.remove} + ': ' + ${language.languageName}">&#10005;</button>
+                    <button type="button" class="del-lang" th:aria-label="#{hvoj.administration.include.remove} + ': ' + ${language.languageName}">&#10005;</button>
                     <input class="language-id" type="hidden" th:value="${language.languageId}" />
                 </div>
                 <div class="adm-langcard-body">
                     <div class="adm-lang-top">
-                        <label class="adm-flabel"><span th:text="#{voj.administration.judgers.source-filename}">SOURCE FILENAME</span><input class="language-src adm-input" type="text" th:value="${language.sourceFilename}" maxlength="32" /></label>
-                        <label class="adm-flabel"><span th:text="#{voj.administration.judgers.slug-mode}">SLUG / MODE</span><input class="language-slug adm-input" type="text" th:value="${language.languageSlug}" maxlength="16" /></label>
+                        <label class="adm-flabel"><span th:text="#{hvoj.administration.judgers.source-filename}">SOURCE FILENAME</span><input class="language-src adm-input" type="text" th:value="${language.sourceFilename}" maxlength="32" /></label>
+                        <label class="adm-flabel"><span th:text="#{hvoj.administration.judgers.slug-mode}">SLUG / MODE</span><input class="language-slug adm-input" type="text" th:value="${language.languageSlug}" maxlength="16" /></label>
                     </div>
-                    <label class="adm-flabel"><span th:text="#{voj.administration.judgers.compile-command}">COMPILE COMMAND</span><input class="compile-command adm-input code" type="text" th:value="${language.compileCommand}" maxlength="128" /></label>
-                    <label class="adm-flabel"><span th:text="#{voj.administration.judgers.run-command}">RUN COMMAND</span><input class="run-command adm-input code" type="text" th:value="${language.runCommand}" maxlength="128" /></label>
+                    <label class="adm-flabel"><span th:text="#{hvoj.administration.judgers.compile-command}">COMPILE COMMAND</span><input class="compile-command adm-input code" type="text" th:value="${language.compileCommand}" maxlength="128" /></label>
+                    <label class="adm-flabel"><span th:text="#{hvoj.administration.judgers.run-command}">RUN COMMAND</span><input class="run-command adm-input code" type="text" th:value="${language.runCommand}" maxlength="128" /></label>
                     <div class="adm-mult-wrap">
                         <div class="adm-multrow">
                             <div class="meta">
-                                <div class="t" th:text="#{voj.administration.judgers.time-multiplier}">Time limit multiplier</div>
-                                <div class="d" th:text="#{voj.administration.judgers.time-multiplier-desc}">The time limit is scaled by this factor.</div>
+                                <div class="t" th:text="#{hvoj.administration.judgers.time-multiplier}">Time limit multiplier</div>
+                                <div class="d" th:text="#{hvoj.administration.judgers.time-multiplier-desc}">The time limit is scaled by this factor.</div>
                             </div>
-                            <div class="adm-step time-mult" role="group" th:aria-label="#{voj.administration.judgers.time-multiplier}" th:attr="data-val=${#numbers.formatDecimal(language.timeMultiplier, 1, 1)}">
+                            <div class="adm-step time-mult" role="group" th:aria-label="#{hvoj.administration.judgers.time-multiplier}" th:attr="data-val=${#numbers.formatDecimal(language.timeMultiplier, 1, 1)}">
                                 <button type="button" class="btn dec">&minus;</button>
                                 <span class="val" aria-live="polite">&times;<span class="num" th:text="${#numbers.formatDecimal(language.timeMultiplier, 1, 1)}">1.0</span></span>
                                 <button type="button" class="btn inc">+</button>
@@ -117,10 +117,10 @@
                         </div>
                         <div class="adm-multrow">
                             <div class="meta">
-                                <div class="t" th:text="#{voj.administration.judgers.memory-multiplier}">Memory limit multiplier</div>
-                                <div class="d" th:text="#{voj.administration.judgers.memory-multiplier-desc}">Memory cap is scaled by this factor.</div>
+                                <div class="t" th:text="#{hvoj.administration.judgers.memory-multiplier}">Memory limit multiplier</div>
+                                <div class="d" th:text="#{hvoj.administration.judgers.memory-multiplier-desc}">Memory cap is scaled by this factor.</div>
                             </div>
-                            <div class="adm-step memory-mult" role="group" th:aria-label="#{voj.administration.judgers.memory-multiplier}" th:attr="data-val=${#numbers.formatDecimal(language.memoryMultiplier, 1, 1)}">
+                            <div class="adm-step memory-mult" role="group" th:aria-label="#{hvoj.administration.judgers.memory-multiplier}" th:attr="data-val=${#numbers.formatDecimal(language.memoryMultiplier, 1, 1)}">
                                 <button type="button" class="btn dec">&minus;</button>
                                 <span class="val" aria-live="polite">&times;<span class="num" th:text="${#numbers.formatDecimal(language.memoryMultiplier, 1, 1)}">1.0</span></span>
                                 <button type="button" class="btn inc">+</button>
@@ -133,8 +133,8 @@
 
         <!-- Actions -->
         <div class="adm-form-actions">
-            <button type="button" class="adm-btn-reset" id="reset-languages" th:text="#{voj.administration.judgers.reset}">reset</button>
-            <button type="button" class="adm-btn-save" id="save-languages" th:text="#{voj.administration.judgers.save}">$ save-judgers</button>
+            <button type="button" class="adm-btn-reset" id="reset-languages" th:text="#{hvoj.administration.judgers.reset}">reset</button>
+            <button type="button" class="adm-btn-save" id="save-languages" th:text="#{hvoj.administration.judgers.save}">$ save-judgers</button>
         </div>
 
     </div>
@@ -158,29 +158,29 @@
             { name:'Pascal',     slug:'text/x-pascal',     src:'Main.pas',   compile:'fpc -O2 -o{filename}.exe {filename}.pas',                  run:'{filename}.exe' }
         ];
         var ADM_I18N = {
-            sourceFilename: [[#{voj.administration.judgers.source-filename}]],
-            slugMode:       [[#{voj.administration.judgers.slug-mode}]],
-            compile:        [[#{voj.administration.judgers.compile-command}]],
-            run:            [[#{voj.administration.judgers.run-command}]],
-            timeMul:        [[#{voj.administration.judgers.time-multiplier}]],
-            timeMulDesc:    [[#{voj.administration.judgers.time-multiplier-desc}]],
-            memMul:         [[#{voj.administration.judgers.memory-multiplier}]],
-            memMulDesc:     [[#{voj.administration.judgers.memory-multiplier-desc}]],
-            pleaseWait:     [[#{voj.administration.judgers.please-wait}]],
-            settingsSaved:  [[#{voj.administration.judgers.settings-saved}]],
-            saveLabel:      [[#{voj.administration.judgers.save}]],
-            languageName:   [[#{voj.administration.judgers.language-name}]],
-            remove:         [[#{voj.administration.include.remove}]],
-            saveFailed:     [[#{voj.administration.judgers.save-failed}]],
+            sourceFilename: [[#{hvoj.administration.judgers.source-filename}]],
+            slugMode:       [[#{hvoj.administration.judgers.slug-mode}]],
+            compile:        [[#{hvoj.administration.judgers.compile-command}]],
+            run:            [[#{hvoj.administration.judgers.run-command}]],
+            timeMul:        [[#{hvoj.administration.judgers.time-multiplier}]],
+            timeMulDesc:    [[#{hvoj.administration.judgers.time-multiplier-desc}]],
+            memMul:         [[#{hvoj.administration.judgers.memory-multiplier}]],
+            memMulDesc:     [[#{hvoj.administration.judgers.memory-multiplier-desc}]],
+            pleaseWait:     [[#{hvoj.administration.judgers.please-wait}]],
+            settingsSaved:  [[#{hvoj.administration.judgers.settings-saved}]],
+            saveLabel:      [[#{hvoj.administration.judgers.save}]],
+            languageName:   [[#{hvoj.administration.judgers.language-name}]],
+            remove:         [[#{hvoj.administration.include.remove}]],
+            saveFailed:     [[#{hvoj.administration.judgers.save-failed}]],
             // The checks of the settings a language may fail, by the name the server gives them.
             errors: {
-                languageInUse:         [[#{voj.administration.judgers.language-in-use}]],
-                languageSlugIllegal:   [[#{voj.administration.judgers.language-slug-illegal}]],
-                languageSlugExists:    [[#{voj.administration.judgers.language-slug-exists}]],
-                languageNameIllegal:   [[#{voj.administration.judgers.language-name-illegal}]],
-                compileCommandIllegal: [[#{voj.administration.judgers.compile-command-illegal}]],
-                runCommandIllegal:     [[#{voj.administration.judgers.run-command-illegal}]],
-                sourceFilenameIllegal: [[#{voj.administration.judgers.source-filename-illegal}]]
+                languageInUse:         [[#{hvoj.administration.judgers.language-in-use}]],
+                languageSlugIllegal:   [[#{hvoj.administration.judgers.language-slug-illegal}]],
+                languageSlugExists:    [[#{hvoj.administration.judgers.language-slug-exists}]],
+                languageNameIllegal:   [[#{hvoj.administration.judgers.language-name-illegal}]],
+                compileCommandIllegal: [[#{hvoj.administration.judgers.compile-command-illegal}]],
+                runCommandIllegal:     [[#{hvoj.administration.judgers.run-command-illegal}]],
+                sourceFilenameIllegal: [[#{hvoj.administration.judgers.source-filename-illegal}]]
             }
         };
     </script>

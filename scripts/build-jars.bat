@@ -5,8 +5,8 @@ REM ===========================================================================
 REM Build the Spring Boot artifacts for Verwandlung Online Judge (Windows).
 REM
 REM Produces two self-contained, executable artifacts:
-REM   web\target\voj.web.jar        - the web application (embedded Tomcat)
-REM   judger\target\voj.judger.jar  - the judger (bundles its JNI native DLL)
+REM   web\target\hweb.jar        - the web application (embedded Tomcat)
+REM   judger\target\hvoj.judger.jar  - the judger (bundles its JNI native DLL)
 REM
 REM Run them with scripts\run-web.bat and scripts\run-judger.bat.
 REM
@@ -90,8 +90,8 @@ if not "%RC%"=="0" (
 )
 
 echo ==^> Done. Artifacts:
-if exist "web\target\voj.web.jar"        dir /b "web\target\voj.web.jar"
-if exist "judger\target\voj.judger.jar"  dir /b "judger\target\voj.judger.jar"
+if exist "web\target\hweb.jar"        dir /b "web\target\hweb.jar"
+if exist "judger\target\hvoj.judger.jar"  dir /b "judger\target\hvoj.judger.jar"
 popd
 exit /b 0
 

@@ -8,7 +8,7 @@
 #   scripts/run-docker.sh          # plain `docker run`, no compose
 #
 # Configuration is read from VOJ_* environment variables at runtime (see
-# voj.properties). Copy .env.example to .env and set at least VOJ_JUDGER_API_TOKEN
+# hvoj.properties). Copy .env.example to .env and set at least VOJ_JUDGER_API_TOKEN
 # and VOJ_JUDGER_PASSWORD; the other defaults below work for a local try.
 #
 # Persistence: the database (problems, users, submissions AND problem test data --
@@ -17,12 +17,9 @@
 # start Docker seeds the empty volume from the image's bundled database.
 services:
   web:
-    image: zjhzxhz/voj.web
-    # To build from this checkout instead of pulling, comment out `image:` above
-    # and uncomment:
-    # build:
-    #   context: .
-    #   dockerfile: docker/web/Dockerfile
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
     restart: unless-stopped
     ports:
       # Published on the loopback interface only: put a reverse proxy in front (see
@@ -61,10 +58,10 @@ services:
       - voj-db:/var/lib/mariadb
     networks:
       default:
-        # The judger image defaults to reaching the web app at the host "voj.web";
+        # The judger image defaults to reaching the web app at the host "hweb";
         # expose that name here so the judger needs no address of its own.
         aliases:
-          - voj.web
+          - hweb
 
   judger:
     image: zjhzxhz/voj.judger
@@ -76,7 +73,7 @@ services:
       - web
     environment:
       # Must match the web service. Everything else (DB host, broker, web base URL)
-      # defaults to "voj.web" in the image, resolved via the alias above.
+      # defaults to "hweb" in the image, resolved via the alias above.
       VOJ_JUDGER_API_TOKEN: ${VOJ_JUDGER_API_TOKEN:?set VOJ_JUDGER_API_TOKEN in .env}
       VOJ_JUDGER_USERNAME: ${VOJ_JUDGER_USERNAME:-judger}
       VOJ_JUDGER_PASSWORD: ${VOJ_JUDGER_PASSWORD:?set VOJ_JUDGER_PASSWORD in .env}

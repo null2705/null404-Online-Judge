@@ -14,10 +14,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.mapper;
+package org.verwandlung.hweb.mapper;
 
 import org.apache.ibatis.annotations.Param;
-import org.verwandlung.voj.web.model.Contest;
+import org.verwandlung.hweb.model.Contest;
 
 import java.util.List;
 import java.util.Map;

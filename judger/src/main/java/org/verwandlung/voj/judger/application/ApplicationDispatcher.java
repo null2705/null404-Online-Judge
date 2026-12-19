@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import java.security.SecureRandom;
 import java.sql.SQLNonTransientConnectionException;
@@ -34,15 +34,15 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.NonTransientDataAccessException;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.core.CheckpointResult;
-import org.verwandlung.voj.judger.core.CompileResult;
-import org.verwandlung.voj.judger.core.Outcome;
-import org.verwandlung.voj.judger.core.Superseded;
-import org.verwandlung.voj.judger.mapper.JudgeResultMapper;
-import org.verwandlung.voj.judger.mapper.SubmissionMapper;
-import org.verwandlung.voj.judger.messenger.MessageSender;
-import org.verwandlung.voj.judger.model.JudgeResult;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.core.CheckpointResult;
+import org.verwandlung.hvoj.judger.core.CompileResult;
+import org.verwandlung.hvoj.judger.core.Outcome;
+import org.verwandlung.hvoj.judger.core.Superseded;
+import org.verwandlung.hvoj.judger.mapper.JudgeResultMapper;
+import org.verwandlung.hvoj.judger.mapper.SubmissionMapper;
+import org.verwandlung.hvoj.judger.messenger.MessageSender;
+import org.verwandlung.hvoj.judger.model.JudgeResult;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * The application dispatcher: claims the submissions to judge in the database, records the outcome

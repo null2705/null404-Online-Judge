@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.config;
+package org.verwandlung.hweb.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -23,9 +23,9 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 
-import org.verwandlung.voj.web.interceptor.AdministrationChromeInterceptor;
-import org.verwandlung.voj.web.interceptor.CommonModelInterceptor;
-import org.verwandlung.voj.web.interceptor.MaintenanceModeInterceptor;
+import org.verwandlung.hweb.interceptor.AdministrationChromeInterceptor;
+import org.verwandlung.hweb.interceptor.CommonModelInterceptor;
+import org.verwandlung.hweb.interceptor.MaintenanceModeInterceptor;
 
 /**
  * The Spring MVC configuration: the interceptors of every request (the beans the views are rendered

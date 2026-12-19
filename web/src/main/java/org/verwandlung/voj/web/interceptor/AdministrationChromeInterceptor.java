@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.interceptor;
+package org.verwandlung.hweb.interceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,11 +26,11 @@ import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
-import org.verwandlung.voj.web.model.JudgerSummary;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.DiscussionService;
-import org.verwandlung.voj.web.service.JudgerService;
-import org.verwandlung.voj.web.service.ProblemService;
+import org.verwandlung.hweb.model.JudgerSummary;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.DiscussionService;
+import org.verwandlung.hweb.service.JudgerService;
+import org.verwandlung.hweb.service.ProblemService;
 
 /**
  * Adds the chrome of the administration console to the pages it renders: the active sidebar

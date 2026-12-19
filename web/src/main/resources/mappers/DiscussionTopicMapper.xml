@@ -2,9 +2,9 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.DiscussionTopicMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.DiscussionTopicMapper">
 	<!-- ResultMap -->
-	<resultMap id="DiscussionTopicResultMap" type="org.verwandlung.voj.web.model.DiscussionTopic">
+	<resultMap id="DiscussionTopicResultMap" type="org.verwandlung.hweb.model.DiscussionTopic">
 		<id property="discussionTopicId" column="discussion_topic_id" />
 		<result property="discussionTopicSlug" column="discussion_topic_slug" />
 		<result property="discussionTopicName" column="discussion_topic_name" />
@@ -30,7 +30,7 @@
 		WHERE discussion_topic_slug = #{discussionTopicSlug}
 	</select>
 	<insert id="createDiscussionTopic" 
-		parameterType="org.verwandlung.voj.web.model.DiscussionTopic"
+		parameterType="org.verwandlung.hweb.model.DiscussionTopic"
 		keyProperty="discussionTopicId" 
 		keyColumn="discussion_topic_id"
 		useGeneratedKeys="true">
@@ -38,7 +38,7 @@
 		VALUES (#{discussionTopicSlug}, #{discussionTopicName}, #{parentDiscussionTopicId})
 	</insert>
 	<update id="updateDiscussionTopic"
-		parameterType="org.verwandlung.voj.web.model.DiscussionTopic">
+		parameterType="org.verwandlung.hweb.model.DiscussionTopic">
 		UPDATE voj_discussion_topics 
 		SET discussion_topic_slug = #{discussionTopicSlug}, discussion_topic_name = #{discussionTopicName}, discussion_parent_topic_id = #{parentDiscussionTopicId}
 		WHERE discussion_topic_id = #{discussionTopicId}

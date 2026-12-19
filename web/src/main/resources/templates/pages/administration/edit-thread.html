@@ -10,14 +10,14 @@
     <div class="adm-detail">
 
         <div class="adm-detail-top">
-            <a class="adm-back" th:href="@{/administration/all-discussion}">&#8592; <span th:text="#{voj.administration.edit-thread.back}">back to discussion</span></a>
+            <a class="adm-back" th:href="@{/administration/all-discussion}">&#8592; <span th:text="#{hvoj.administration.edit-thread.back}">back to discussion</span></a>
             <span class="adm-idchip" th:text="'#' + ${thread.discussionThreadId}">#1</span>
             <button type="button" class="adm-pill click" id="status-pill"
                   th:classappend="${thread.visible} ? 'c-accent' : 'c-err'"
-                  th:text="${thread.visible} ? #{voj.administration.edit-thread.visible} : #{voj.administration.edit-thread.hidden}">Visible</button>
+                  th:text="${thread.visible} ? #{hvoj.administration.edit-thread.visible} : #{hvoj.administration.edit-thread.hidden}">Visible</button>
             <div class="adm-flex1"></div>
-            <a class="adm-btn-tn" th:href="@{/discussion/{id}(id=${thread.discussionThreadId})}" target="_blank" th:text="#{voj.administration.edit-thread.view-thread}">view thread</a>
-            <button type="button" class="adm-btn-accent" id="save-thread" th:text="#{voj.administration.edit-thread.save}">$ save</button>
+            <a class="adm-btn-tn" th:href="@{/discussion/{id}(id=${thread.discussionThreadId})}" target="_blank" th:text="#{hvoj.administration.edit-thread.view-thread}">view thread</a>
+            <button type="button" class="adm-btn-accent" id="save-thread" th:text="#{hvoj.administration.edit-thread.save}">$ save</button>
         </div>
 
         <div class="adm-ed2">
@@ -31,12 +31,12 @@
                         <div class="adm-reply-head">
                             <span class="adm-cell head" th:text="${op.discussionReplyCreator != null ? '@' + op.discussionReplyCreator.username : '—'}">@author</span>
                             <span class="adm-feed-when" th:text="${@dateFormatter.dateTimeLongMedium(op.discussionReplyCreateTime, language)}" th:data-time="${op.discussionReplyCreateTime?.time}" data-format="datetime">when</span>
-                            <span class="adm-pill c-info xs" th:text="#{voj.administration.edit-thread.op}">OP</span>
+                            <span class="adm-pill c-info xs" th:text="#{hvoj.administration.edit-thread.op}">OP</span>
                         </div>
                         <p class="adm-reply-body" th:text="${op.discussionReplyContent}">body</p>
                     </div>
                 </div>
-                <div class="adm-replies-band" th:text="#{voj.administration.edit-thread.replies}">REPLIES</div>
+                <div class="adm-replies-band" th:text="#{hvoj.administration.edit-thread.replies}">REPLIES</div>
                 <th:block th:each="reply,iter : ${replies}">
                     <div th:if="${iter.index > 0}" class="adm-reply" th:classappend="${!reply.visible} ? 'hidden-reply'" th:attr="data-reply=${reply.discussionReplyId}">
                         <div class="adm-mono muted adm-avatar-sm" th:text="${reply.discussionReplyCreator != null ? #strings.substring(reply.discussionReplyCreator.username,0,1) : '?'}">A</div>
@@ -49,20 +49,20 @@
                         </div>
                         <div class="adm-reply-acts">
                             <button type="button" class="adm-reply-act toggle-visibility" th:data-reply="${reply.discussionReplyId}" th:attr="data-visible=${reply.visible}"
-                                    th:text="${reply.visible} ? #{voj.administration.edit-thread.hide} : #{voj.administration.edit-thread.show}">hide</button>
-                            <button type="button" class="adm-reply-act del" th:data-reply="${reply.discussionReplyId}" th:text="#{voj.administration.edit-thread.delete}">delete</button>
+                                    th:text="${reply.visible} ? #{hvoj.administration.edit-thread.hide} : #{hvoj.administration.edit-thread.show}">hide</button>
+                            <button type="button" class="adm-reply-act del" th:data-reply="${reply.discussionReplyId}" th:text="#{hvoj.administration.edit-thread.delete}">delete</button>
                         </div>
                     </div>
                 </th:block>
-                <div class="adm-table-empty" th:if="${#lists.size(replies) <= 1}" th:text="#{voj.administration.edit-thread.no-replies}">// no replies</div>
+                <div class="adm-table-empty" th:if="${#lists.size(replies) <= 1}" th:text="#{hvoj.administration.edit-thread.no-replies}">// no replies</div>
             </div>
 
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.edit-thread.moderation}">// MODERATION</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.edit-thread.moderation}">// MODERATION</div>
                     <div class="adm-card-body">
                         <div>
-                            <div class="adm-block-label" th:text="#{voj.administration.edit-thread.category}">CATEGORY</div>
+                            <div class="adm-block-label" th:text="#{hvoj.administration.edit-thread.category}">CATEGORY</div>
                             <div class="adm-seg" id="category-seg">
                                 <button type="button" th:each="topic : ${topics}" th:attr="data-topic=${topic.discussionTopicId}"
                                         th:classappend="${thread.discussionTopic != null and topic.discussionTopicId == thread.discussionTopic.discussionTopicId} ? 'active'"
@@ -70,11 +70,11 @@
                             </div>
                         </div>
                         <div class="adm-togrow">
-                            <span th:text="#{voj.administration.edit-thread.pinned}">Pinned to top</span>
+                            <span th:text="#{hvoj.administration.edit-thread.pinned}">Pinned to top</span>
                             <button type="button" role="switch" class="adm-switch md" id="pin-switch" th:classappend="${thread.pinned} ? 'on'"><span class="knob"></span></button>
                         </div>
                         <div class="adm-togrow">
-                            <span th:text="#{voj.administration.edit-thread.locked}">Locked (no replies)</span>
+                            <span th:text="#{hvoj.administration.edit-thread.locked}">Locked (no replies)</span>
                             <button type="button" role="switch" class="adm-switch md" id="lock-switch" th:classappend="${thread.locked} ? 'on'"><span class="knob"></span></button>
                         </div>
                     </div>
@@ -82,7 +82,7 @@
 
                 <div class="adm-card">
                     <div class="adm-card-head">
-                        <span th:text="#{voj.administration.edit-thread.reports}">// REPORTS</span>
+                        <span th:text="#{hvoj.administration.edit-thread.reports}">// REPORTS</span>
                         <span class="adm-report-count" th:if="${!#lists.isEmpty(reporters)}" th:text="${#lists.size(reporters)}">0</span>
                     </div>
                     <a class="adm-report" th:each="reporter : ${reporters}" th:href="@{/administration/moderation/{id}(id=${reporter.reportedReplyId})}">
@@ -91,19 +91,19 @@
                             <span class="when" th:text="${@dateFormatter.dateTimeLongMedium(reporter.reportTime, language)}" th:data-time="${reporter.reportTime?.time}" data-format="datetime">when</span>
                         </div>
                         <div class="adm-report-target">
-                            <span th:text="#{voj.administration.edit-thread.reported}">reported</span>
+                            <span th:text="#{hvoj.administration.edit-thread.reported}">reported</span>
                             <span class="at" th:text="${reporter.reportedUsername != null ? '@' + reporter.reportedUsername : '—'}">@grace</span>
                             <span class="snippet" th:text="'· ' + ${reporter.reportedContent}">· reply content</span>
                         </div>
                     </a>
-                    <div class="adm-report-empty" th:if="${#lists.isEmpty(reporters)}" th:text="#{voj.administration.edit-thread.no-reports}">// no reports — thread is clean</div>
+                    <div class="adm-report-empty" th:if="${#lists.isEmpty(reporters)}" th:text="#{hvoj.administration.edit-thread.no-reports}">// no reports — thread is clean</div>
                 </div>
 
                 <div class="adm-danger col">
-                    <div class="t" th:text="#{voj.administration.edit-thread.danger-zone}">Danger zone</div>
+                    <div class="t" th:text="#{hvoj.administration.edit-thread.danger-zone}">Danger zone</div>
                     <div class="adm-danger-btns">
-                        <button type="button" class="adm-btn-tn danger" id="delete-thread-2" th:text="#{voj.administration.edit-thread.delete-thread}">delete thread</button>
-                        <a class="adm-btn-tn danger" th:if="${thread.discussionThreadCreator != null}" th:href="@{/administration/edit-user/{id}(id=${thread.discussionThreadCreator.uid})}" th:text="#{voj.administration.edit-thread.ban-author}">ban author</a>
+                        <button type="button" class="adm-btn-tn danger" id="delete-thread-2" th:text="#{hvoj.administration.edit-thread.delete-thread}">delete thread</button>
+                        <a class="adm-btn-tn danger" th:if="${thread.discussionThreadCreator != null}" th:href="@{/administration/edit-user/{id}(id=${thread.discussionThreadCreator.uid})}" th:text="#{hvoj.administration.edit-thread.ban-author}">ban author</a>
                     </div>
                 </div>
             </div>
@@ -120,13 +120,13 @@
             locked: [[${thread.locked}]],
             topicId: [[${thread.discussionTopic != null ? thread.discussionTopic.discussionTopicId : 0}]]
         };
-        var visibleLabel = [[#{voj.administration.edit-thread.visible}]];
-        var hiddenLabel = [[#{voj.administration.edit-thread.hidden}]];
-        var hideLabel = [[#{voj.administration.edit-thread.hide}]];
-        var showLabel = [[#{voj.administration.edit-thread.show}]];
+        var visibleLabel = [[#{hvoj.administration.edit-thread.visible}]];
+        var hiddenLabel = [[#{hvoj.administration.edit-thread.hidden}]];
+        var hideLabel = [[#{hvoj.administration.edit-thread.hide}]];
+        var showLabel = [[#{hvoj.administration.edit-thread.show}]];
 
         window.admDeleteReply = function (btn) {
-            vojConfirm([[#{voj.administration.edit-thread.continue-reply}]]).then(function (ok) {
+            vojConfirm([[#{hvoj.administration.edit-thread.continue-reply}]]).then(function (ok) {
                 if (!ok) return;
                 var replyId = btn.getAttribute('data-reply');
                 $.ajax({
@@ -206,15 +206,15 @@
                     },
                     dataType: 'JSON',
                     success: function (result) {
-                        if (result['isSuccessful']) { vojAlert([[#{voj.administration.edit-thread.save-success}]]).then(function () { window.location.reload(); }); }
-                        else { vojAlert([[#{voj.administration.edit-thread.save-error}]]); }
+                        if (result['isSuccessful']) { vojAlert([[#{hvoj.administration.edit-thread.save-success}]]).then(function () { window.location.reload(); }); }
+                        else { vojAlert([[#{hvoj.administration.edit-thread.save-error}]]); }
                     }
                 });
             });
 
             // Delete the thread.
             function del() {
-                vojConfirm([[#{voj.administration.edit-thread.continue-thread}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.edit-thread.continue-thread}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteThreads.action}]],

@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 /**
  * What a sandbox measured of a program, and the limit it stopped the program for, if it did. The

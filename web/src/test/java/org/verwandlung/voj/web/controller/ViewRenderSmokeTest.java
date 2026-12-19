@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -58,43 +58,43 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-import org.verwandlung.voj.web.config.ViewConfig;
-import org.verwandlung.voj.web.interceptor.CommonModelInterceptor;
-import org.verwandlung.voj.web.interceptor.CommonModelPopulator;
-import org.verwandlung.voj.web.interceptor.MaintenanceModeInterceptor;
-import org.verwandlung.voj.web.util.DateFormatter;
-import org.verwandlung.voj.web.util.MailSender;
-import org.verwandlung.voj.web.mapper.CheckpointMapper;
-import org.verwandlung.voj.web.mapper.OptionMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.messenger.ApplicationEventListener;
-import org.verwandlung.voj.web.model.BulletinBoardMessage;
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.model.DiscussionReply;
-import org.verwandlung.voj.web.model.DiscussionThread;
-import org.verwandlung.voj.web.model.DiscussionTopic;
-import org.verwandlung.voj.web.model.JudgeResult;
-import org.verwandlung.voj.web.model.JudgerSummary;
-import org.verwandlung.voj.web.model.Language;
-import org.verwandlung.voj.web.model.Option;
-import org.verwandlung.voj.web.model.Problem;
-import org.verwandlung.voj.web.model.ProblemDifficulty;
-import org.verwandlung.voj.web.model.Submission;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.VojUserDetails;
-import org.verwandlung.voj.web.service.BulletinBoardService;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.DiscussionService;
-import org.verwandlung.voj.web.service.JudgerService;
-import org.verwandlung.voj.web.service.LanguageService;
-import org.verwandlung.voj.web.service.OffensiveWordImportService;
-import org.verwandlung.voj.web.service.OffensiveWordService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.service.ProblemService;
-import org.verwandlung.voj.web.service.SubmissionService;
-import org.verwandlung.voj.web.service.TurnstileService;
-import org.verwandlung.voj.web.service.UserService;
+import org.verwandlung.hweb.config.ViewConfig;
+import org.verwandlung.hweb.interceptor.CommonModelInterceptor;
+import org.verwandlung.hweb.interceptor.CommonModelPopulator;
+import org.verwandlung.hweb.interceptor.MaintenanceModeInterceptor;
+import org.verwandlung.hweb.util.DateFormatter;
+import org.verwandlung.hweb.util.MailSender;
+import org.verwandlung.hweb.mapper.CheckpointMapper;
+import org.verwandlung.hweb.mapper.OptionMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.messenger.ApplicationEventListener;
+import org.verwandlung.hweb.model.BulletinBoardMessage;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.model.DiscussionReply;
+import org.verwandlung.hweb.model.DiscussionThread;
+import org.verwandlung.hweb.model.DiscussionTopic;
+import org.verwandlung.hweb.model.JudgeResult;
+import org.verwandlung.hweb.model.JudgerSummary;
+import org.verwandlung.hweb.model.Language;
+import org.verwandlung.hweb.model.Option;
+import org.verwandlung.hweb.model.Problem;
+import org.verwandlung.hweb.model.ProblemDifficulty;
+import org.verwandlung.hweb.model.Submission;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.VojUserDetails;
+import org.verwandlung.hweb.service.BulletinBoardService;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.DiscussionService;
+import org.verwandlung.hweb.service.JudgerService;
+import org.verwandlung.hweb.service.LanguageService;
+import org.verwandlung.hweb.service.OffensiveWordImportService;
+import org.verwandlung.hweb.service.OffensiveWordService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.service.ProblemService;
+import org.verwandlung.hweb.service.SubmissionService;
+import org.verwandlung.hweb.service.TurnstileService;
+import org.verwandlung.hweb.service.UserService;
 
 /**
  * Render smoke tests for the Thymeleaf views.
@@ -719,8 +719,8 @@ class ViewRenderSmokeTest {
     contest.setFreeze(60);
     when(contestService.getContest(1L)).thenReturn(contest);
     when(contestService.getProblemsOfContest(1L)).thenReturn(List.of(aPublishedProblem(1000L)));
-    org.verwandlung.voj.web.model.ContestContestant contestant =
-        new org.verwandlung.voj.web.model.ContestContestant(contest, aUser(2000L, usersGroup()));
+    org.verwandlung.hweb.model.ContestContestant contestant =
+        new org.verwandlung.hweb.model.ContestContestant(contest, aUser(2000L, usersGroup()));
     contestant.setTime(3725);
     contestant.setRank(1);
     Submission submission = aSubmission(3000L);
@@ -1200,7 +1200,7 @@ class ViewRenderSmokeTest {
     BulletinBoardMessage message = new BulletinBoardMessage();
     message.setMessageId(id);
     message.setMessageTitle("Welcome");
-    message.setMessageBody("Welcome to VOJ.");
+    message.setMessageBody("Welcome to hvoj.");
     message.setMessageCreateTime(new Date());
     message.setMessageAuthor(aUser(1000L, new UserGroup(8, "administrators", "Administrators")));
     return message;

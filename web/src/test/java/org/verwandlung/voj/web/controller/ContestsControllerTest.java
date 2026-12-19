@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -37,12 +37,12 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.VojUserDetails;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.OptionService;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.VojUserDetails;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.OptionService;
 
 /**
  * The test class for ContestsController.
@@ -164,7 +164,7 @@ public class ContestsControllerTest {
     when(contestService.isContestProblemsViewable(contest, user)).thenReturn(false);
 
     Assertions.assertThrows(
-        org.verwandlung.voj.web.exception.ResourceNotFoundException.class,
+        org.verwandlung.hweb.exception.ResourceNotFoundException.class,
         () ->
             controller.problemView(
                 42L, 1000L, request(), new org.springframework.mock.web.MockHttpServletResponse()));

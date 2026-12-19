@@ -4,7 +4,7 @@
 #
 # Launches the self-contained Spring Boot executable JAR (embedded Tomcat).
 # By default it serves http://localhost:8080/voj and expects MySQL and ActiveMQ
-# to be reachable (see web/src/main/resources/voj.properties).
+# to be reachable (see web/src/main/resources/hvoj.properties).
 #
 # Build it first with scripts/build-jars.sh.
 #
@@ -26,7 +26,7 @@
 #   SKIP_PREFLIGHT=                         # set to 1 to skip the service checks
 #
 # Deployment config is read from VOJ_* environment variables (resolved by the app
-# at runtime; see voj.properties). The preflight and the launched jar honour the
+# at runtime; see hvoj.properties). The preflight and the launched jar honour the
 # same ones, e.g.:
 #   VOJ_DB_HOST / VOJ_DB_PORT / VOJ_DB_NAME / VOJ_DB_USERNAME / VOJ_DB_PASSWORD
 #   VOJ_JMS_BROKER_URL / VOJ_JMS_BROKER_EMBEDDED (true/false) / VOJ_BASE_URL
@@ -57,17 +57,17 @@ else
   exit 1
 fi
 
-JAR="$PROJECT_ROOT/web/target/voj.web.jar"
+JAR="$PROJECT_ROOT/web/target/hweb.jar"
 if [ ! -f "$JAR" ]; then
   echo "ERROR: $JAR not found. Build it first: scripts/build-jars.sh web" >&2
   exit 1
 fi
 
-# Warn if the source voj.properties is newer than the packaged jar. Deployment
+# Warn if the source hvoj.properties is newer than the packaged jar. Deployment
 # values now come from VOJ_* env vars at runtime, but structural edits to
-# voj.properties (new keys, changed placeholders) are still packaged into the jar,
+# hvoj.properties (new keys, changed placeholders) are still packaged into the jar,
 # so they will not take effect until you rebuild — a confusing silent no-op.
-SRC_PROPS="$PROJECT_ROOT/web/src/main/resources/voj.properties"
+SRC_PROPS="$PROJECT_ROOT/web/src/main/resources/hvoj.properties"
 if [ -f "$SRC_PROPS" ] && [ "$SRC_PROPS" -nt "$JAR" ]; then
   echo "WARN: $SRC_PROPS is newer than the packaged jar." >&2
   echo "      Structural changes to it are packaged at build time and will NOT take" >&2
@@ -93,7 +93,7 @@ tcp_open() {
 }
 
 preflight() {
-  # --- Connection settings from the VOJ_* env (defaults match voj.properties) - #
+  # --- Connection settings from the VOJ_* env (defaults match hvoj.properties) - #
   local db_host db_port db_name db_user db_pass jms_url jms_host jms_port
   db_host="${VOJ_DB_HOST:-localhost}"
   db_port="${VOJ_DB_PORT:-3306}"
@@ -200,5 +200,5 @@ if [ "${SKIP_PREFLIGHT:-}" != "1" ]; then
 fi
 
 echo "==> Java: $("$JAVA_BIN" -version 2>&1 | head -1)"
-echo "==> Starting voj.web (${VOJ_BASE_URL:-http://localhost:8080/voj}) ..."
+echo "==> Starting hweb (${VOJ_BASE_URL:-http://localhost:8080/voj}) ..."
 exec "$JAVA_BIN" ${JAVA_OPTS} -jar "$JAR" "$@"

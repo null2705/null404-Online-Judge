@@ -6,7 +6,7 @@
   lives in css/app.css (.vw-header / .vw-site-nav / .vw-menu / ...); the theme toggle's
   behaviour lives in js/theme.js.
 */-->
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
 <body>
     <th:block th:fragment="header"
         th:with="uri=${forwardUri != null ? forwardUri : ''},
@@ -19,30 +19,30 @@
            row. Pure CSS, so the header is laid out before any script runs. */-->
     <header class="vw-header">
         <a class="vw-logo" th:href="@{/}">
-            <span class="b">&lt;</span><span class="n">verwandlung</span><span class="b">&gt;</span><span class="vw-cursor">_</span>
+            <span class="b">&lt;</span><span class="n">null404</span><span class="b">&gt;</span><span class="vw-cursor">_</span>
         </a>
-        <nav class="vw-site-nav" th:aria-label="#{voj.include.header.main-navigation}">
+        <nav class="vw-site-nav" th:aria-label="#{hvoj.include.header.main-navigation}">
             <button class="vw-burger" type="button" popovertarget="vw-menu" aria-controls="vw-menu"
-                    th:title="#{voj.include.header.menu}" th:aria-label="#{voj.include.header.menu}">
+                    th:title="#{hvoj.include.header.menu}" th:aria-label="#{hvoj.include.header.menu}">
                 <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
             </button>
             <ul id="vw-menu" class="vw-menu" popover="auto">
-                <li><a th:href="@{/p}" th:aria-current="${navP} ? 'page'" th:text="'~/' + #{voj.include.header.nav-problems}">~/problems</a></li>
-                <li><a th:href="@{/discussion}" th:aria-current="${navD} ? 'page'" th:text="'~/' + #{voj.include.header.nav-discussion}">~/discussion</a></li>
-                <li><a th:href="@{/contest}" th:aria-current="${navC} ? 'page'" th:text="'~/' + #{voj.include.header.nav-contests}">~/contests</a></li>
-                <li><a th:href="@{/submission}" th:aria-current="${navS} ? 'page'" th:text="'~/' + #{voj.include.header.nav-submission}">~/submission</a></li>
+                <li><a th:href="@{/p}" th:aria-current="${navP} ? 'page'" th:text="'~/' + #{hvoj.include.header.nav-problems}">~/problems</a></li>
+                <li><a th:href="@{/discussion}" th:aria-current="${navD} ? 'page'" th:text="'~/' + #{hvoj.include.header.nav-discussion}">~/discussion</a></li>
+                <li><a th:href="@{/contest}" th:aria-current="${navC} ? 'page'" th:text="'~/' + #{hvoj.include.header.nav-contests}">~/contests</a></li>
+                <li><a th:href="@{/submission}" th:aria-current="${navS} ? 'page'" th:text="'~/' + #{hvoj.include.header.nav-submission}">~/submission</a></li>
                 <th:block th:if="${isLogin}">
                     <li class="vw-menu-account" th:if="${myProfile.userGroup != null and myProfile.userGroup.userGroupSlug == 'administrators'}">
-                        <a th:href="@{/administration}" th:text="'~/' + #{voj.include.header.nav-admin}">~/admin</a>
+                        <a th:href="@{/administration}" th:text="'~/' + #{hvoj.include.header.nav-admin}">~/admin</a>
                     </li>
                     <li class="vw-menu-account"><a th:href="@{/accounts/user/{uid}(uid=${myProfile.uid})}" th:text="|~/${myProfile.username}|">~/user</a></li>
                     <!--/* Logging out changes state, so it is a CSRF-protected POST: this button
                            submits the hidden form below. */-->
-                    <li class="vw-menu-account"><button type="submit" form="vw-logout-form" class="vw-btn vw-btn-ghost vw-btn-sm" th:text="#{voj.include.header.sign-out}">sign out</button></li>
+                    <li class="vw-menu-account"><button type="submit" form="vw-logout-form" class="vw-btn vw-btn-ghost vw-btn-sm" th:text="#{hvoj.include.header.sign-out}">sign out</button></li>
                 </th:block>
                 <th:block th:unless="${isLogin}">
-                    <li class="vw-menu-account"><a th:href="@{/accounts/login(forward=${forwardUri})}" th:text="#{voj.include.header.sign-in}">login</a></li>
-                    <li class="vw-menu-account"><a class="vw-btn vw-btn-accent vw-btn-sm" th:href="@{/accounts/register(forward=${forwardUri})}" th:text="'$ ' + #{voj.include.header.create-account}">$ create-account</a></li>
+                    <li class="vw-menu-account"><a th:href="@{/accounts/login(forward=${forwardUri})}" th:text="#{hvoj.include.header.sign-in}">login</a></li>
+                    <li class="vw-menu-account"><a class="vw-btn vw-btn-accent vw-btn-sm" th:href="@{/accounts/register(forward=${forwardUri})}" th:text="'$ ' + #{hvoj.include.header.create-account}">$ create-account</a></li>
                 </th:block>
             </ul>
         </nav>

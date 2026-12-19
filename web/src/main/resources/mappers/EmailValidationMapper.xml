@@ -2,9 +2,9 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.EmailValidationMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.EmailValidationMapper">
 	<!-- ResultMap -->
-	<resultMap id="EmailValidationResultMap" type="org.verwandlung.voj.web.model.EmailValidation">
+	<resultMap id="EmailValidationResultMap" type="org.verwandlung.hweb.model.EmailValidation">
 		<id property="email" column="email" />
 		<result property="token" column="token" />
 		<result property="expireTime" column="expire_time" />
@@ -21,7 +21,7 @@
 		WHERE email = #{email}
 	</select>
 	<insert id="createEmailValidation" 
-		parameterType="org.verwandlung.voj.web.model.EmailValidation">
+		parameterType="org.verwandlung.hweb.model.EmailValidation">
 		INSERT INTO voj_email_validation (email, token, expire_time, daily_count, window_start)
 		VALUES (#{email}, #{token}, #{expireTime}, #{dailyCount}, #{windowStart})
 	</insert>

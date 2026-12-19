@@ -3,16 +3,16 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.new-problem.title} + ' | ' + ${websiteName}">New Problem</title>
+    <title th:text="#{hvoj.administration.new-problem.title} + ' | ' + ${websiteName}">New Problem</title>
 </head>
 <body>
     <div layout:fragment="content">
     <form id="problem-form" class="adm-detail">
 
         <div class="adm-detail-top">
-            <a class="adm-back" th:href="@{/administration/all-problems}">&#8592; <span th:text="#{voj.administration.new-problem.back}">back to problems</span></a>
+            <a class="adm-back" th:href="@{/administration/all-problems}">&#8592; <span th:text="#{hvoj.administration.new-problem.back}">back to problems</span></a>
             <div class="adm-flex1"></div>
-            <button type="submit" class="adm-btn-tn go" th:text="'$ ' + #{voj.administration.new-problem.publish-problem}">$ publish</button>
+            <button type="submit" class="adm-btn-tn go" th:text="'$ ' + #{hvoj.administration.new-problem.publish-problem}">$ publish</button>
         </div>
 
         <div class="alert alert-error hide" role="alert"></div>
@@ -20,58 +20,58 @@
         <div class="adm-ed2">
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.new-problem.statement}">// STATEMENT</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.new-problem.statement}">// STATEMENT</div>
                     <div class="adm-card-body">
-                        <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.problem-name}">TITLE</span><input id="problem-name" class="adm-input" type="text" maxlength="128" /></label>
-                        <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.problem-description}">DESCRIPTION · markdown</span><div id="markdown-editor"><textarea id="wmd-input" class="wmd-input"></textarea></div></label>
+                        <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.problem-name}">TITLE</span><input id="problem-name" class="adm-input" type="text" maxlength="128" /></label>
+                        <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.problem-description}">DESCRIPTION · markdown</span><div id="markdown-editor"><textarea id="wmd-input" class="wmd-input"></textarea></div></label>
                         <div class="adm-grid-2">
-                            <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.input-format}">INPUT FORMAT</span><textarea id="input-format" class="adm-input" rows="3"></textarea></label>
-                            <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.output-format}">OUTPUT FORMAT</span><textarea id="output-format" class="adm-input" rows="3"></textarea></label>
+                            <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.input-format}">INPUT FORMAT</span><textarea id="input-format" class="adm-input" rows="3"></textarea></label>
+                            <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.output-format}">OUTPUT FORMAT</span><textarea id="output-format" class="adm-input" rows="3"></textarea></label>
                         </div>
                         <div class="adm-grid-2">
-                            <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.input-sample}">INPUT SAMPLE</span><textarea id="input-sample" class="adm-input code" rows="3"></textarea></label>
-                            <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.output-sample}">OUTPUT SAMPLE</span><textarea id="output-sample" class="adm-input code" rows="3"></textarea></label>
+                            <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.input-sample}">INPUT SAMPLE</span><textarea id="input-sample" class="adm-input code" rows="3"></textarea></label>
+                            <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.output-sample}">OUTPUT SAMPLE</span><textarea id="output-sample" class="adm-input code" rows="3"></textarea></label>
                         </div>
-                        <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.hint}">HINT</span><textarea id="hint" class="adm-input" rows="2"></textarea></label>
+                        <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.hint}">HINT</span><textarea id="hint" class="adm-input" rows="2"></textarea></label>
                     </div>
                 </div>
                 <div class="adm-card">
-                    <div class="adm-card-head"><span th:text="#{voj.administration.new-problem.test-cases}">// TEST CASES</span><button type="button" class="act" id="new-test-case" th:text="#{voj.administration.new-problem.new-test-case}">+ add sample</button></div>
+                    <div class="adm-card-head"><span th:text="#{hvoj.administration.new-problem.test-cases}">// TEST CASES</span><button type="button" class="act" id="new-test-case" th:text="#{hvoj.administration.new-problem.new-test-case}">+ add sample</button></div>
                     <div id="test-cases" class="adm-card-body adm-gap0">
-                        <p id="no-test-cases" class="adm-cell muted" th:text="#{voj.administration.new-problem.no-test-cases}">No test cases.</p>
+                        <p id="no-test-cases" class="adm-cell muted" th:text="#{hvoj.administration.new-problem.no-test-cases}">No test cases.</p>
                         <ul class="adm-list-reset adm-stack14"></ul>
                     </div>
                 </div>
             </div>
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.new-problem.properties}">// PROPERTIES</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.new-problem.properties}">// PROPERTIES</div>
                     <div class="adm-card-body">
                         <div>
-                            <div class="adm-block-label" th:text="#{voj.administration.new-problem.status}">STATUS</div>
+                            <div class="adm-block-label" th:text="#{hvoj.administration.new-problem.status}">STATUS</div>
                             <div class="adm-seg" data-adm="seg" data-input="problem-status">
-                                <button type="button" data-value="PUBLISHED" class="active" th:text="#{voj.administration.status.published}">Published</button>
-                                <button type="button" data-value="DRAFT" th:text="#{voj.administration.status.draft}">Draft</button>
-                                <button type="button" data-value="HIDDEN" th:text="#{voj.administration.status.hidden}">Hidden</button>
+                                <button type="button" data-value="PUBLISHED" class="active" th:text="#{hvoj.administration.status.published}">Published</button>
+                                <button type="button" data-value="DRAFT" th:text="#{hvoj.administration.status.draft}">Draft</button>
+                                <button type="button" data-value="HIDDEN" th:text="#{hvoj.administration.status.hidden}">Hidden</button>
                             </div>
                             <input type="hidden" id="problem-status" value="PUBLISHED" />
                         </div>
                         <div>
-                            <div class="adm-block-label" th:text="#{voj.administration.new-problem.difficulty}">DIFFICULTY</div>
+                            <div class="adm-block-label" th:text="#{hvoj.administration.new-problem.difficulty}">DIFFICULTY</div>
                             <div class="adm-seg" data-adm="seg" data-input="problem-difficulty">
                                 <button type="button" th:each="difficulty,iter : ${problemDifficulties}" th:data-value="${difficulty.problemDifficultySlug}" th:classappend="${iter.index == 0} ? 'active'" th:text="${difficulty.problemDifficultyName}">Easy</button>
                             </div>
                             <input type="hidden" id="problem-difficulty" th:value="${!#lists.isEmpty(problemDifficulties) ? problemDifficulties[0].problemDifficultySlug : ''}" />
                         </div>
                         <div class="adm-grid-2">
-                            <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.time-limit}">TIME · ms</span><input id="time-limit" class="adm-input" type="text" maxlength="8" /></label>
-                            <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.memory-limit}">MEMORY · KB</span><input id="memory-limit" class="adm-input" type="text" maxlength="8" /></label>
+                            <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.time-limit}">TIME · ms</span><input id="time-limit" class="adm-input" type="text" maxlength="8" /></label>
+                            <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.memory-limit}">MEMORY · KB</span><input id="memory-limit" class="adm-input" type="text" maxlength="8" /></label>
                         </div>
-                        <div class="vw-between"><span class="adm-cell txt" th:text="#{voj.administration.new-problem.test-case-exactly-match}">Exact match</span><button type="button" role="switch" class="adm-switch" id="problem-is-exactly-match" data-adm="switch"><span class="knob"></span></button></div>
+                        <div class="vw-between"><span class="adm-cell txt" th:text="#{hvoj.administration.new-problem.test-case-exactly-match}">Exact match</span><button type="button" role="switch" class="adm-switch" id="problem-is-exactly-match" data-adm="switch"><span class="knob"></span></button></div>
                     </div>
                 </div>
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.new-problem.problem-categories}">// CATEGORIES</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.new-problem.problem-categories}">// CATEGORIES</div>
                     <div class="adm-card-body adm-gap8">
                         <th:block th:each="entry : ${problemCategories}">
                             <label class="checkbox adm-checkrow"><input type="checkbox" class="category-check" th:value="${entry.key.problemCategorySlug}" /> <span th:text="${entry.key.problemCategoryName}">Category</span></label>
@@ -80,9 +80,9 @@
                     </div>
                 </div>
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.new-problem.problem-tags}">// TAGS</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.new-problem.problem-tags}">// TAGS</div>
                     <div class="adm-card-body">
-                        <label class="adm-flabel"><span th:text="#{voj.administration.new-problem.problem-tags-hint}">COMMA-SEPARATED</span><input id="problem-tags" class="adm-input" type="text" /></label>
+                        <label class="adm-flabel"><span th:text="#{hvoj.administration.new-problem.problem-tags-hint}">COMMA-SEPARATED</span><input id="problem-tags" class="adm-input" type="text" /></label>
                     </div>
                 </div>
             </div>
@@ -98,18 +98,18 @@
 
         function getTestCaseContainer(n, input, output) {
             return '<li class="test-case adm-card">' +
-                   '  <div class="adm-card-head"><span>' + escapeHtml([[#{voj.administration.new-problem.test-case}]]) + ' #' + n + '</span><button type="button" class="del-test" aria-label="' + escapeHtml([[#{voj.administration.include.remove}]] + ': ' + [[#{voj.administration.new-problem.test-case}]] + ' #' + n) + '">&#10005;</button></div>' +
+                   '  <div class="adm-card-head"><span>' + escapeHtml([[#{hvoj.administration.new-problem.test-case}]]) + ' #' + n + '</span><button type="button" class="del-test" aria-label="' + escapeHtml([[#{hvoj.administration.include.remove}]] + ': ' + [[#{hvoj.administration.new-problem.test-case}]] + ' #' + n) + '">&#10005;</button></div>' +
                    '  <div class="adm-card-body adm-gap10">' +
-                   '    <label class="adm-flabel"><span>' + escapeHtml([[#{voj.administration.new-problem.standard-input}]]) + '</span><textarea class="standard-input adm-input code" rows="2">' + escapeHtml(input || '') + '</textarea></label>' +
-                   '    <label class="adm-flabel"><span>' + escapeHtml([[#{voj.administration.new-problem.standard-output}]]) + '</span><textarea class="standard-output adm-input code" rows="2">' + escapeHtml(output || '') + '</textarea></label>' +
+                   '    <label class="adm-flabel"><span>' + escapeHtml([[#{hvoj.administration.new-problem.standard-input}]]) + '</span><textarea class="standard-input adm-input code" rows="2">' + escapeHtml(input || '') + '</textarea></label>' +
+                   '    <label class="adm-flabel"><span>' + escapeHtml([[#{hvoj.administration.new-problem.standard-output}]]) + '</span><textarea class="standard-output adm-input code" rows="2">' + escapeHtml(output || '') + '</textarea></label>' +
                    '  </div>' +
                    '</li>';
         }
         function renumberTestCases() {
             $('li.test-case', '#test-cases').each(function(i) {
-                var title = [[#{voj.administration.new-problem.test-case}]] + ' #' + i;
+                var title = [[#{hvoj.administration.new-problem.test-case}]] + ' #' + i;
                 $('.adm-card-head span:first-child', this).text(title);
-                $('.del-test', this).attr('aria-label', [[#{voj.administration.include.remove}]] + ': ' + title);
+                $('.del-test', this).attr('aria-label', [[#{hvoj.administration.include.remove}]] + ': ' + title);
             });
         }
         $('#new-test-case').click(function() {
@@ -142,7 +142,7 @@
         $('#problem-form').on('submit', function(e) { e.preventDefault(); onSubmit(); });
         function onSubmit() {
             $('.alert-error', '#problem-form').addClass('hide');
-            $('button[type=submit]', '#problem-form').attr('disabled', 'disabled').text([[#{voj.administration.new-problem.please-wait}]]);
+            $('button[type=submit]', '#problem-form').attr('disabled', 'disabled').text([[#{hvoj.administration.new-problem.please-wait}]]);
             createProblem($('#problem-name').val(), $('#time-limit').val(), $('#memory-limit').val(),
                 descriptionEditor ? descriptionEditor.value() : '', $('#hint').val(), $('#input-format').val(),
                 $('#output-format').val(), $('#input-sample').val(), $('#output-sample').val(), getTestCases(),
@@ -165,17 +165,17 @@
             if (result['isSuccessful']) { window.location.href = [[@{/administration/edit-problem/}]] + result['problemId']; }
             else {
                 var m = '';
-                if (result['isProblemNameEmpty']) { m += [[#{voj.administration.new-problem.problem-name-empty}]] + '<br>'; }
-                else if (!result['isProblemNameLegal']) { m += [[#{voj.administration.new-problem.problem-name-illegal}]] + '<br>'; }
-                if (!result['isTimeLimitLegal']) { m += [[#{voj.administration.new-problem.time-limit-illegal}]] + '<br>'; }
-                if (!result['isMemoryLimitLegal']) { m += [[#{voj.administration.new-problem.memory-limit-illegal}]] + '<br>'; }
-                if (result['isDescriptionEmpty']) { m += [[#{voj.administration.new-problem.description-empty}]] + '<br>'; }
-                if (result['isInputFormatEmpty']) { m += [[#{voj.administration.new-problem.input-format-empty}]] + '<br>'; }
-                if (result['isOutputFormatEmpty']) { m += [[#{voj.administration.new-problem.output-format-empty}]] + '<br>'; }
-                if (result['isInputSampleEmpty']) { m += [[#{voj.administration.new-problem.input-sample-empty}]] + '<br>'; }
-                if (result['isOutputSampleEmpty']) { m += [[#{voj.administration.new-problem.output-sample-empty}]] + '<br>'; }
+                if (result['isProblemNameEmpty']) { m += [[#{hvoj.administration.new-problem.problem-name-empty}]] + '<br>'; }
+                else if (!result['isProblemNameLegal']) { m += [[#{hvoj.administration.new-problem.problem-name-illegal}]] + '<br>'; }
+                if (!result['isTimeLimitLegal']) { m += [[#{hvoj.administration.new-problem.time-limit-illegal}]] + '<br>'; }
+                if (!result['isMemoryLimitLegal']) { m += [[#{hvoj.administration.new-problem.memory-limit-illegal}]] + '<br>'; }
+                if (result['isDescriptionEmpty']) { m += [[#{hvoj.administration.new-problem.description-empty}]] + '<br>'; }
+                if (result['isInputFormatEmpty']) { m += [[#{hvoj.administration.new-problem.input-format-empty}]] + '<br>'; }
+                if (result['isOutputFormatEmpty']) { m += [[#{hvoj.administration.new-problem.output-format-empty}]] + '<br>'; }
+                if (result['isInputSampleEmpty']) { m += [[#{hvoj.administration.new-problem.input-sample-empty}]] + '<br>'; }
+                if (result['isOutputSampleEmpty']) { m += [[#{hvoj.administration.new-problem.output-sample-empty}]] + '<br>'; }
                 $('.alert-error', '#problem-form').html(m).removeClass('hide');
-                $('button[type=submit]', '#problem-form').removeAttr('disabled').text('$ ' + [[#{voj.administration.new-problem.publish-problem}]]);
+                $('button[type=submit]', '#problem-form').removeAttr('disabled').text('$ ' + [[#{hvoj.administration.new-problem.publish-problem}]]);
             }
         }
     </script>

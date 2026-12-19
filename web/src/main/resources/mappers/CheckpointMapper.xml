@@ -2,9 +2,9 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.CheckpointMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.CheckpointMapper">
 	<!-- ResultMap -->
-	<resultMap id="CheckpointResultMap" type="org.verwandlung.voj.web.model.Checkpoint">
+	<resultMap id="CheckpointResultMap" type="org.verwandlung.hweb.model.Checkpoint">
 		<id property="problemId" column="problem_id" />
 		<id property="checkpointId" column="checkpoint_id" />
 		<result property="isExactlyMatch" column="checkpoint_exactly_match" />
@@ -46,7 +46,7 @@
 		  AND checkpoint_exactly_match &lt;&gt; #{isExactlyMatch}
 	</update>
 	<insert id="createCheckpoint"
-		parameterType="org.verwandlung.voj.web.model.Checkpoint">
+		parameterType="org.verwandlung.hweb.model.Checkpoint">
 		INSERT INTO voj_problem_checkpoints (problem_id, checkpoint_id, checkpoint_exactly_match, checkpoint_score, checkpoint_input, checkpoint_output) 
 		VALUES (#{problemId}, #{checkpointId}, #{isExactlyMatch}, #{score}, #{input}, #{output})
 	</insert>

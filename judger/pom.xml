@@ -8,9 +8,9 @@
 		<version>${revision}</version>
 	</parent>
 
-	<artifactId>voj.judger</artifactId>
+	<artifactId>hvoj.judger</artifactId>
 	<packaging>jar</packaging>
-	<name>voj.judger</name>
+	<name>hvoj.judger</name>
 
 	<properties>
 		<!-- Default so surefire's @{argLine} below still resolves when JaCoCo's
@@ -84,7 +84,7 @@
 	</dependencies>
 
 	<build>
-		<finalName>voj.judger</finalName>
+		<finalName>hvoj.judger</finalName>
 		<testResources>
 			<!-- Default test resources (re-declared because adding <testResources>
 			     replaces Maven's implicit one). -->
@@ -110,7 +110,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<mainClass>org.verwandlung.voj.judger.VojJudgerApplication</mainClass>
+					<mainClass>org.verwandlung.hvoj.judger.VojJudgerApplication</mainClass>
 				</configuration>
 			</plugin>
 			<!-- Exclude the destructive sandbox stress tests (e.g. fork bombs) from the

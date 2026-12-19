@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.mapper;
+package org.verwandlung.hweb.mapper;
 
 import java.util.Date;
 import java.util.Collection;
@@ -23,7 +23,7 @@ import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 
-import org.verwandlung.voj.web.model.Submission;
+import org.verwandlung.hweb.model.Submission;
 
 /**
  * Submission Data Access Object.

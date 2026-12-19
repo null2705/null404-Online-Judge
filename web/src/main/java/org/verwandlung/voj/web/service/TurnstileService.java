@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -30,7 +30,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import org.verwandlung.voj.web.util.JsonUtils;
+import org.verwandlung.hweb.util.JsonUtils;
 
 /**
  * Verifies Cloudflare Turnstile responses for the public, abuse-prone forms (login, registration

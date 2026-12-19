@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.util.*;
 
@@ -29,8 +29,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import org.verwandlung.voj.web.model.*;
-import org.verwandlung.voj.web.service.*;
+import org.verwandlung.hweb.model.*;
+import org.verwandlung.hweb.service.*;
 
 /**
  * Handles the common requests of the application.

@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="${message != null ? message.messageTitle : #messages.msg('voj.administration.edit-bulletin.new-title')} + ' | ' + ${websiteName}">Bulletin</title>
+    <title th:text="${message != null ? message.messageTitle : #messages.msg('hvoj.administration.edit-bulletin.new-title')} + ' | ' + ${websiteName}">Bulletin</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -12,14 +12,14 @@
                                       pinned=${message != null and message.pinned}">
 
         <div class="adm-detail-top">
-            <a class="adm-back" th:href="@{/administration/all-bulletins}">&#8592; <span th:text="#{voj.administration.edit-bulletin.back}">back to bulletins</span></a>
+            <a class="adm-back" th:href="@{/administration/all-bulletins}">&#8592; <span th:text="#{hvoj.administration.edit-bulletin.back}">back to bulletins</span></a>
             <span class="adm-idchip" th:if="${isEdit}" th:text="'#' + ${message.messageId}">#1</span>
             <div class="adm-flex1"></div>
-            <button type="button" class="adm-btn-tn go" id="save-bulletin" th:text="'$ ' + #{voj.administration.edit-bulletin.save}">$ save</button>
+            <button type="button" class="adm-btn-tn go" id="save-bulletin" th:text="'$ ' + #{hvoj.administration.edit-bulletin.save}">$ save</button>
         </div>
 
         <div class="alert alert-error hide" role="alert"></div>
-        <div class="alert alert-success hide" role="status" th:text="#{voj.administration.edit-bulletin.saved}">Saved.</div>
+        <div class="alert alert-success hide" role="status" th:text="#{hvoj.administration.edit-bulletin.saved}">Saved.</div>
 
         <input type="hidden" id="message-id" th:value="${isEdit ? message.messageId : ''}" />
         <input type="hidden" id="bulletin-status" th:value="${status}" />
@@ -28,14 +28,14 @@
         <div class="adm-ed2">
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.edit-bulletin.content}">// CONTENT</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.edit-bulletin.content}">// CONTENT</div>
                     <div class="adm-card-body">
                         <label class="adm-flabel">
-                            <span th:text="#{voj.administration.edit-bulletin.message-title}">TITLE</span>
+                            <span th:text="#{hvoj.administration.edit-bulletin.message-title}">TITLE</span>
                             <input id="message-title" class="adm-input" type="text" th:value="${isEdit ? message.messageTitle : ''}" maxlength="128" />
                         </label>
                         <label class="adm-flabel">
-                            <span th:text="#{voj.administration.edit-bulletin.message-body}">BODY · markdown</span>
+                            <span th:text="#{hvoj.administration.edit-bulletin.message-body}">BODY · markdown</span>
                             <div id="markdown-editor"><textarea id="message-body" class="wmd-input" th:text="${isEdit ? message.messageBody : ''}"></textarea></div>
                         </label>
                     </div>
@@ -43,40 +43,40 @@
             </div>
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.edit-bulletin.publishing}">// PUBLISHING</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.edit-bulletin.publishing}">// PUBLISHING</div>
                     <div class="adm-card-body">
                         <div>
-                            <div class="adm-block-label" th:text="#{voj.administration.edit-bulletin.status}">STATUS</div>
+                            <div class="adm-block-label" th:text="#{hvoj.administration.edit-bulletin.status}">STATUS</div>
                             <div class="adm-seg" data-adm="seg" data-input="bulletin-status">
-                                <button type="button" data-value="PUBLISHED" th:classappend="${status == 'PUBLISHED'} ? 'active'" th:text="#{voj.administration.status.published}">Published</button>
-                                <button type="button" data-value="DRAFT" th:classappend="${status == 'DRAFT'} ? 'active'" th:text="#{voj.administration.status.draft}">Draft</button>
-                                <button type="button" data-value="HIDDEN" th:classappend="${status == 'HIDDEN'} ? 'active'" th:text="#{voj.administration.status.hidden}">Hidden</button>
+                                <button type="button" data-value="PUBLISHED" th:classappend="${status == 'PUBLISHED'} ? 'active'" th:text="#{hvoj.administration.status.published}">Published</button>
+                                <button type="button" data-value="DRAFT" th:classappend="${status == 'DRAFT'} ? 'active'" th:text="#{hvoj.administration.status.draft}">Draft</button>
+                                <button type="button" data-value="HIDDEN" th:classappend="${status == 'HIDDEN'} ? 'active'" th:text="#{hvoj.administration.status.hidden}">Hidden</button>
                             </div>
                         </div>
                         <div class="adm-togrow">
-                            <span th:text="#{voj.administration.edit-bulletin.pin}">Pin to top</span>
+                            <span th:text="#{hvoj.administration.edit-bulletin.pin}">Pin to top</span>
                             <button type="button" role="switch" class="adm-switch" data-adm="switch" data-input="bulletin-is-pinned"
                                  th:classappend="${pinned} ? 'on'"><span class="knob"></span></button>
                         </div>
                     </div>
                 </div>
                 <div class="adm-card" th:if="${isEdit}">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.edit-bulletin.details}">// DETAILS</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.edit-bulletin.details}">// DETAILS</div>
                     <div class="adm-meta">
-                        <span class="k" th:text="#{voj.administration.edit-bulletin.author}">Author</span>
+                        <span class="k" th:text="#{hvoj.administration.edit-bulletin.author}">Author</span>
                         <span class="v" th:text="${message.messageAuthor != null} ? '@' + ${message.messageAuthor.username} : '—'">@admin</span>
                     </div>
                     <div class="adm-meta">
-                        <span class="k" th:text="#{voj.administration.edit-bulletin.created}">Created</span>
+                        <span class="k" th:text="#{hvoj.administration.edit-bulletin.created}">Created</span>
                         <span class="v" th:text="${@dateFormatter.dateMedium(message.messageCreateTime, language)}" th:data-time="${message.messageCreateTime?.time}" data-format="date">Jun 24, 2026</span>
                     </div>
                 </div>
                 <div class="adm-danger" th:if="${isEdit}">
                     <div>
-                        <div class="t" th:text="#{voj.administration.edit-bulletin.delete-bulletin}">Delete bulletin</div>
-                        <div class="d" th:text="#{voj.administration.edit-bulletin.delete-note}">Removes this notice for all readers.</div>
+                        <div class="t" th:text="#{hvoj.administration.edit-bulletin.delete-bulletin}">Delete bulletin</div>
+                        <div class="d" th:text="#{hvoj.administration.edit-bulletin.delete-note}">Removes this notice for all readers.</div>
                     </div>
-                    <button type="button" class="adm-btn-tn danger" id="delete-bulletin-2" th:text="#{voj.administration.edit-bulletin.delete}">delete</button>
+                    <button type="button" class="adm-btn-tn danger" id="delete-bulletin-2" th:text="#{hvoj.administration.edit-bulletin.delete}">delete</button>
                 </div>
             </div>
         </div>
@@ -98,7 +98,7 @@
                 $ok.addClass('hide'); $err.addClass('hide');
                 var title = $('#message-title').val();
                 var body = bodyEditor ? bodyEditor.value() : $('#message-body').val();
-                if (!title || !body) { $err.text([[#{voj.administration.edit-bulletin.empty-error}]]).removeClass('hide'); return; }
+                if (!title || !body) { $err.text([[#{hvoj.administration.edit-bulletin.empty-error}]]).removeClass('hide'); return; }
                 var url = messageId ? [[@{/administration/editBulletin.action}]] : [[@{/administration/createBulletin.action}]];
                 var data = {
                     messageTitle: title,
@@ -111,14 +111,14 @@
                     type: 'POST', url: url, data: data, dataType: 'JSON',
                     success: function (result) {
                         if (result['isSuccessful']) { window.location.href = [[@{/administration/all-bulletins}]]; }
-                        else { $err.text([[#{voj.administration.edit-bulletin.empty-error}]]).removeClass('hide'); }
+                        else { $err.text([[#{hvoj.administration.edit-bulletin.empty-error}]]).removeClass('hide'); }
                     }
                 });
             });
 
             // --- Delete --------------------------------------------------------------
             function del() {
-                vojConfirm([[#{voj.administration.edit-bulletin.continue-or-not}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.edit-bulletin.continue-or-not}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteBulletins.action}]],

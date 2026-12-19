@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 
 import org.junit.jupiter.api.Assertions;
@@ -26,8 +26,8 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.judger.mapper.SubmissionMapper;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.mapper.SubmissionMapper;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * Test class for the program compiler.

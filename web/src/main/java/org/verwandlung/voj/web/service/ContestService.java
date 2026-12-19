@@ -14,19 +14,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.verwandlung.voj.web.mapper.ContestContestantMapper;
-import org.verwandlung.voj.web.mapper.ContestMapper;
-import org.verwandlung.voj.web.mapper.ContestSubmissionMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.mapper.UserMapper;
-import org.verwandlung.voj.web.model.*;
-import org.verwandlung.voj.web.util.JsonUtils;
+import org.verwandlung.hweb.mapper.ContestContestantMapper;
+import org.verwandlung.hweb.mapper.ContestMapper;
+import org.verwandlung.hweb.mapper.ContestSubmissionMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.mapper.UserMapper;
+import org.verwandlung.hweb.model.*;
+import org.verwandlung.hweb.util.JsonUtils;
 
 import java.util.*;
 

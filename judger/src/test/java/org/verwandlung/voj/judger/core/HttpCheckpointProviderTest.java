@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -41,7 +41,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.judger.exception.NoCheckpointsException;
+import org.verwandlung.hvoj.judger.exception.NoCheckpointsException;
 
 /**
  * Tests for HttpCheckpointProvider against a stub of the web application's checkpoint endpoint.

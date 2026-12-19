@@ -3,7 +3,7 @@
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/SxfxeEFFqyS3JM5ftpk7cK/DNyawsGdEXznk4GzmBs8dx/tree/master.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/circleci/SxfxeEFFqyS3JM5ftpk7cK/DNyawsGdEXznk4GzmBs8dx/tree/master)
 [![Build status](https://ci.appveyor.com/api/projects/status/j62ns9p8whttittm?svg=true)](https://ci.appveyor.com/project/hzxie/voj)
 [![codecov](https://codecov.io/gh/hzxie/voj/branch/master/graph/badge.svg)](https://codecov.io/gh/hzxie/voj)
-[![Docker Pulls](https://img.shields.io/docker/pulls/zjhzxhz/voj.web.svg)](https://hub.docker.com/r/zjhzxhz/voj.web)
+[![Docker Pulls](https://img.shields.io/docker/pulls/zjhzxhz/hweb.svg)](https://hub.docker.com/r/zjhzxhz/hweb)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 [**Official Demo**](https://verwandlung.org) ·
@@ -52,7 +52,7 @@ The fastest way to stand up the whole stack (database, message queue, web app an
 judger) — two equivalent options:
 
 ```bash
-git clone https://github.com/hzxie/voj.git
+git clone https://github.com/hzxie/hvoj.git
 cd voj
 
 # A) Docker Compose
@@ -63,7 +63,7 @@ docker compose up -d
 scripts/run-docker.sh
 ```
 
-Both bring up the `voj.web` and `voj.judger` containers and persist the database
+Both bring up the `hweb` and `hvoj.judger` containers and persist the database
 in a named volume, so the web UI is available at <http://localhost:8080/voj> and
 your data survives image updates. `run-docker.sh` also generates strong random
 secrets and prints them once; to run the prebuilt Docker Hub images instead of
@@ -81,8 +81,8 @@ configuration, persistence and reverse-proxy details.
 
 ```bash
 cd web
-mvn package -DskipTests        # -> web/target/voj.web.jar
-java -jar target/voj.web.jar
+mvn package -DskipTests        # -> web/target/hweb.jar
+java -jar target/hweb.jar
 ```
 
 **Judger** builds a Spring Boot jar plus the JNI native library, so a C++
@@ -93,7 +93,7 @@ toolchain is required:
 sudo apt-get install -y g++ make libseccomp-dev
 
 cd judger
-mvn package -DskipTests        # -> judger/target/voj.judger.jar
+mvn package -DskipTests        # -> judger/target/hvoj.judger.jar
 ```
 
 > On Windows the JNI library is built with MinGW-w64 `g++` and `make`; see
@@ -106,7 +106,7 @@ the sample data of `sql/demo.sql` with `VOJ_DEMO=1`). On its first start the web
 application creates an administrator with a random password and prints it once on
 its standard output.
 
-Both components read a `voj.properties` file (database, mail, message queue,
+Both components read a `hvoj.properties` file (database, mail, message queue,
 sandbox, etc.). See [`docs/configuration.md`](docs/configuration.md) for the full
 property reference.
 

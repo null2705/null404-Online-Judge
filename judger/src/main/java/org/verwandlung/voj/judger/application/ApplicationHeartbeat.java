@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
@@ -31,8 +31,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.core.Dispatcher;
-import org.verwandlung.voj.judger.mapper.JudgerMapper;
+import org.verwandlung.hvoj.judger.core.Dispatcher;
+import org.verwandlung.hvoj.judger.mapper.JudgerMapper;
 
 /**
  * The application heartbeat: records, every {@value #HEARTBEAT_INTERVAL_MS} ms, in the registry of

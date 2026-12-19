@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.mapper;
+package org.verwandlung.hvoj.judger.mapper;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.judger.model.Language;
+import org.verwandlung.hvoj.judger.model.Language;
 
 /**
  * Test class for LanguageMapper.

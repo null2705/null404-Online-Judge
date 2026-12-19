@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -31,8 +31,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.application.ApplicationDispatcher;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.application.ApplicationDispatcher;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * The judger dispatcher: takes the pending submissions from the database, one at a time, has them

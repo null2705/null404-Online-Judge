@@ -5,20 +5,20 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="#{voj.index.title} + ' | ' + ${websiteName}">Home</title>
+    <title th:text="#{hvoj.index.title} + ' | ' + ${websiteName}">Home</title>
 </head>
 <body>
     <div layout:fragment="content">
         <!-- HERO -->
         <section class="vw-hero">
             <div>
-                <div class="vw-eyebrow" th:text="'// ' + #{voj.index.eyebrow}">// DISTRIBUTED ONLINE JUDGE</div>
-                <h1 class="vw-hero-title" th:utext="#{voj.index.hero-title}">Submit code.<br>Watch it <span class="vw-accent">transform.</span></h1>
-                <p class="vw-hero-lead" th:text="#{voj.index.hero-lead}">Distributed judgers powered by ActiveMQ return a verdict in milliseconds. Practice classic problems, join live ACM &amp; OI contests, climb the ranks.</p>
+                <div class="vw-eyebrow" th:text="'// ' + #{hvoj.index.eyebrow}">// DISTRIBUTED ONLINE JUDGE</div>
+                <h1 class="vw-hero-title" th:utext="#{hvoj.index.hero-title}">Submit code.<br>Watch it <span class="vw-accent">transform.</span></h1>
+                <p class="vw-hero-lead" th:text="#{hvoj.index.hero-lead}">Distributed judgers powered by ActiveMQ return a verdict in milliseconds. Practice classic problems, join live ACM &amp; OI contests, climb the ranks.</p>
                 <div class="vw-hero-btns">
-                    <a class="vw-btn vw-btn-accent" th:href="@{/p}" th:text="#{voj.index.get-started}">Start solving &rarr;</a>
-                    <a class="vw-gitbtn" href="https://github.com/hzxie/voj" target="_blank" rel="noopener" th:title="#{voj.index.star-on-github}">
-                        <span class="vw-gitbtn-label">git clone repo</span>
+                    <a class="vw-btn vw-btn-accent" th:href="@{/p}" th:text="#{hvoj.index.get-started}">Start solving &rarr;</a>
+                    <a class="vw-gitbtn" href="https://github.com/hzxie/voj" target="_blank" rel="noopener" th:title="#{hvoj.index.star-on-github}">
+                        <span class="vw-gitbtn-label">nền tảng</span>
                         <span class="vw-gitbtn-star">
                             <svg viewBox="0 0 24 24" width="13" height="13" fill="var(--warn)" aria-hidden="true"><path d="M12 2l2.95 6.18 6.8.78-5.02 4.64 1.35 6.7L12 17.77 5.92 20.3l1.35-6.7L2.25 8.96l6.8-.78L12 2z"/></svg>
                             <span class="vw-gitbtn-count js-github-stars" data-fallback="611"><span class="vw-spinner" aria-hidden="true"></span></span>
@@ -51,10 +51,10 @@
         <!-- STATS BAND -->
         <section class="vw-stats">
             <div class="vw-stats-inner">
-                <div class="vw-stat"><div class="v" th:text="${#numbers.formatInteger(totalProblems, 1, 'COMMA')}">0</div><div class="k" th:text="#{voj.index.stats.problems}">PROBLEMS</div></div>
-                <div class="vw-stat"><div class="v" th:text="${#numbers.formatInteger(totalSubmissions, 1, 'COMMA')}">0</div><div class="k" th:text="#{voj.index.stats.submissions}">SUBMISSIONS</div></div>
-                <div class="vw-stat"><div class="v" th:text="${#numbers.formatInteger(totalUsers, 1, 'COMMA')}">0</div><div class="k" th:text="#{voj.index.stats.users}">USERS</div></div>
-                <div class="vw-stat"><div class="v" th:text="${onlineJudgers}">0</div><div class="k" th:text="#{voj.index.stats.judgers-online}">JUDGERS ONLINE</div></div>
+                <div class="vw-stat"><div class="v" th:text="${#numbers.formatInteger(totalProblems, 1, 'COMMA')}">0</div><div class="k" th:text="#{hvoj.index.stats.problems}">PROBLEMS</div></div>
+                <div class="vw-stat"><div class="v" th:text="${#numbers.formatInteger(totalSubmissions, 1, 'COMMA')}">0</div><div class="k" th:text="#{hvoj.index.stats.submissions}">SUBMISSIONS</div></div>
+                <div class="vw-stat"><div class="v" th:text="${#numbers.formatInteger(totalUsers, 1, 'COMMA')}">0</div><div class="k" th:text="#{hvoj.index.stats.users}">USERS</div></div>
+                <div class="vw-stat"><div class="v" th:text="${onlineJudgers}">0</div><div class="k" th:text="#{hvoj.index.stats.judgers-online}">JUDGERS ONLINE</div></div>
             </div>
         </section>
 
@@ -63,7 +63,7 @@
             <div class="vw-grid-2">
                 <div>
                     <div class="vw-between vw-home-colhead">
-                        <span class="vw-section-label" th:text="'// ' + #{voj.index.live-contests}">// LIVE CONTESTS</span>
+                        <span class="vw-section-label" th:text="'// ' + #{hvoj.index.live-contests}">// LIVE CONTESTS</span>
                     </div>
                     <div class="vw-list">
                         <a class="vw-card" th:each="contest : ${contests}"
@@ -85,7 +85,7 @@
                 </div>
                 <div>
                     <div class="vw-between vw-home-colhead">
-                        <span class="vw-section-label" th:text="'// ' + #{voj.index.bulletin-board}">// BULLETIN BOARD</span>
+                        <span class="vw-section-label" th:text="'// ' + #{hvoj.index.bulletin-board}">// BULLETIN BOARD</span>
                     </div>
                     <div class="vw-card">
                         <ul id="bulletin-board-messages" class="vw-bulletin"
@@ -98,7 +98,7 @@
                                 </button>
                             </li>
                         </ul>
-                        <p class="vw-muted vw-card-empty" th:unless="${bulletinBoardMessages != null and bulletinBoardMessages.size() > 0}" th:text="#{voj.index.no-notification}">No notification now.</p>
+                        <p class="vw-muted vw-card-empty" th:unless="${bulletinBoardMessages != null and bulletinBoardMessages.size() > 0}" th:text="#{hvoj.index.no-notification}">No notification now.</p>
                     </div>
                 </div>
             </div>
@@ -106,7 +106,7 @@
 
         <!-- SUPPORTED LANGUAGES -->
         <section class="vw-section vw-home-langs">
-            <div class="vw-section-label" th:text="'// ' + #{voj.index.supported-languages}">// SUPPORTED LANGUAGES</div>
+            <div class="vw-section-label" th:text="'// ' + #{hvoj.index.supported-languages}">// SUPPORTED LANGUAGES</div>
             <div class="vw-chips">
                 <span class="vw-chip" th:each="language : ${languages}" th:text="${language.languageName}">C++</span>
             </div>
@@ -121,7 +121,7 @@
         <div class="vw-dialog-head">
             <h2 id="bulletin-board-message-title" class="message-title vw-modal-title"></h2>
             <form method="dialog">
-                <button type="submit" class="vw-pmodal-close" th:title="#{voj.include.header.close}" th:aria-label="#{voj.include.header.close}"><span aria-hidden="true">&times;</span></button>
+                <button type="submit" class="vw-pmodal-close" th:title="#{hvoj.include.header.close}" th:aria-label="#{hvoj.include.header.close}"><span aria-hidden="true">&times;</span></button>
             </form>
         </div>
         <div class="message-body vw-prose vw-dialog-body"></div>

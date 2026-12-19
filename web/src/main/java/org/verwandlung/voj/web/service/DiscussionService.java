@@ -14,21 +14,21 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.verwandlung.voj.web.mapper.DiscussionReplyMapper;
-import org.verwandlung.voj.web.mapper.DiscussionReplyVoteMapper;
-import org.verwandlung.voj.web.mapper.DiscussionThreadMapper;
-import org.verwandlung.voj.web.mapper.DiscussionTopicMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.mapper.SubmissionMapper;
-import org.verwandlung.voj.web.mapper.UserMetaMapper;
-import org.verwandlung.voj.web.model.*;
-import org.verwandlung.voj.web.util.HtmlTextFilter;
-import org.verwandlung.voj.web.util.OffensiveWordFilter;
+import org.verwandlung.hweb.mapper.DiscussionReplyMapper;
+import org.verwandlung.hweb.mapper.DiscussionReplyVoteMapper;
+import org.verwandlung.hweb.mapper.DiscussionThreadMapper;
+import org.verwandlung.hweb.mapper.DiscussionTopicMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.mapper.SubmissionMapper;
+import org.verwandlung.hweb.mapper.UserMetaMapper;
+import org.verwandlung.hweb.model.*;
+import org.verwandlung.hweb.util.HtmlTextFilter;
+import org.verwandlung.hweb.util.OffensiveWordFilter;
 
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;

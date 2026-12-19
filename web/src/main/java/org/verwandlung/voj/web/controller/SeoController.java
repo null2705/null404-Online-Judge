@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.net.URI;
 import java.util.Properties;
@@ -27,10 +27,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.util.HtmlUtils;
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.DiscussionService;
-import org.verwandlung.voj.web.service.ProblemService;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.DiscussionService;
+import org.verwandlung.hweb.service.ProblemService;
 
 /**
  * Serves the files search engines look for: robots.txt and sitemap.xml. Both use the public base

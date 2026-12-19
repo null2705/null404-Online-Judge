@@ -2,9 +2,9 @@
 <!DOCTYPE mapper 
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"  
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.LanguageMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.LanguageMapper">
 	<!-- ResultMap -->
-	<resultMap id="LanguageResultMap" type="org.verwandlung.voj.web.model.Language">
+	<resultMap id="LanguageResultMap" type="org.verwandlung.hweb.model.Language">
 		<id property="languageId" column="language_id" />
 		<result property="languageSlug" column="language_slug" />
 		<result property="languageName" column="language_name" />
@@ -50,7 +50,7 @@
 			OR EXISTS (SELECT 1 FROM voj_users WHERE prefer_language_id = #{languageId})
 	</select>
 	<insert id="createLanguage" 
-		parameterType="org.verwandlung.voj.web.model.Language"
+		parameterType="org.verwandlung.hweb.model.Language"
 		keyProperty="languageId" 
 		keyColumn="language_id"
 		useGeneratedKeys="true">
@@ -58,7 +58,7 @@
 		VALUES (#{languageId}, #{languageSlug}, #{languageName}, #{compileCommand}, #{runCommand}, #{enabled}, #{sourceFilename}, #{timeMultiplier}, #{memoryMultiplier})
 	</insert>
 	<update id="updateLanguage"
-		parameterType="org.verwandlung.voj.web.model.Language">
+		parameterType="org.verwandlung.hweb.model.Language">
 		UPDATE voj_languages 
 		SET language_slug = #{languageSlug}, language_name = #{languageName}, language_compile_command = #{compileCommand}, language_run_command = #{runCommand}, language_enabled = #{enabled}, language_source_filename = #{sourceFilename}, language_time_multiplier = #{timeMultiplier}, language_memory_multiplier = #{memoryMultiplier}
 		WHERE language_id = #{languageId}

@@ -14,15 +14,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.mapper.UserMapper;
-import org.verwandlung.voj.judger.model.User;
+import org.verwandlung.hvoj.judger.mapper.UserMapper;
+import org.verwandlung.hvoj.judger.model.User;
 
 /**
  * The account of this judger (judger.username, in the {@code judgers} group), which its claims and

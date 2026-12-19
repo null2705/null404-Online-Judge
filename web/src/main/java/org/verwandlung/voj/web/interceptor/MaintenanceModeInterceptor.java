@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.interceptor;
+package org.verwandlung.hweb.interceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -23,9 +23,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-import org.verwandlung.voj.web.model.PublicationStatus;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.util.HttpSessionParser;
+import org.verwandlung.hweb.model.PublicationStatus;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.util.HttpSessionParser;
 
 /**
  * Takes the site offline for everyone except administrators while the {@code maintenanceMode} option

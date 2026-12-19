@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.edit-submission.title} + ' #' + ${submission.submissionId} + ' | ' + ${websiteName}">Edit Submission</title>
+    <title th:text="#{hvoj.administration.edit-submission.title} + ' #' + ${submission.submissionId} + ' | ' + ${websiteName}">Edit Submission</title>
     <link rel="stylesheet" type="text/css" th:href="|${cdnUrl}/css/highlight.min.css?v=${version}|" />
 </head>
 <body>
@@ -12,38 +12,38 @@
          th:with="vs=${submission.judgeResult != null ? submission.judgeResult.judgeResultSlug : ''},vcls=${vs == 'AC' ? 'c-accent' : (vs == 'WA' ? 'c-err' : ((vs == 'CE' or vs == 'SE' or vs == 'PD') ? 'c-muted' : ((vs == 'RE' or vs == 'PE') ? 'c-info' : 'c-warn')))}">
 
         <div class="adm-detail-top">
-            <a class="adm-back" th:href="@{/administration/all-submissions}">&#8592; <span th:text="#{voj.administration.edit-submission.back}">back to submissions</span></a>
+            <a class="adm-back" th:href="@{/administration/all-submissions}">&#8592; <span th:text="#{hvoj.administration.edit-submission.back}">back to submissions</span></a>
             <span class="adm-idchip" th:text="'#' + ${submission.submissionId}">#1</span>
             <span class="adm-pill" id="judge-result" th:classappend="${vcls}" th:text="${submission.judgeResult != null ? submission.judgeResult.judgeResultName : ''}">Result</span>
             <div class="adm-flex1"></div>
-            <a class="adm-btn-tn" th:href="@{/administration/edit-problem/{id}(id=${submission.problem != null ? submission.problem.problemId : 0})}" th:text="#{voj.administration.edit-submission.view-problem}">view problem</a>
-            <button type="button" class="adm-btn-tn danger" id="delete-submission" th:text="#{voj.administration.edit-submission.delete-submission}">delete</button>
-            <button type="button" class="adm-btn-tn go" id="rejudge-submission" th:text="'⟳ ' + #{voj.administration.edit-submission.restart-submission}">rejudge</button>
+            <a class="adm-btn-tn" th:href="@{/administration/edit-problem/{id}(id=${submission.problem != null ? submission.problem.problemId : 0})}" th:text="#{hvoj.administration.edit-submission.view-problem}">view problem</a>
+            <button type="button" class="adm-btn-tn danger" id="delete-submission" th:text="#{hvoj.administration.edit-submission.delete-submission}">delete</button>
+            <button type="button" class="adm-btn-tn go" id="rejudge-submission" th:text="'⟳ ' + #{hvoj.administration.edit-submission.restart-submission}">rejudge</button>
         </div>
 
         <div class="adm-ed2">
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head"><span th:text="#{voj.administration.edit-submission.code}">// SOURCE</span></div>
+                    <div class="adm-card-head"><span th:text="#{hvoj.administration.edit-submission.code}">// SOURCE</span></div>
                     <div class="adm-src adm-pad0">
                         <pre class="adm-codeblock"><code th:attr="data-mime=${submission.language != null ? submission.language.languageSlug : ''}" th:text="${submission.code}">code</code></pre>
                     </div>
                 </div>
                 <div class="adm-card">
-                    <div class="adm-card-head"><span th:text="#{voj.administration.edit-submission.judge-result}">// JUDGE OUTPUT</span></div>
+                    <div class="adm-card-head"><span th:text="#{hvoj.administration.edit-submission.judge-result}">// JUDGE OUTPUT</span></div>
                     <div id="judge-log" class="markdown adm-judge-log" th:text="${submission.judgeLog}">judge log</div>
                 </div>
             </div>
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head"><span th:text="#{voj.administration.edit-submission.overview}">// DETAILS</span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.submit-user}">User</span><span class="v"><a th:href="@{/administration/edit-user/{id}(id=${submission.user != null ? submission.user.uid : 0})}" th:text="${submission.user != null ? '@' + submission.user.username : ''}">@user</a></span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.problem}">Problem</span><span class="v"><a th:href="@{/administration/edit-problem/{id}(id=${submission.problem != null ? submission.problem.problemId : 0})}" th:text="${submission.problem != null ? submission.problem.problemName : ''}">problem</a></span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.language}">Language</span><span class="v" th:text="${submission.language != null ? submission.language.languageName : ''}">lang</span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.used-time}">Time</span><span class="v" id="used-time" th:text="|${submission.usedTime} ms|">0 ms</span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.used-memory}">Memory</span><span class="v" id="used-memory" th:text="|${submission.usedMemory} KB|">0 KB</span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.submit-time}">Submitted</span><span class="v" th:text="${@dateFormatter.dateTimeLongMedium(submission.submitTime, language)}" th:data-time="${submission.submitTime?.time}" data-format="datetime">time</span></div>
-                    <div class="adm-kv"><span class="k" th:text="#{voj.administration.edit-submission.execute-time}">Executed</span><span class="v" id="execute-time" th:text="${@dateFormatter.dateTimeLongMedium(submission.executeTime, language)}" th:data-time="${submission.executeTime?.time}" data-format="datetime">time</span></div>
+                    <div class="adm-card-head"><span th:text="#{hvoj.administration.edit-submission.overview}">// DETAILS</span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.submit-user}">User</span><span class="v"><a th:href="@{/administration/edit-user/{id}(id=${submission.user != null ? submission.user.uid : 0})}" th:text="${submission.user != null ? '@' + submission.user.username : ''}">@user</a></span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.problem}">Problem</span><span class="v"><a th:href="@{/administration/edit-problem/{id}(id=${submission.problem != null ? submission.problem.problemId : 0})}" th:text="${submission.problem != null ? submission.problem.problemName : ''}">problem</a></span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.language}">Language</span><span class="v" th:text="${submission.language != null ? submission.language.languageName : ''}">lang</span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.used-time}">Time</span><span class="v" id="used-time" th:text="|${submission.usedTime} ms|">0 ms</span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.used-memory}">Memory</span><span class="v" id="used-memory" th:text="|${submission.usedMemory} KB|">0 KB</span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.submit-time}">Submitted</span><span class="v" th:text="${@dateFormatter.dateTimeLongMedium(submission.submitTime, language)}" th:data-time="${submission.submitTime?.time}" data-format="datetime">time</span></div>
+                    <div class="adm-kv"><span class="k" th:text="#{hvoj.administration.edit-submission.execute-time}">Executed</span><span class="v" id="execute-time" th:text="${@dateFormatter.dateTimeLongMedium(submission.executeTime, language)}" th:data-time="${submission.executeTime?.time}" data-format="datetime">time</span></div>
                 </div>
             </div>
         </div>
@@ -64,7 +64,7 @@
     <script type="text/javascript" th:inline="javascript">
         $('#rejudge-submission').click(function() {
             var $btn = $(this);
-            vojConfirm([[#{voj.administration.edit-submission.continue-or-not}]]).then(function (ok) {
+            vojConfirm([[#{hvoj.administration.edit-submission.continue-or-not}]]).then(function (ok) {
                 if ( !ok ) { return; }
                 $btn.attr('disabled', 'disabled');
                 doRestartSubmissionsAction([ [[${submission.submissionId}]] ]);
@@ -72,7 +72,7 @@
         });
         $('#delete-submission').click(function() {
             var $btn = $(this);
-            vojConfirm([[#{voj.administration.edit-submission.continue-or-not}]]).then(function (ok) {
+            vojConfirm([[#{hvoj.administration.edit-submission.continue-or-not}]]).then(function (ok) {
                 if ( !ok ) { return; }
                 $btn.attr('disabled', 'disabled');
                 doDeleteSubmissionsAction([ [[${submission.submissionId}]] ]);
@@ -84,7 +84,7 @@
                 data: { 'submissions': JSON.stringify(submissions) }, dataType: 'JSON',
                 success: function(result){
                     if ( result['isSuccessful'] ) { window.location.href = [[@{/administration/all-submissions}]]; }
-                    else { vojAlert([[#{voj.administration.edit-submission.delete-error}]]); $('#delete-submission').removeAttr('disabled'); }
+                    else { vojAlert([[#{hvoj.administration.edit-submission.delete-error}]]); $('#delete-submission').removeAttr('disabled'); }
                 }
             });
         }
@@ -94,7 +94,7 @@
                 data: { 'submissions': JSON.stringify(submissions) }, dataType: 'JSON',
                 success: function(result){
                     if ( result['isSuccessful'] ) { window.location.reload(); }
-                    else { vojAlert([[#{voj.administration.edit-submission.restart-error}]]); $('#rejudge-submission').removeAttr('disabled'); }
+                    else { vojAlert([[#{hvoj.administration.edit-submission.restart-error}]]); $('#rejudge-submission').removeAttr('disabled'); }
                 }
             });
         }
@@ -114,7 +114,7 @@
             submissionId:  [[${submission.submissionId}]],
             streamUrl:     [[@{/submission/getRealTimeJudgeResult.action(submissionId=${submission.submissionId})}]],
             submissionUrl: [[@{/submission/getSubmission.action}]],
-            connectedText: [[#{voj.administration.edit-submission.connected-to-server}]],
+            connectedText: [[#{hvoj.administration.edit-submission.connected-to-server}]],
             showVerdict: function(name, slug) {
                 $('#judge-result').text(name);
                 if ( !slug ) { return; }

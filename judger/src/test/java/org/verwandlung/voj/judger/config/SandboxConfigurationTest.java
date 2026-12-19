@@ -14,14 +14,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.config;
+package org.verwandlung.hvoj.judger.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import org.verwandlung.voj.judger.core.IsolateRunner;
-import org.verwandlung.voj.judger.core.Runner;
-import org.verwandlung.voj.judger.util.FileSystemUtils;
+import org.verwandlung.hvoj.judger.core.IsolateRunner;
+import org.verwandlung.hvoj.judger.core.Runner;
+import org.verwandlung.hvoj.judger.util.FileSystemUtils;
 
 /**
  * Tests {@link SandboxConfiguration}, which selects the sandbox backend.

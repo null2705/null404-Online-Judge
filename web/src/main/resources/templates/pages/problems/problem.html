@@ -21,17 +21,17 @@
         <!-- TITLE BAR -->
         <section class="vw-titlebar">
             <div class="vw-titlebar-inner">
-                <a class="vw-backlink" th:href="@{/p}" th:text="'← ~/' + #{voj.include.header.nav-problems}">&larr; ~/problems</a>
+                <a class="vw-backlink" th:href="@{/p}" th:text="'← ~/' + #{hvoj.include.header.nav-problems}">&larr; ~/problems</a>
                 <div class="vw-row vw-gap vw-wrap">
                     <span class="vw-muted vw-run-label" th:text="|P${problem.problemId}|">P1000</span>
                     <h1 th:text="${problem.problemName}">A + B Problem</h1>
                     <span class="vw-pdiff" th:classappend="|vw-pdiff-${diffSlug}|" th:text="${diffName}">Easy</span>
                 </div>
                 <div class="vw-psubnav">
-                    <a href="#desc" class="active" th:text="#{voj.problems.problem.description}">Description</a>
-                    <a href="#editor" th:if="${isLogin}" th:text="#{voj.problems.problem.submit}">Submit</a>
-                    <a href="#mysubs" th:if="${isLogin}" th:text="#{voj.problems.problem.submission}">My Submissions</a>
-                    <a href="#disc" th:unless="${isContest}" th:text="#{voj.problems.problem.discussion}">Discussion</a>
+                    <a href="#desc" class="active" th:text="#{hvoj.problems.problem.description}">Description</a>
+                    <a href="#editor" th:if="${isLogin}" th:text="#{hvoj.problems.problem.submit}">Submit</a>
+                    <a href="#mysubs" th:if="${isLogin}" th:text="#{hvoj.problems.problem.submission}">My Submissions</a>
+                    <a href="#disc" th:unless="${isContest}" th:text="#{hvoj.problems.problem.discussion}">Discussion</a>
                 </div>
             </div>
         </section>
@@ -41,20 +41,20 @@
             <div class="vw-detail-main">
                 <article id="desc" class="vw-card vw-stmt vw-anchored">
                     <div class="vw-card-body">
-                        <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{voj.problems.problem.description}">// DESCRIPTION</div>
+                        <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{hvoj.problems.problem.description}">// DESCRIPTION</div>
                         <div class="description markdown" th:text="${problem.description}">description</div>
 
                         <th:block th:if="${problem.inputFormat != null and problem.inputFormat != ''}">
-                            <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{voj.problems.problem.input}">// INPUT</div>
+                            <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{hvoj.problems.problem.input}">// INPUT</div>
                             <div class="description markdown" th:text="${problem.inputFormat}">input format</div>
                         </th:block>
                         <th:block th:if="${problem.outputFormat != null and problem.outputFormat != ''}">
-                            <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{voj.problems.problem.output}">// OUTPUT</div>
+                            <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{hvoj.problems.problem.output}">// OUTPUT</div>
                             <div class="description markdown" th:text="${problem.outputFormat}">output format</div>
                         </th:block>
 
                         <th:block th:if="${problem.hint != null and problem.hint != ''}">
-                            <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{voj.problems.problem.hint}">// HINT</div>
+                            <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{hvoj.problems.problem.hint}">// HINT</div>
                             <div class="description markdown" th:text="${problem.hint}">hint</div>
                         </th:block>
                     </div>
@@ -62,13 +62,13 @@
 
                 <article class="vw-card">
                     <div class="vw-card-body">
-                        <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{voj.problems.problem.samples}">// SAMPLES</div>
+                        <div class="vw-eyebrow vw-block-label" th:text="'// ' + #{hvoj.problems.problem.samples}">// SAMPLES</div>
                         <div class="vw-sample">
-                            <div class="vw-sample-label" th:text="#{voj.problems.problem.sample-input}">INPUT</div>
+                            <div class="vw-sample-label" th:text="#{hvoj.problems.problem.sample-input}">INPUT</div>
                             <pre class="vw-sample-pre" th:text="${problem.sampleInput}">sample input</pre>
                         </div>
                         <div class="vw-sample">
-                            <div class="vw-sample-label" th:text="#{voj.problems.problem.sample-output}">OUTPUT</div>
+                            <div class="vw-sample-label" th:text="#{hvoj.problems.problem.sample-output}">OUTPUT</div>
                             <pre class="vw-sample-pre vw-sample-out" th:text="${problem.sampleOutput}">sample output</pre>
                         </div>
                     </div>
@@ -77,7 +77,7 @@
                 <div id="editor" class="vw-card vw-card-glow vw-editor-card" th:if="${isLogin}">
                     <form id="code-editor" method="POST">
                         <div class="vw-editor-bar">
-                            <span class="vw-eyebrow vw-mb0" th:text="'// ' + #{voj.problems.problem.your-solution}">// YOUR SOLUTION</span>
+                            <span class="vw-eyebrow vw-mb0" th:text="'// ' + #{hvoj.problems.problem.your-solution}">// YOUR SOLUTION</span>
                             <div class="vw-header-spacer"></div>
                             <select id="languages" class="vw-input vw-input-auto">
                                 <option th:each="language : ${languages}" th:value="${language.languageSlug}" th:text="${language.languageName}">Language</option>
@@ -86,8 +86,8 @@
                         <textarea name="codemirror-editor" id="codemirror-editor"></textarea>
                         <div class="vw-editor-foot">
                             <input type="hidden" id="csrf-token" th:value="${_csrf.token}" />
-                            <button type="submit" class="vw-btn vw-btn-accent" th:text="#{voj.problems.problem.submit}">Submit</button>
-                            <button id="close-submission" class="vw-btn" type="button" th:text="#{voj.problems.problem.cancel}">Cancel</button>
+                            <button type="submit" class="vw-btn vw-btn-accent" th:text="#{hvoj.problems.problem.submit}">Submit</button>
+                            <button id="close-submission" class="vw-btn" type="button" th:text="#{hvoj.problems.problem.cancel}">Cancel</button>
                             <div class="vw-header-spacer"></div>
                             <span id="submission-error" class="vw-editor-error" role="alert"></span>
                         </div>
@@ -99,13 +99,13 @@
             <div class="vw-detail-side">
                 <div class="vw-card">
                     <div class="vw-card-body">
-                        <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{voj.problems.problem.info}">// PROBLEM INFO</div>
+                        <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{hvoj.problems.problem.info}">// PROBLEM INFO</div>
                         <div class="vw-kv">
-                            <div><span class="k" th:text="#{voj.problems.problem.difficulty}">Difficulty</span><span class="v vw-strong" th:classappend="|vw-pdiff-${diffSlug}|" th:text="${diffName}">Easy</span></div>
-                            <div><span class="k" th:text="#{voj.problems.problem.acceptance}">Acceptance</span><span class="v" th:text="${problem.totalSubmission == 0 ? '0%' : #numbers.formatDecimal(problem.acceptedSubmission * 100.0 / problem.totalSubmission, 1, 0) + '%'}">0%</span></div>
-                            <div><span class="k" th:text="#{voj.problems.problem.time-limit}">Time limit</span><span class="v"><span th:text="${problem.timeLimit}">0</span> ms</span></div>
-                            <div><span class="k" th:text="#{voj.problems.problem.memory-limit}">Memory limit</span><span class="v"><span th:text="${problem.memoryLimit}">0</span> KB</span></div>
-                            <div><span class="k" th:text="#{voj.accounts.user.accepted}">Accepted</span><span class="v" th:text="${#numbers.formatInteger(problem.acceptedSubmission, 1, 'COMMA')}">0</span></div>
+                            <div><span class="k" th:text="#{hvoj.problems.problem.difficulty}">Difficulty</span><span class="v vw-strong" th:classappend="|vw-pdiff-${diffSlug}|" th:text="${diffName}">Easy</span></div>
+                            <div><span class="k" th:text="#{hvoj.problems.problem.acceptance}">Acceptance</span><span class="v" th:text="${problem.totalSubmission == 0 ? '0%' : #numbers.formatDecimal(problem.acceptedSubmission * 100.0 / problem.totalSubmission, 1, 0) + '%'}">0%</span></div>
+                            <div><span class="k" th:text="#{hvoj.problems.problem.time-limit}">Time limit</span><span class="v"><span th:text="${problem.timeLimit}">0</span> ms</span></div>
+                            <div><span class="k" th:text="#{hvoj.problems.problem.memory-limit}">Memory limit</span><span class="v"><span th:text="${problem.memoryLimit}">0</span> KB</span></div>
+                            <div><span class="k" th:text="#{hvoj.accounts.user.accepted}">Accepted</span><span class="v" th:text="${#numbers.formatInteger(problem.acceptedSubmission, 1, 'COMMA')}">0</span></div>
                         </div>
                         <div class="vw-ptags" th:if="${problemTags != null and !problemTags.isEmpty()}">
                             <span class="vw-tag" th:each="tag : ${problemTags}" th:text="${tag.problemTagName}">Tag</span>
@@ -115,10 +115,10 @@
 
                 <div id="mysubs" class="vw-card vw-anchored" th:if="${isLogin}">
                     <div class="vw-card-strip vw-between">
-                        <span th:text="'// ' + #{voj.problems.problem.submission}">// MY SUBMISSIONS</span>
-                        <a class="vw-link-sm" th:unless="${isContest}" th:href="@{/submission(problemId=${problem.problemId})}" th:text="#{voj.common.all} + ' →'">all &rarr;</a>
+                        <span th:text="'// ' + #{hvoj.problems.problem.submission}">// MY SUBMISSIONS</span>
+                        <a class="vw-link-sm" th:unless="${isContest}" th:href="@{/submission(problemId=${problem.problemId})}" th:text="#{hvoj.common.all} + ' →'">all &rarr;</a>
                     </div>
-                    <p class="vw-muted vw-card-body" th:if="${submissions == null || submissions.size() == 0}" th:text="#{voj.problems.problem.no-submission}">No submission</p>
+                    <p class="vw-muted vw-card-body" th:if="${submissions == null || submissions.size() == 0}" th:text="#{hvoj.problems.problem.no-submission}">No submission</p>
                     <ul class="vw-sidelist" th:unless="${submissions == null || submissions.size() == 0}">
                         <li th:each="submission : ${submissions}"
                             th:with="slug=${submission.judgeResult != null ? #strings.toLowerCase(submission.judgeResult.judgeResultSlug) : ''}">
@@ -133,17 +133,17 @@
 
                 <div id="disc" class="vw-card vw-anchored" th:unless="${isContest}">
                     <div class="vw-card-strip vw-between">
-                        <span th:text="'// ' + #{voj.problems.problem.discussion}">// DISCUSSION</span>
-                        <a class="vw-link-sm" th:if="${isLogin}" th:href="@{/discussion/new(problemId=${problem.problemId})}" th:text="'+ ' + #{voj.problems.problem.ask}">+ ask</a>
+                        <span th:text="'// ' + #{hvoj.problems.problem.discussion}">// DISCUSSION</span>
+                        <a class="vw-link-sm" th:if="${isLogin}" th:href="@{/discussion/new(problemId=${problem.problemId})}" th:text="'+ ' + #{hvoj.problems.problem.ask}">+ ask</a>
                     </div>
-                    <p class="vw-muted vw-card-body" th:if="${discussionThreads == null || discussionThreads.size() == 0}" th:text="#{voj.problems.problem.no-discussion}">No discussion</p>
+                    <p class="vw-muted vw-card-body" th:if="${discussionThreads == null || discussionThreads.size() == 0}" th:text="#{hvoj.problems.problem.no-discussion}">No discussion</p>
                     <ul class="vw-sidelist" th:unless="${discussionThreads == null || discussionThreads.size() == 0}">
                         <li th:each="discussionThread : ${discussionThreads}">
                             <a class="vw-disc-link" th:href="@{/discussion/{id}(id=${discussionThread.discussionThreadId})}">
                                 <span class="vw-disc-title" th:text="${discussionThread.discussionThreadTitle}">Title</span>
                                 <span class="vw-disc-meta">
                                     <span class="vw-disc-author" th:text="${discussionThread.discussionThreadCreator.username}">author</span>
-                                    &middot; <span th:text="${discussionThread.numberOfReplies}">0</span> <span th:text="#{voj.problems.problem.replies}">replies</span>
+                                    &middot; <span th:text="${discussionThread.numberOfReplies}">0</span> <span th:text="#{hvoj.problems.problem.replies}">replies</span>
                                 </span>
                             </a>
                         </li>
@@ -228,7 +228,7 @@
                 csrfToken   = $('#csrf-token').val();
 
             $('button[type=submit]', '#code-editor').attr('disabled', 'disabled');
-            $('button[type=submit]', '#code-editor').html([[#{voj.problems.problem.please-wait}]]);
+            $('button[type=submit]', '#code-editor').html([[#{hvoj.problems.problem.please-wait}]]);
             return createSubmissionAction(problemId, language, code, csrfToken);
         }
     </script>
@@ -251,35 +251,35 @@
                     }
                     var errorMessage = '';
                     if ( !result['isUserLogined'] ) {
-                        errorMessage = [[#{voj.problems.problem.user-not-login}]];
+                        errorMessage = [[#{hvoj.problems.problem.user-not-login}]];
                     } else if ( result['isContestExists'] === false || result['isContestLive'] === false ) {
-                        errorMessage = [[#{voj.problems.problem.contest-not-live}]];
+                        errorMessage = [[#{hvoj.problems.problem.contest-not-live}]];
                     } else if ( result['isAttended'] === false ) {
-                        errorMessage = [[#{voj.problems.problem.contest-not-attended}]];
+                        errorMessage = [[#{hvoj.problems.problem.contest-not-attended}]];
                     } else if ( !result['isProblemExists'] ) {
-                        errorMessage = [[#{voj.problems.problem.problem-not-exists}]];
+                        errorMessage = [[#{hvoj.problems.problem.problem-not-exists}]];
                     } else if ( !result['isLanguageExists'] ) {
-                        errorMessage = [[#{voj.problems.problem.language-not-exists}]];
+                        errorMessage = [[#{hvoj.problems.problem.language-not-exists}]];
                     } else if ( result['isCodeEmpty'] ) {
-                        errorMessage = [[#{voj.problems.problem.empty-code}]];
+                        errorMessage = [[#{hvoj.problems.problem.empty-code}]];
                     } else if ( result['isCodeTooLong'] ) {
-                        errorMessage = [[#{voj.problems.problem.code-too-long}]];
+                        errorMessage = [[#{hvoj.problems.problem.code-too-long}]];
                     } else if ( result['isEmailVerified'] === false ) {
-                        errorMessage = [[#{voj.problems.problem.email-not-verified}]];
+                        errorMessage = [[#{hvoj.problems.problem.email-not-verified}]];
                     }
                     $('#submission-error').text(errorMessage);
                     enableSubmitButton();
                 },
                 // E.g. the session (and with it the CSRF token) expired, or the server failed.
                 error: function() {
-                    $('#submission-error').text([[#{voj.problems.problem.submission-failed}]]);
+                    $('#submission-error').text([[#{hvoj.problems.problem.submission-failed}]]);
                     enableSubmitButton();
                 }
             });
         }
         function enableSubmitButton() {
             $('button[type=submit]', '#code-editor').removeAttr('disabled');
-            $('button[type=submit]', '#code-editor').text([[#{voj.problems.problem.submit}]]);
+            $('button[type=submit]', '#code-editor').text([[#{hvoj.problems.problem.submit}]]);
         }
     </script>
     </th:block>

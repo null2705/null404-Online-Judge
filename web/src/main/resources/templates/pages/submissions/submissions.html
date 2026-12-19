@@ -8,7 +8,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="#{voj.submissions.submissions.title} + ' | ' + ${websiteName}">Submissions</title>
+    <title th:text="#{hvoj.submissions.submissions.title} + ' | ' + ${websiteName}">Submissions</title>
     <meta name="robots" content="noindex" />
 </head>
 <body>
@@ -18,22 +18,22 @@
                   field=${param.field != null ? param.field[0] : 'problem'}">
         <!-- PAGE HEADER + FILTER -->
         <section class="vw-pagehead">
-            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{voj.include.header.nav-submission}">~/submission</div>
-            <h1 th:text="#{voj.submissions.submissions.title}">Submissions</h1>
-            <div class="sub vw-livesub vw-livesub-mb"><span th:text="#{voj.submissions.submissions.subtitle}">live judge queue</span>
+            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{hvoj.include.header.nav-submission}">~/submission</div>
+            <h1 th:text="#{hvoj.submissions.submissions.title}">Submissions</h1>
+            <div class="sub vw-livesub vw-livesub-mb"><span th:text="#{hvoj.submissions.submissions.subtitle}">live judge queue</span>
                 <span class="vw-livedot"></span>
             </div>
             <div class="vw-filters">
                 <div class="vw-seg">
-                    <a th:href="@{/submission(field='problem')}" th:classappend="${field == 'problem'} ? 'active'" th:text="#{voj.submissions.submissions.problem}">Problem</a>
-                    <a th:href="@{/submission(field='user')}" th:classappend="${field == 'user'} ? 'active'" th:text="#{voj.submissions.submissions.user}">User</a>
+                    <a th:href="@{/submission(field='problem')}" th:classappend="${field == 'problem'} ? 'active'" th:text="#{hvoj.submissions.submissions.problem}">Problem</a>
+                    <a th:href="@{/submission(field='user')}" th:classappend="${field == 'user'} ? 'active'" th:text="#{hvoj.submissions.submissions.user}">User</a>
                 </div>
                 <form class="vw-field vw-filters-search" method="GET" th:action="@{/submission}">
                     <span class="sigil">$</span>
                     <input type="hidden" name="field" th:value="${field}" />
                     <input type="text" th:name="${field == 'user'} ? 'username' : 'problemId'"
                            th:value="${field == 'user'} ? ${fUsername} : ${fProblemId}"
-                           th:placeholder="|${#messages.msg('voj.submissions.submissions.filter-by')} ${field == 'user' ? #messages.msg('voj.submissions.submissions.user') : #messages.msg('voj.submissions.submissions.problem')}…|" />
+                           th:placeholder="|${#messages.msg('hvoj.submissions.submissions.filter-by')} ${field == 'user' ? #messages.msg('hvoj.submissions.submissions.user') : #messages.msg('hvoj.submissions.submissions.problem')}…|" />
                 </form>
             </div>
         </section>
@@ -43,12 +43,12 @@
             <div id="submission" class="vw-tablewrap">
                 <div class="vw-table vw-table-submissions">
                     <div class="vw-table-head">
-                        <div th:text="#{voj.submissions.submissions.col-run}">RUN #</div>
-                        <div th:text="#{voj.submissions.submissions.problem}">Problem</div>
-                        <div th:text="#{voj.submissions.submissions.user}">User</div>
-                        <div th:text="#{voj.submissions.submissions.submit-time}">When</div>
-                        <div th:text="#{voj.submissions.submissions.language}">Lang</div>
-                        <div th:text="#{voj.submissions.submissions.result}">Verdict</div>
+                        <div th:text="#{hvoj.submissions.submissions.col-run}">RUN #</div>
+                        <div th:text="#{hvoj.submissions.submissions.problem}">Problem</div>
+                        <div th:text="#{hvoj.submissions.submissions.user}">User</div>
+                        <div th:text="#{hvoj.submissions.submissions.submit-time}">When</div>
+                        <div th:text="#{hvoj.submissions.submissions.language}">Lang</div>
+                        <div th:text="#{hvoj.submissions.submissions.result}">Verdict</div>
                     </div>
                     <div id="submission-body">
                         <a class="vw-table-row" th:each="submission : ${submissions}"
@@ -69,7 +69,7 @@
                     </div>
                 </div>
             </div>
-            <div th:replace="~{fragments/chrome :: loadmore('more-submissions', #{voj.submissions.submissions.more-submission})}"></div>
+            <div th:replace="~{fragments/chrome :: loadmore('more-submissions', #{hvoj.submissions.submissions.more-submission})}"></div>
         </section>
     </div>
 
@@ -97,7 +97,7 @@
             });
         }
         createLoadMore('#more-submissions', {
-            doneText: [[#{voj.submissions.submissions.no-more-submission}]],
+            doneText: [[#{hvoj.submissions.submissions.no-more-submission}]],
             url: [[@{/submission/getSubmissions.action}]],
             data: function() {
                 var lastId = parseInt($('#submission-body > .vw-table-row:last-child').attr('data-value'));

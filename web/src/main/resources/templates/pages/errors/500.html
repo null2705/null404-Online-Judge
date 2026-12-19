@@ -3,18 +3,18 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/error}" lang="en">
 <head>
-    <title th:text="#{voj.error.500.title} + ' | ' + ${websiteName}">Internal Server Error</title>
+    <title th:text="#{hvoj.error.500.title} + ' | ' + ${websiteName}">Internal Server Error</title>
 </head>
 <body>
     <div layout:fragment="content">
         <section class="vw-error">
-            <div class="vw-eyebrow vw-eyebrow-err" th:text="'// ' + #{voj.error.500.eyebrow}">// ERROR &middot; INTERNAL SERVER ERROR</div>
+            <div class="vw-eyebrow vw-eyebrow-err" th:text="'// ' + #{hvoj.error.500.eyebrow}">// ERROR &middot; INTERNAL SERVER ERROR</div>
             <div class="vw-error-code">
                 <span class="base">500</span>
                 <span class="glitch" aria-hidden="true">500</span>
             </div>
-            <h1 th:text="#{voj.error.500.internal-server-error}">Internal Server Error Occurred!</h1>
-            <p th:text="#{voj.error.500.message}">The requested URL caused an internal server error.</p>
+            <h1 th:text="#{hvoj.error.500.internal-server-error}">Internal Server Error Occurred!</h1>
+            <p th:text="#{hvoj.error.500.message}">The requested URL caused an internal server error.</p>
 
             <div class="vw-card vw-card-glow vw-trace">
                 <div class="vw-card-bar">
@@ -28,14 +28,14 @@
                     <div class="vw-pre vw-err">judger: received SIGSEGV (signal 11)</div>
                     <div class="vw-pre vw-err">&rarr; segmentation fault &middot; core dumped</div>
                     <div class="vw-pre vw-muted">&rarr; incident logged &middot; exit code 500</div>
-                    <div class="vw-pre vw-pre-result"><span class="vw-accent">verwandlung@oj:~$ </span><span class="vw-cursor">&#9611;</span></div>
+                    <div class="vw-pre vw-pre-result"><span class="vw-accent">null404@oj:~$ </span><span class="vw-cursor">&#9611;</span></div>
                 </div>
             </div>
 
             <div class="vw-error-btns">
                 <a class="vw-btn vw-btn-accent" th:href="@{/}">$ cd ~</a>
-                <a class="vw-btn" th:href="@{/judgers}" th:text="#{voj.include.footer.judgers}">System status</a>
-                <button type="button" class="vw-btn" data-vw="history-back" th:text="#{voj.error.500.go-back}">Go back</button>
+                <a class="vw-btn" th:href="@{/judgers}" th:text="#{hvoj.include.footer.judgers}">System status</a>
+                <button type="button" class="vw-btn" data-vw="history-back" th:text="#{hvoj.error.500.go-back}">Go back</button>
             </div>
         </section>
     </div>

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
 	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.JudgerMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.JudgerMapper">
 	<!-- The judgers whose last heartbeat is recent enough, by the database's clock. -->
 	<select id="getOnlineJudgers"
 		parameterType="int"

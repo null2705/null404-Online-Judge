@@ -25,21 +25,21 @@ DELETE FROM `voj_users`;
 -- Every demo account's password equals its username (e.g. log in as root / root).
 -- Stored as legacy un-prefixed MD5, which the DelegatingPasswordEncoder still verifies.
 INSERT INTO `voj_users` (`uid`, `username`, `password`, `email`, `user_group_id`, `prefer_language_id`) VALUES
-(1000, 'root', '63a9f0ea7bb98050796b649e85481845', 'admin@voj.local', 8, 2),
-(1001, 'judge-alpha', '389bfff1a0af2473dde4c881223b44b6', 'judge-alpha@voj.local', 4, 2),
-(1002, 'judge-beta', '9d905b0a407a2aac80f9f58dfaacf26c', 'judge-beta@voj.local', 4, 2),
-(1003, 'alice', '6384e2b2184bcbf58eccf10ca7a6563c', 'alice@voj.local', 2, 2),
-(1004, 'bob', '9f9d51bc70ef21ca5c14f307980a29d8', 'bob@voj.local', 2, 1),
-(1005, 'carol', 'a9a0198010a6073db96434f6cc5f22a8', 'carol@voj.local', 2, 3),
-(1006, 'dave', '1610838743cc90e3e4fdda748282d9b8', 'dave@voj.local', 2, 5),
-(1007, 'erin', '5f5be3890fa875bfe8fa797b4ba6a397', 'erin@voj.local', 2, 2),
-(1008, 'frank', '26253c50741faa9c2e2b836773c69fe6', 'frank@voj.local', 2, 3),
-(1009, 'grace', '15e5c87b18c1289d45bb4a72961b58e8', 'grace@voj.local', 2, 2),
-(1010, 'heidi', '3e41d67d5461196c3e784fb6549f7763', 'heidi@voj.local', 2, 6),
-(1011, 'ivan', '2c42e5cf1cdbafea04ed267018ef1511', 'ivan@voj.local', 2, 1),
-(1012, 'judy', 'c6a1ca47b645f4c4b786ce951f8d26a7', 'judy@voj.local', 2, 4),
-(1013, 'mallory', '2fbeefa3a12d1bf0ce004e4af7e0cf6f', 'mallory@voj.local', 2, 2),
-(1014, 'trent', '1843e51e39e7195d4ef79a58fdeea872', 'trent@voj.local', 2, 3);
+(1000, 'root', '63a9f0ea7bb98050796b649e85481845', 'admin@hvoj.local', 8, 2),
+(1001, 'judge-alpha', '389bfff1a0af2473dde4c881223b44b6', 'judge-alpha@hvoj.local', 4, 2),
+(1002, 'judge-beta', '9d905b0a407a2aac80f9f58dfaacf26c', 'judge-beta@hvoj.local', 4, 2),
+(1003, 'alice', '6384e2b2184bcbf58eccf10ca7a6563c', 'alice@hvoj.local', 2, 2),
+(1004, 'bob', '9f9d51bc70ef21ca5c14f307980a29d8', 'bob@hvoj.local', 2, 1),
+(1005, 'carol', 'a9a0198010a6073db96434f6cc5f22a8', 'carol@hvoj.local', 2, 3),
+(1006, 'dave', '1610838743cc90e3e4fdda748282d9b8', 'dave@hvoj.local', 2, 5),
+(1007, 'erin', '5f5be3890fa875bfe8fa797b4ba6a397', 'erin@hvoj.local', 2, 2),
+(1008, 'frank', '26253c50741faa9c2e2b836773c69fe6', 'frank@hvoj.local', 2, 3),
+(1009, 'grace', '15e5c87b18c1289d45bb4a72961b58e8', 'grace@hvoj.local', 2, 2),
+(1010, 'heidi', '3e41d67d5461196c3e784fb6549f7763', 'heidi@hvoj.local', 2, 6),
+(1011, 'ivan', '2c42e5cf1cdbafea04ed267018ef1511', 'ivan@hvoj.local', 2, 1),
+(1012, 'judy', 'c6a1ca47b645f4c4b786ce951f8d26a7', 'judy@hvoj.local', 2, 4),
+(1013, 'mallory', '2fbeefa3a12d1bf0ce004e4af7e0cf6f', 'mallory@hvoj.local', 2, 2),
+(1014, 'trent', '1843e51e39e7195d4ef79a58fdeea872', 'trent@hvoj.local', 2, 3);
 
 INSERT INTO `voj_problems` (`problem_id`, `problem_status`, `problem_name`, `problem_time_limit`, `problem_memory_limit`, `problem_description`, `problem_input_format`, `problem_output_format`, `problem_sample_input`, `problem_sample_output`, `problem_hint`) VALUES
 (1000, 'PUBLISHED', 'A+B Problem', 1000, 65536, '输入两个自然数, 输出他们的和', '两个自然数x和y (0<=x, y<=32767).', '一个数, 即x和y的和.', '123 500', '623', '## C++ Code\r\n\r\n    #include <iostream>\r\n\r\n    int main() {\r\n        int a = 0, b = 0;\r\n        std::cin >> a >> b;\r\n        std::cout << a + b << std::endl;\r\n        return 0;\r\n    }\r\n\r\n## Free Pascal Code\r\n\r\n    program Plus;\r\n    var a, b:longint;\r\n    begin\r\n        readln(a, b);\r\n        writeln(a + b);\r\n    end.\r\n\r\n## Java Code\r\n\r\n    import java.util.Scanner;\r\n\r\n    public class Main {\r\n        public static void main(String[] args) {\r\n            Scanner in = new Scanner(System.in);\r\n            int a = in.nextInt();\r\n            int b = in.nextInt();\r\n            System.out.println(a + b);\r\n        }\r\n    }\r\n'),
@@ -107,7 +107,7 @@ INSERT INTO `voj_usermeta` (`meta_id`, `uid`, `meta_key`, `meta_value`) VALUES
 (14, 1013, 'registerTime', '2025-11-15 21:30:00'),
 (15, 1014, 'registerTime', '2026-01-20 09:10:00'),
 (16, 1000, 'location', 'Shanghai, China'),
-(17, 1000, 'website', 'https://voj.local'),
+(17, 1000, 'website', 'https://hvoj.local'),
 (18, 1000, 'aboutMe', 'Administrator of this Verwandlung Online Judge instance. Reach out via the support forum.'),
 (19, 1000, 'socialLinks', '{"GitHub":"hzxie"}'),
 (20, 1003, 'location', 'Hangzhou, China'),
@@ -120,8 +120,8 @@ INSERT INTO `voj_usermeta` (`meta_id`, `uid`, `meta_key`, `meta_value`) VALUES
 (27, 1013, 'socialLinks', '{"GitHub":"mallory"}');
 
 INSERT INTO `voj_email_validation` (`email`, `token`, `expire_time`) VALUES
-('trent@voj.local', '7c9e6679-7425-40de-944b-e07fc1f90ae7', '2026-12-31 23:59:59'),
-('ivan@voj.local', 'b1d5781c-1c5f-4f3e-9a2b-3f0e5d6a7c8b', '2026-12-31 23:59:59');
+('trent@hvoj.local', '7c9e6679-7425-40de-944b-e07fc1f90ae7', '2026-12-31 23:59:59'),
+('ivan@hvoj.local', 'b1d5781c-1c5f-4f3e-9a2b-3f0e5d6a7c8b', '2026-12-31 23:59:59');
 
 -- Submissions. Judge logs reproduce the judger's real output (see
 -- ApplicationDispatcher#getJudgeLog): "Compile Successfully." then one

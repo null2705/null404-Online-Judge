@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="${contest != null ? contest.contestName : #messages.msg('voj.administration.edit-contest.new-title')} + ' | ' + ${websiteName}">Contest</title>
+    <title th:text="${contest != null ? contest.contestName : #messages.msg('hvoj.administration.edit-contest.new-title')} + ' | ' + ${websiteName}">Contest</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -13,16 +13,16 @@
                                       phase=${contestPhase != null ? contestPhase : ''}">
 
         <div class="adm-detail-top">
-            <a class="adm-back" th:href="@{/administration/all-contests}">&#8592; <span th:text="#{voj.administration.edit-contest.back}">back to contests</span></a>
+            <a class="adm-back" th:href="@{/administration/all-contests}">&#8592; <span th:text="#{hvoj.administration.edit-contest.back}">back to contests</span></a>
             <span class="adm-idchip" th:if="${isEdit}" th:text="'#' + ${contest.contestId}">#1</span>
             <input type="hidden" id="contest-status" th:value="${status}" />
             <div class="adm-flex1"></div>
-            <a class="adm-btn-tn" th:if="${isEdit and phase != 'READY'}" th:href="@{'/contest/' + ${contest.contestId} + '/leaderboard'}" th:text="#{voj.administration.edit-contest.standings}">standings</a>
-            <button type="button" class="adm-btn-tn go" id="save-contest" th:text="'$ ' + #{voj.administration.edit-contest.save}">$ save</button>
+            <a class="adm-btn-tn" th:if="${isEdit and phase != 'READY'}" th:href="@{'/contest/' + ${contest.contestId} + '/leaderboard'}" th:text="#{hvoj.administration.edit-contest.standings}">standings</a>
+            <button type="button" class="adm-btn-tn go" id="save-contest" th:text="'$ ' + #{hvoj.administration.edit-contest.save}">$ save</button>
         </div>
 
         <div class="alert alert-error hide" role="alert"></div>
-        <div class="alert alert-success hide" role="status" th:text="#{voj.administration.edit-contest.saved}">Saved.</div>
+        <div class="alert alert-success hide" role="status" th:text="#{hvoj.administration.edit-contest.saved}">Saved.</div>
         <input type="hidden" id="contest-id" th:value="${isEdit ? contest.contestId : ''}" />
         <input type="hidden" id="contest-scoring" th:value="${scoring}" />
         <input type="hidden" id="contest-open-registration" th:value="${!isEdit or contest.isOpenRegistration()} ? '1' : '0'" />
@@ -31,31 +31,31 @@
         <div class="adm-ed2">
             <div class="adm-col">
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.edit-contest.details}">// DETAILS</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.edit-contest.details}">// DETAILS</div>
                     <div class="adm-card-body">
                         <label class="adm-flabel">
-                            <span th:text="#{voj.administration.edit-contest.name}">CONTEST NAME</span>
+                            <span th:text="#{hvoj.administration.edit-contest.name}">CONTEST NAME</span>
                             <input id="contest-name" class="adm-input" type="text" th:value="${isEdit ? contest.contestName : ''}" maxlength="128" />
                         </label>
                         <label class="adm-flabel">
-                            <span th:text="#{voj.administration.edit-contest.notes}">DESCRIPTION · markdown</span>
+                            <span th:text="#{hvoj.administration.edit-contest.notes}">DESCRIPTION · markdown</span>
                             <div id="markdown-editor"><textarea id="contest-notes" class="wmd-input" th:text="${isEdit ? contest.contestNotes : ''}"></textarea></div>
                         </label>
                     </div>
                 </div>
                 <div class="adm-card">
                     <div class="adm-card-head">
-                        <span th:text="#{voj.administration.edit-contest.problems}">// PROBLEMS</span>
-                        <button type="button" id="picker-toggle" class="toggle" aria-expanded="false" aria-controls="picker-panel" th:text="'+ ' + #{voj.administration.edit-contest.add-problem}">+ add problem</button>
+                        <span th:text="#{hvoj.administration.edit-contest.problems}">// PROBLEMS</span>
+                        <button type="button" id="picker-toggle" class="toggle" aria-expanded="false" aria-controls="picker-panel" th:text="'+ ' + #{hvoj.administration.edit-contest.add-problem}">+ add problem</button>
                     </div>
                     <div class="adm-picker hide" id="picker-panel">
                         <div class="adm-picker-search">
                             <span class="p">$</span>
-                            <input id="picker-query" type="text" th:placeholder="#{voj.administration.edit-contest.search-placeholder}" />
-                            <span class="count" id="picker-count">0 <span th:text="#{voj.administration.edit-contest.available}">available</span></span>
+                            <input id="picker-query" type="text" th:placeholder="#{hvoj.administration.edit-contest.search-placeholder}" />
+                            <span class="count" id="picker-count">0 <span th:text="#{hvoj.administration.edit-contest.available}">available</span></span>
                         </div>
                         <div class="adm-picker-list" id="picker-candidates"></div>
-                        <div class="adm-picker-empty hide" id="picker-empty" th:text="#{voj.administration.edit-contest.every-problem-added}">// every problem is already in this contest</div>
+                        <div class="adm-picker-empty hide" id="picker-empty" th:text="#{hvoj.administration.edit-contest.every-problem-added}">// every problem is already in this contest</div>
                     </div>
                     <div id="chosen-problems"></div>
                 </div>
@@ -63,28 +63,28 @@
             <div class="adm-col">
                 <div class="adm-card vis">
                     <div class="adm-card-head">
-                        <span th:text="#{voj.administration.edit-contest.schedule}">// SCHEDULE</span>
+                        <span th:text="#{hvoj.administration.edit-contest.schedule}">// SCHEDULE</span>
                         <span th:if="${isEdit}" class="adm-pill"
                               th:classappend="${phase == 'LIVE'} ? 'c-accent' : (${phase == 'READY'} ? 'c-info' : 'c-muted')"
-                              th:text="${phase == 'LIVE'} ? #{voj.administration.all-contests.phase-running} : (${phase == 'READY'} ? #{voj.administration.all-contests.phase-upcoming} : #{voj.administration.all-contests.phase-ended})">Running</span>
+                              th:text="${phase == 'LIVE'} ? #{hvoj.administration.all-contests.phase-running} : (${phase == 'READY'} ? #{hvoj.administration.all-contests.phase-upcoming} : #{hvoj.administration.all-contests.phase-ended})">Running</span>
                     </div>
                     <div class="adm-card-body">
                         <!--/* The start time is entered in the admin's own time zone, which only the browser
                                knows: the server renders the instant (epoch ms) as data-start-time, the
                                script fills the datetime-local value from it and posts instants back. */-->
                         <label class="adm-flabel">
-                            <span><span th:text="#{voj.administration.edit-contest.start-time}">START TIME</span><span id="start-time-zone"></span></span>
+                            <span><span th:text="#{hvoj.administration.edit-contest.start-time}">START TIME</span><span id="start-time-zone"></span></span>
                             <input id="start-time" class="adm-input" type="datetime-local" required
                                    th:data-start-time="${isEdit ? contest.startTime.time : null}" />
                         </label>
                         <div class="adm-grid2">
                             <label class="adm-flabel">
-                                <span th:text="#{voj.administration.edit-contest.duration}">DURATION</span>
+                                <span th:text="#{hvoj.administration.edit-contest.duration}">DURATION</span>
                                 <input id="contest-duration" class="adm-input" type="text" placeholder="HH:MM"
                                        th:value="${isEdit ? contestDuration : ''}" />
                             </label>
                             <label class="adm-flabel">
-                                <span th:text="#{voj.administration.edit-contest.freeze}">FREEZE</span>
+                                <span th:text="#{hvoj.administration.edit-contest.freeze}">FREEZE</span>
                                 <input id="contest-freeze" class="adm-input" type="text" placeholder="HH:MM"
                                        th:value="${isEdit ? (#numbers.formatInteger(contest.freeze / 60, 2) + ':' + #numbers.formatInteger(contest.freeze % 60, 2)) : '00:00'}" />
                             </label>
@@ -92,29 +92,29 @@
                     </div>
                 </div>
                 <div class="adm-card">
-                    <div class="adm-card-head plain" th:text="#{voj.administration.edit-contest.format}">// FORMAT</div>
+                    <div class="adm-card-head plain" th:text="#{hvoj.administration.edit-contest.format}">// FORMAT</div>
                     <div class="adm-card-body">
                         <div>
-                            <div class="adm-block-label" th:text="#{voj.administration.edit-contest.status}">STATUS</div>
+                            <div class="adm-block-label" th:text="#{hvoj.administration.edit-contest.status}">STATUS</div>
                             <div class="adm-seg" data-adm="seg" data-input="contest-status">
-                                <button type="button" data-value="PUBLISHED" th:classappend="${status == 'PUBLISHED'} ? 'active'" th:text="#{voj.administration.status.published}">Published</button>
-                                <button type="button" data-value="DRAFT" th:classappend="${status == 'DRAFT'} ? 'active'" th:text="#{voj.administration.status.draft}">Draft</button>
-                                <button type="button" data-value="HIDDEN" th:classappend="${status == 'HIDDEN'} ? 'active'" th:text="#{voj.administration.status.hidden}">Hidden</button>
+                                <button type="button" data-value="PUBLISHED" th:classappend="${status == 'PUBLISHED'} ? 'active'" th:text="#{hvoj.administration.status.published}">Published</button>
+                                <button type="button" data-value="DRAFT" th:classappend="${status == 'DRAFT'} ? 'active'" th:text="#{hvoj.administration.status.draft}">Draft</button>
+                                <button type="button" data-value="HIDDEN" th:classappend="${status == 'HIDDEN'} ? 'active'" th:text="#{hvoj.administration.status.hidden}">Hidden</button>
                             </div>
                         </div>
                         <div>
-                            <div class="adm-block-label" th:text="#{voj.administration.edit-contest.scoring}">SCORING</div>
+                            <div class="adm-block-label" th:text="#{hvoj.administration.edit-contest.scoring}">SCORING</div>
                             <div class="adm-seg" data-adm="seg" data-input="contest-scoring">
                                 <button type="button" data-value="ICPC" th:classappend="${scoring == 'ICPC'} ? 'active'">ICPC</button>
                                 <button type="button" data-value="IOI" th:classappend="${scoring == 'IOI'} ? 'active'">IOI</button>
                             </div>
                         </div>
                         <label class="adm-flabel">
-                            <span th:text="#{voj.administration.edit-contest.penalty}">PENALTY · min / wrong</span>
+                            <span th:text="#{hvoj.administration.edit-contest.penalty}">PENALTY · min / wrong</span>
                             <input id="contest-penalty" class="adm-input" type="number" min="0" th:value="${isEdit ? contest.penalty : 20}" />
                         </label>
                         <div class="adm-togrow">
-                            <span th:text="#{voj.administration.edit-contest.open-registration}">Open registration</span>
+                            <span th:text="#{hvoj.administration.edit-contest.open-registration}">Open registration</span>
                             <button type="button" role="switch" class="adm-switch" data-adm="switch" data-input="contest-open-registration"
                                  th:classappend="${!isEdit or contest.isOpenRegistration()} ? 'on'"><span class="knob"></span></button>
                         </div>
@@ -125,7 +125,7 @@
                      once, not with the contest. */-->
                 <div class="adm-card" id="contestants-card" th:if="${isEdit}">
                     <div class="adm-card-head">
-                        <span th:text="#{voj.administration.edit-contest.contestants}">// CONTESTANTS</span>
+                        <span th:text="#{hvoj.administration.edit-contest.contestants}">// CONTESTANTS</span>
                         <span class="adm-pill c-muted" id="contestants-count" th:text="${#lists.size(contestants)}">0</span>
                     </div>
                     <div class="adm-card-body">
@@ -133,27 +133,27 @@
                         <div class="adm-picker-search">
                             <span class="p">$</span>
                             <input id="contestant-username" type="text" maxlength="16" autocomplete="off"
-                                   th:placeholder="#{voj.administration.edit-contest.contestant-username}"
-                                   th:attr="aria-label=#{voj.administration.edit-contest.contestant-username}" />
-                            <button type="button" class="adm-cand-add" id="add-contestant" th:text="'+ ' + #{voj.administration.edit-contest.add-contestant}">+ register</button>
+                                   th:placeholder="#{hvoj.administration.edit-contest.contestant-username}"
+                                   th:attr="aria-label=#{hvoj.administration.edit-contest.contestant-username}" />
+                            <button type="button" class="adm-cand-add" id="add-contestant" th:text="'+ ' + #{hvoj.administration.edit-contest.add-contestant}">+ register</button>
                         </div>
                         <div class="adm-picker-list" id="contestant-list">
                             <div class="adm-cand" th:each="contestant : ${contestants}" th:attr="data-uid=${contestant.uid}">
                                 <span class="adm-cand-pid" th:text="'#' + ${contestant.uid}">#1000</span>
                                 <span class="adm-cand-title" th:text="${contestant.username}">username</span>
-                                <button type="button" class="adm-cprob-x" th:attr="aria-label=#{voj.administration.edit-contest.remove-contestant} + ': ' + ${contestant.username}">&#x2715;</button>
+                                <button type="button" class="adm-cprob-x" th:attr="aria-label=#{hvoj.administration.edit-contest.remove-contestant} + ': ' + ${contestant.username}">&#x2715;</button>
                             </div>
                         </div>
                         <div class="adm-picker-empty" id="contestants-empty" th:classappend="${#lists.isEmpty(contestants)} ? '' : 'hide'"
-                             th:text="#{voj.administration.edit-contest.no-contestants}">// nobody is registered yet</div>
+                             th:text="#{hvoj.administration.edit-contest.no-contestants}">// nobody is registered yet</div>
                     </div>
                 </div>
                 <div class="adm-danger" th:if="${isEdit}">
                     <div>
-                        <div class="t" th:text="#{voj.administration.edit-contest.delete-contest}">Delete contest</div>
-                        <div class="d" th:text="${contestEntrants} + ' ' + #{voj.administration.edit-contest.registered-entrants}">0 registered entrants.</div>
+                        <div class="t" th:text="#{hvoj.administration.edit-contest.delete-contest}">Delete contest</div>
+                        <div class="d" th:text="${contestEntrants} + ' ' + #{hvoj.administration.edit-contest.registered-entrants}">0 registered entrants.</div>
                     </div>
-                    <button type="button" class="adm-btn-tn danger" id="delete-contest-2" th:text="#{voj.administration.edit-contest.delete}">delete</button>
+                    <button type="button" class="adm-btn-tn danger" id="delete-contest-2" th:text="#{hvoj.administration.edit-contest.delete}">delete</button>
                 </div>
             </div>
         </div>
@@ -188,8 +188,8 @@
 
             function syncInput() { problemsInput.value = JSON.stringify(chosen.map(Number)); }
 
-            var addText = [[#{voj.administration.edit-contest.add}]];
-            var removeText = [[#{voj.administration.edit-contest.remove-problem}]];
+            var addText = [[#{hvoj.administration.edit-contest.add}]];
+            var removeText = [[#{hvoj.administration.edit-contest.remove-problem}]];
 
             // Re-rendering a list destroys the focused button (see admFocusAt in admin.js).
             function focusIn(host, selector, index, fallback) {
@@ -271,8 +271,8 @@
             (function initPicker() {
                 var toggle = document.getElementById('picker-toggle');
                 var panel = document.getElementById('picker-panel');
-                var addLabel = '+ ' + [[#{voj.administration.edit-contest.add-problem}]];
-                var closeLabel = '✕ ' + [[#{voj.administration.edit-contest.close-picker}]];
+                var addLabel = '+ ' + [[#{hvoj.administration.edit-contest.add-problem}]];
+                var closeLabel = '✕ ' + [[#{hvoj.administration.edit-contest.close-picker}]];
                 toggle.addEventListener('click', function () {
                     var open = panel.classList.toggle('hide') === false;
                     toggle.textContent = open ? closeLabel : addLabel;
@@ -351,7 +351,7 @@
                 var freezeMinutes = parseHhMm(document.getElementById('contest-freeze').value);
                 var name = $('#contest-name').val();
                 if (!name || isNaN(start) || durationMinutes === null || durationMinutes <= 0) {
-                    $err.text([[#{voj.administration.edit-contest.invalid-error}]]).removeClass('hide'); return;
+                    $err.text([[#{hvoj.administration.edit-contest.invalid-error}]]).removeClass('hide'); return;
                 }
                 // Both ends are posted as instants (epoch ms) and the duration is added to the
                 // instant, so a DST change during the contest does not alter its length.
@@ -378,19 +378,19 @@
                             isLeaving = true;
                             window.location.href = [[@{/administration/all-contests}]];
                         } else if (result['isContestExists'] === false) {
-                            showSaveError([[#{voj.administration.edit-contest.contest-not-exists}]]);
+                            showSaveError([[#{hvoj.administration.edit-contest.contest-not-exists}]]);
                         } else {
-                            showSaveError([[#{voj.administration.edit-contest.invalid-error}]]);
+                            showSaveError([[#{hvoj.administration.edit-contest.invalid-error}]]);
                         }
                     },
-                    error: function () { showSaveError([[#{voj.administration.edit-contest.save-error}]]); },
+                    error: function () { showSaveError([[#{hvoj.administration.edit-contest.save-error}]]); },
                     complete: function () { if (!isLeaving) { saveButton.disabled = false; } }
                 });
             }
             saveButton.addEventListener('click', save);
 
             function del() {
-                vojConfirm([[#{voj.administration.edit-contest.continue-or-not}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.edit-contest.continue-or-not}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteContests.action}]],
@@ -416,7 +416,7 @@
             var list = document.getElementById('contestant-list');
             var input = document.getElementById('contestant-username');
             var error = document.getElementById('contestant-error');
-            var removeText = [[#{voj.administration.edit-contest.remove-contestant}]];
+            var removeText = [[#{hvoj.administration.edit-contest.remove-contestant}]];
 
             function showError(text) {
                 error.textContent = text || '';
@@ -433,7 +433,7 @@
                 var button = row.querySelector('.adm-cprob-x');
                 button.addEventListener('click', function () {
                     if (button.disabled) { return; }
-                    vojConfirm([[#{voj.administration.edit-contest.remove-contestant-confirm}]]).then(function (ok) {
+                    vojConfirm([[#{hvoj.administration.edit-contest.remove-contestant-confirm}]]).then(function (ok) {
                         if (!ok || button.disabled) { return; }
                         button.disabled = true;
                         showError('');
@@ -444,11 +444,11 @@
                                 // Unsuccessful: the user was not registered (any more), e.g. removed
                                 // from another page. Either way the row is gone from the contest.
                                 if (!result['isSuccessful']) {
-                                    showError([[#{voj.administration.edit-contest.contestant-not-registered}]]);
+                                    showError([[#{hvoj.administration.edit-contest.contestant-not-registered}]]);
                                 }
                                 row.remove(); refreshCount(); input.focus();
                             },
-                            error: function () { showError([[#{voj.administration.edit-contest.contestant-error}]]); },
+                            error: function () { showError([[#{hvoj.administration.edit-contest.contestant-error}]]); },
                             complete: function () { button.disabled = false; }
                         });
                     });
@@ -488,16 +488,16 @@
                             input.value = '';
                             refreshCount();
                         } else if (!result['isContestExists']) {
-                            showError([[#{voj.administration.edit-contest.contest-not-exists}]]);
+                            showError([[#{hvoj.administration.edit-contest.contest-not-exists}]]);
                         } else if (!result['isUserExists']) {
-                            showError([[#{voj.administration.edit-contest.contestant-not-found}]]);
+                            showError([[#{hvoj.administration.edit-contest.contestant-not-found}]]);
                         } else if (result['isAttendedContest']) {
-                            showError([[#{voj.administration.edit-contest.contestant-already-added}]]);
+                            showError([[#{hvoj.administration.edit-contest.contestant-already-added}]]);
                         } else {
-                            showError([[#{voj.administration.edit-contest.contestant-error}]]);
+                            showError([[#{hvoj.administration.edit-contest.contestant-error}]]);
                         }
                     },
-                    error: function () { showError([[#{voj.administration.edit-contest.contestant-error}]]); },
+                    error: function () { showError([[#{hvoj.administration.edit-contest.contestant-error}]]); },
                     complete: function () { addButton.disabled = false; }
                 });
             }

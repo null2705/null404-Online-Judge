@@ -4,10 +4,10 @@
 # with the matching public URL so generated links, e-mails and assets are correct:
 #
 #   # served under /voj (the default context path):
-#   docker run ... -e VOJ_BASE_URL=https://oj.example.edu/voj zjhzxhz/voj.web
+#   docker run ... -e VOJ_BASE_URL=https://oj.example.edu/voj zjhzxhz/hweb
 #
 #   # or served at the site root:
-#   docker run ... -e VOJ_CONTEXT_PATH=/ -e VOJ_BASE_URL=https://oj.example.edu zjhzxhz/voj.web
+#   docker run ... -e VOJ_CONTEXT_PATH=/ -e VOJ_BASE_URL=https://oj.example.edu zjhzxhz/hweb
 #
 # Caddy does not buffer reverse_proxy responses by default, so Server-Sent Events
 # (the real-time judge result stream) work out of the box; we only need a longer

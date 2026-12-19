@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.messenger;
+package org.verwandlung.hweb.messenger;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -36,7 +36,7 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import org.verwandlung.voj.web.service.SubmissionService;
+import org.verwandlung.hweb.service.SubmissionService;
 
 /**
  * The test class for the Server-Sent Event handling of ApplicationEventListener.

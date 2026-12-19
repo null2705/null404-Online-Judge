@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.util;
+package org.verwandlung.hweb.util;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -22,9 +22,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.VojUserDetails;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.VojUserDetails;
 
 /**
  * The test class for HttpSessionParser.

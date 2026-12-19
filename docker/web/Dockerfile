@@ -1,13 +1,13 @@
 # Dockerfile for Verwandlung Online Judge - Web
 #
 # Build context is the repository root, e.g.:
-#   docker build -t zjhzxhz/voj.web -f docker/web/Dockerfile .
+#   docker build -t zjhzxhz/hweb -f docker/web/Dockerfile .
 FROM ubuntu:26.04
 LABEL org.opencontainers.image.authors="Haozhe Xie <root@haozhexie.com>"
 
 # Credentials for the bundled (demo) MariaDB only. The app no longer bakes its
 # config at build time — every deployment knob is read from a VOJ_* environment
-# variable at runtime (see the ENV block below and voj.properties). These two
+# variable at runtime (see the ENV block below and hvoj.properties). These two
 # ARGs just initialise the in-image database; if you override them, also pass a
 # matching `-e VOJ_DB_PASSWORD=...` at `docker run` so the app can log in.
 ARG MYSQL_ROOT_PASS=voj
@@ -30,7 +30,7 @@ ENV VOJ_DB_USERNAME=voj
 ENV VOJ_DB_PASSWORD=voj
 # Embed the ActiveMQ broker in the web process (saves a standalone broker JVM,
 # ~150 MB+); both the app and supervisord read VOJ_JMS_BROKER_EMBEDDED. The TCP
-# connector binds 0.0.0.0 so a separate voj.judger container can connect.
+# connector binds 0.0.0.0 so a separate hvoj.judger container can connect.
 ENV VOJ_JMS_BROKER_EMBEDDED=true
 ENV VOJ_JMS_BROKER_URL=tcp://0.0.0.0:61616
 # VOJ_JUDGER_API_TOKEN and VOJ_JUDGER_PASSWORD have no default: pass the same long
@@ -59,7 +59,7 @@ RUN sed -i "s/127\.0\.0\.1/0.0.0.0/g" /etc/mysql/mariadb.conf.d/50-server.cnf &&
     /etc/init.d/mariadb start && \
     mysqladmin -u root password "${MYSQL_ROOT_PASS}" && \
     mysql -e "CREATE DATABASE voj" && \
-    mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON voj.* TO 'voj'@'%' IDENTIFIED BY '${MYSQL_USER_PASS}'"
+    mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON hvoj.* TO 'voj'@'%' IDENTIFIED BY '${MYSQL_USER_PASS}'"
 
 # Apache downloads come from the fast release CDN, which only keeps the latest release
 # of each line, and fall back to the permanent archive once a newer one is out.
@@ -88,7 +88,7 @@ RUN useradd activemq -s /usr/sbin/nologin && \
     sed -i 's/storeUsage limit="100 gb"/storeUsage limit="1 gb"/g' /opt/activemq/conf/activemq.xml && \
     sed -i 's/tempUsage limit="50 gb"/tempUsage limit="1 gb"/g' /opt/activemq/conf/activemq.xml
 
-# Build the web project from the build context (no network checkout). voj.properties
+# Build the web project from the build context (no network checkout). hvoj.properties
 # ships with ${VOJ_*} placeholders that are resolved from the environment at runtime,
 # so nothing is baked in here — the image stays generic and is configured with
 # `docker run -e ...`. A self-contained executable JAR (embedded Tomcat) is produced.
@@ -98,7 +98,7 @@ ARG VOJ_VERSION=0.0.0-SNAPSHOT
 COPY . /root/voj
 RUN $M2_HOME/bin/mvn package -DskipTests -Drevision=${VOJ_VERSION} -f voj/web/pom.xml && \
     mkdir -p /opt/voj && \
-    cp voj/web/target/voj.web.jar /opt/voj/voj.web.jar && \
+    cp voj/web/target/hweb.jar /opt/voj/hweb.jar && \
     cp voj/sql/demo.sql voj/docker/web/start-web.sh /opt/voj/ && \
     /etc/init.d/mariadb start && \
     mysql voj < voj/sql/schema.sql && \

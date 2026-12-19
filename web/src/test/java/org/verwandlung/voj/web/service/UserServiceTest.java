@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.util.Arrays;
 import java.util.Calendar;
@@ -33,17 +33,17 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.ContestContestantMapper;
-import org.verwandlung.voj.web.mapper.EmailValidationMapper;
-import org.verwandlung.voj.web.mapper.SubmissionMapper;
-import org.verwandlung.voj.web.mapper.UserMapper;
-import org.verwandlung.voj.web.mapper.UserMetaMapper;
-import org.verwandlung.voj.web.model.EmailValidation;
-import org.verwandlung.voj.web.model.Language;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.UserMeta;
-import org.verwandlung.voj.web.util.MailSender;
+import org.verwandlung.hweb.mapper.ContestContestantMapper;
+import org.verwandlung.hweb.mapper.EmailValidationMapper;
+import org.verwandlung.hweb.mapper.SubmissionMapper;
+import org.verwandlung.hweb.mapper.UserMapper;
+import org.verwandlung.hweb.mapper.UserMetaMapper;
+import org.verwandlung.hweb.model.EmailValidation;
+import org.verwandlung.hweb.model.Language;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.UserMeta;
+import org.verwandlung.hweb.util.MailSender;
 
 /**
  * The test class for UserService.
@@ -379,7 +379,7 @@ public class UserServiceTest {
         new User(
             "root",
             "63a9f0ea7bb98050796b649e85481845",
-            "admin@voj.local",
+            "admin@hvoj.local",
             userService.getUserGroupUsingSlug("administrators"),
             userService.getUserUsingUid(1000).getPreferLanguage());
     userMapper.createUser(root);

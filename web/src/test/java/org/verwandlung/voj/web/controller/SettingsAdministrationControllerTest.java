@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -29,10 +29,10 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.web.service.OffensiveWordImportService;
-import org.verwandlung.voj.web.service.OffensiveWordService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.util.MailSender;
+import org.verwandlung.hweb.service.OffensiveWordImportService;
+import org.verwandlung.hweb.service.OffensiveWordService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.util.MailSender;
 
 /**
  * The test class for SettingsAdministrationController.
@@ -64,13 +64,13 @@ public class SettingsAdministrationControllerTest {
     when(optionService.updateGeneralSettings(org.mockito.ArgumentMatchers.any()))
         .thenReturn(serviceResult);
 
-    Assertions.assertSame(serviceResult, updateGeneralSettings("admin@voj.org", 5000, 0));
+    Assertions.assertSame(serviceResult, updateGeneralSettings("admin@hvoj.org", 5000, 0));
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     ArgumentCaptor<Map<String, String>> captor = ArgumentCaptor.forClass((Class) Map.class);
     verify(optionService).updateGeneralSettings(captor.capture());
     Map<String, String> settings = captor.getValue();
-    Assertions.assertEquals("admin@voj.org", settings.get("contactEmail"));
+    Assertions.assertEquals("admin@hvoj.org", settings.get("contactEmail"));
     Assertions.assertEquals("1", settings.get("emailDailyLimit"));
     Assertions.assertEquals("1", settings.get("maintenanceMode"));
     Assertions.assertEquals("1000", settings.get("problemsPerPage"));

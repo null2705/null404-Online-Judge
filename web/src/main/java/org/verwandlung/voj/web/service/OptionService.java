@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,9 +32,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-import org.verwandlung.voj.web.mapper.OptionMapper;
-import org.verwandlung.voj.web.model.Option;
-import org.verwandlung.voj.web.util.InputValidator;
+import org.verwandlung.hweb.mapper.OptionMapper;
+import org.verwandlung.hweb.model.Option;
+import org.verwandlung.hweb.util.InputValidator;
 
 /**
  * Reads and writes the system options (voj_options). Every setting is read through this service,

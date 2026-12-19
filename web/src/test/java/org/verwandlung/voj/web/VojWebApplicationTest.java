@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web;
+package org.verwandlung.hweb;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -24,7 +24,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 
-import org.verwandlung.voj.web.util.MailSender;
+import org.verwandlung.hweb.util.MailSender;
 
 /**
  * The test class for VojWebApplication: the application as it starts in production, every bean of

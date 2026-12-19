@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.util;
+package org.verwandlung.hweb.util;
 
 import java.util.Map;
 import java.util.Optional;
@@ -33,7 +33,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.thymeleaf.ITemplateEngine;
 import org.thymeleaf.context.Context;
 
-import org.verwandlung.voj.web.service.OptionService;
+import org.verwandlung.hweb.service.OptionService;
 
 /**
  * The email sending service. It sends nothing when no SMTP server is configured (see MailConfig).

@@ -6,7 +6,7 @@
 # (non-web) application that takes the pending submissions from the database and
 # judges them, streaming their progress over ActiveMQ, so it expects MySQL and
 # ActiveMQ to be reachable (see
-# judger/src/main/resources/voj.properties).
+# judger/src/main/resources/hvoj.properties).
 #
 # Build it first with scripts/build-jars.sh.
 #
@@ -29,7 +29,7 @@
 #   MYSQL_BIN=mysql                         # mysql client used for checks/import
 #   SKIP_PREFLIGHT=                         # set to 1 to skip the service checks
 #
-# Deployment config is read from VOJ_* environment variables (see voj.properties),
+# Deployment config is read from VOJ_* environment variables (see hvoj.properties),
 # e.g. VOJ_JUDGER_API_TOKEN, VOJ_JUDGER_USERNAME and VOJ_JUDGER_PASSWORD, which must
 # match the web app's.
 #
@@ -55,7 +55,7 @@ else
   exit 1
 fi
 
-JAR="$PROJECT_ROOT/judger/target/voj.judger.jar"
+JAR="$PROJECT_ROOT/judger/target/hvoj.judger.jar"
 if [ ! -f "$JAR" ]; then
   echo "ERROR: $JAR not found. Build it first: scripts/build-jars.sh judger" >&2
   exit 1
@@ -79,7 +79,7 @@ tcp_open() {
 }
 
 preflight() {
-  # --- Connection settings from the VOJ_* env (defaults match voj.properties) - #
+  # --- Connection settings from the VOJ_* env (defaults match hvoj.properties) - #
   local db_host db_port db_name db_user db_pass jms_url jms_host jms_port
   db_host="${VOJ_DB_HOST:-localhost}"
   db_port="${VOJ_DB_PORT:-3306}"
@@ -162,7 +162,7 @@ if [ "${SKIP_PREFLIGHT:-}" != "1" ]; then
 fi
 
 echo "==> Java: $("$JAVA_BIN" -version 2>&1 | head -1)"
-echo "==> Starting voj.judger ..."
+echo "==> Starting hvoj.judger ..."
 # --enable-native-access grants the JNI runner native access; without it the JDK
 # 24+ prints a restricted-method warning and a future JDK will block JNI outright.
 exec "$JAVA_BIN" --enable-native-access=ALL-UNNAMED ${JAVA_OPTS} -jar "$JAR" "$@"

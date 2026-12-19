@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -45,8 +45,8 @@ import org.mockito.quality.Strictness;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.judger.core.Dispatcher;
-import org.verwandlung.voj.judger.mapper.JudgerMapper;
+import org.verwandlung.hvoj.judger.core.Dispatcher;
+import org.verwandlung.hvoj.judger.mapper.JudgerMapper;
 
 /**
  * Test class for ApplicationHeartbeat.

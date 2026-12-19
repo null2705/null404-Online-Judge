@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.interceptor;
+package org.verwandlung.hweb.interceptor;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -35,11 +35,11 @@ import org.springframework.web.servlet.support.RequestContextUtils;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import org.verwandlung.voj.web.model.Option;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.util.HttpSessionParser;
-import org.verwandlung.voj.web.util.LocaleUtils;
+import org.verwandlung.hweb.model.Option;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.util.HttpSessionParser;
+import org.verwandlung.hweb.util.LocaleUtils;
 
 /**
  * Populates a page's {@link ModelAndView} with the attributes every page shares: the system options,
@@ -236,7 +236,7 @@ public class CommonModelPopulator {
   @Autowired private OptionService optionService;
 
   /**
-   * voj.properties + version.properties, exposing url.cdn / build.version /
+   * hvoj.properties + version.properties, exposing url.cdn / build.version /
    * product.version. Defined as the {@code propertyConfigurer} Bean in
    * PersistenceConfig.
    */

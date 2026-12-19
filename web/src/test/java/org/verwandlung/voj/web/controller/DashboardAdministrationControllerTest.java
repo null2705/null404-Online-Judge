@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -31,8 +31,8 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.web.service.LanguageService;
-import org.verwandlung.voj.web.service.SubmissionService;
+import org.verwandlung.hweb.service.LanguageService;
+import org.verwandlung.hweb.service.SubmissionService;
 
 /**
  * The test class for DashboardAdministrationController - the counts of the dashboard.

@@ -7,7 +7,7 @@ REM
 REM Launches the self-contained Spring Boot executable JAR (embedded Tomcat).
 REM By default it serves http://localhost:8080/voj and expects MySQL to be
 REM reachable. Deployment config is read from VOJ_* environment variables at
-REM runtime (see web\src\main\resources\voj.properties); the preflight and the
+REM runtime (see web\src\main\resources\hvoj.properties); the preflight and the
 REM launched jar honour the same ones.
 REM
 REM If an ActiveMQ broker is already listening it is used; otherwise the web app
@@ -63,7 +63,7 @@ if not defined JAVA_BIN (
   popd & exit /b 1
 )
 
-set "JAR=%PROJECT_ROOT%\web\target\voj.web.jar"
+set "JAR=%PROJECT_ROOT%\web\target\hweb.jar"
 if not exist "%JAR%" (
   echo ERROR: %JAR% not found. Build it first: scripts\build-jars.bat web 1>&2
   popd & exit /b 1
@@ -76,7 +76,7 @@ if not "%SKIP_PREFLIGHT%"=="1" (
 echo ==^> Java:
 "%JAVA_BIN%" -version
 
-echo ==^> Starting voj.web ^(http://localhost:8080/voj^) ...
+echo ==^> Starting hweb ^(http://localhost:8080/voj^) ...
 "%JAVA_BIN%" %JAVA_OPTS% -jar "%JAR%" %*
 set "RC=%ERRORLEVEL%"
 popd

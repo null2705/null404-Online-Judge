@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger;
+package org.verwandlung.hvoj.judger;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -31,12 +31,12 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.PropertySource;
 
-import org.verwandlung.voj.judger.application.ApplicationHeartbeat;
-import org.verwandlung.voj.judger.application.JudgerAccount;
-import org.verwandlung.voj.judger.application.SupportedLanguages;
-import org.verwandlung.voj.judger.core.CheckpointStore;
-import org.verwandlung.voj.judger.core.Dispatcher;
-import org.verwandlung.voj.judger.core.SandboxAccountLock;
+import org.verwandlung.hvoj.judger.application.ApplicationHeartbeat;
+import org.verwandlung.hvoj.judger.application.JudgerAccount;
+import org.verwandlung.hvoj.judger.application.SupportedLanguages;
+import org.verwandlung.hvoj.judger.core.CheckpointStore;
+import org.verwandlung.hvoj.judger.core.Dispatcher;
+import org.verwandlung.hvoj.judger.core.SandboxAccountLock;
 
 /**
  * The application entry point of the Verwandlung Online Judge judger.
@@ -49,8 +49,8 @@ import org.verwandlung.voj.judger.core.SandboxAccountLock;
  * @author Haozhe Xie
  */
 @SpringBootApplication
-@MapperScan("org.verwandlung.voj.judger.mapper")
-@PropertySource("classpath:voj.properties")
+@MapperScan("org.verwandlung.hvoj.judger.mapper")
+@PropertySource("classpath:hvoj.properties")
 public class VojJudgerApplication {
   /** The application entry point. */
   public static void main(String[] args) {

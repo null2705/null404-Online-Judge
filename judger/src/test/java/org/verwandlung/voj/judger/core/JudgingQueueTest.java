@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -51,13 +51,13 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import org.verwandlung.voj.judger.application.ApplicationDispatcher;
-import org.verwandlung.voj.judger.application.JudgerAccount;
-import org.verwandlung.voj.judger.mapper.JudgeResultMapper;
-import org.verwandlung.voj.judger.mapper.SubmissionMapper;
-import org.verwandlung.voj.judger.messenger.MessageSender;
-import org.verwandlung.voj.judger.model.Checkpoint;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.application.ApplicationDispatcher;
+import org.verwandlung.hvoj.judger.application.JudgerAccount;
+import org.verwandlung.hvoj.judger.mapper.JudgeResultMapper;
+import org.verwandlung.hvoj.judger.mapper.SubmissionMapper;
+import org.verwandlung.hvoj.judger.messenger.MessageSender;
+import org.verwandlung.hvoj.judger.model.Checkpoint;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * Checks the judging queue against the database: judgers that claim at the same time never claim
@@ -395,7 +395,7 @@ public class JudgingQueueTest {
   public void testAProblemWithoutTestDataIsSystemError() throws Exception {
     long submissionId = insertPendingSubmission(FIRST_SUBMISSION_ID);
     when(checkpointStore.sync(any()))
-        .thenThrow(new org.verwandlung.voj.judger.exception.NoCheckpointsException("HTTP 404"));
+        .thenThrow(new org.verwandlung.hvoj.judger.exception.NoCheckpointsException("HTTP 404"));
 
     Assertions.assertTrue(dispatcher.judgeNextSubmission(CPP));
 

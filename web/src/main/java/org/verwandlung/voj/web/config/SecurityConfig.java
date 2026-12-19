@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.config;
+package org.verwandlung.hweb.config;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -39,8 +39,8 @@ import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
 
-import org.verwandlung.voj.web.interceptor.CurrentUserRefreshFilter;
-import org.verwandlung.voj.web.service.UserService;
+import org.verwandlung.hweb.interceptor.CurrentUserRefreshFilter;
+import org.verwandlung.hweb.service.UserService;
 
 /**
  * The Spring Security configuration.

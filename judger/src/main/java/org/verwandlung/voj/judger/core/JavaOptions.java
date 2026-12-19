@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -25,7 +25,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.attribute.BasicFileAttributes;
 
-import org.verwandlung.voj.judger.util.FileSystemUtils;
+import org.verwandlung.hvoj.judger.util.FileSystemUtils;
 
 /**
  * The options every run of a submission gives a JVM it starts (Java, Kotlin, ...), so that the JVM

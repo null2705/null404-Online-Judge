@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -27,8 +27,8 @@ import org.junit.jupiter.api.condition.DisabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.judger.model.Language;
-import org.verwandlung.voj.judger.model.Problem;
+import org.verwandlung.hvoj.judger.model.Language;
+import org.verwandlung.hvoj.judger.model.Problem;
 
 /**
  * Tests {@link SandboxPolicy}, which builds every compilation and run.

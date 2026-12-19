@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,8 +22,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.VojUserDetails;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.VojUserDetails;
 
 /**
  * Loads the user record for Spring Security. Looks the account up by username or email address (the

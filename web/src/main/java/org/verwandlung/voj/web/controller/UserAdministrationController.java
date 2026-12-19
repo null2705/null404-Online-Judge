@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -40,20 +40,20 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.interceptor.AdministrationSection;
-import org.verwandlung.voj.web.model.Language;
-import org.verwandlung.voj.web.model.Submission;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.service.LanguageService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.service.SubmissionService;
-import org.verwandlung.voj.web.service.UserService;
-import org.verwandlung.voj.web.util.HttpSessionParser;
-import org.verwandlung.voj.web.util.JsonUtils;
-import org.verwandlung.voj.web.util.LogSanitizer;
-import org.verwandlung.voj.web.util.Pagination;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.interceptor.AdministrationSection;
+import org.verwandlung.hweb.model.Language;
+import org.verwandlung.hweb.model.Submission;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.service.LanguageService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.service.SubmissionService;
+import org.verwandlung.hweb.service.UserService;
+import org.verwandlung.hweb.util.HttpSessionParser;
+import org.verwandlung.hweb.util.JsonUtils;
+import org.verwandlung.hweb.util.LogSanitizer;
+import org.verwandlung.hweb.util.Pagination;
 
 /**
  * The user administration: the user list, creating, editing, banning and deleting users.

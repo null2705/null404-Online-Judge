@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -38,9 +38,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.interceptor.CommonModelPopulator;
-import org.verwandlung.voj.web.util.LogSanitizer;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.interceptor.CommonModelPopulator;
+import org.verwandlung.hweb.util.LogSanitizer;
 
 /**
  * The controller for handling exceptions.

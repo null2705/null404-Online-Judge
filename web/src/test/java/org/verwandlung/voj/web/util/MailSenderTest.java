@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.util;
+package org.verwandlung.hweb.util;
 
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -41,7 +41,7 @@ import org.thymeleaf.ITemplateEngine;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.context.IContext;
 
-import org.verwandlung.voj.web.service.OptionService;
+import org.verwandlung.hweb.service.OptionService;
 
 /**
  * The test class for MailSender.
@@ -69,7 +69,7 @@ public class MailSenderTest {
         MailSender.class.getDeclaredConstructor(ITemplateEngine.class, Optional.class);
     constructor.setAccessible(true);
     MailSender sender = constructor.newInstance(templateEngine, javaMailSender);
-    ReflectionTestUtils.setField(sender, "baseUrl", "https://voj.example.org");
+    ReflectionTestUtils.setField(sender, "baseUrl", "https://hvoj.example.org");
     ReflectionTestUtils.setField(sender, "optionService", mock(OptionService.class));
     return sender;
   }
@@ -99,7 +99,7 @@ public class MailSenderTest {
     String content = vojMailSender.getMailContent("mail/reset-password", model);
 
     Assertions.assertEquals("<html>rendered</html>", content);
-    Assertions.assertEquals("https://voj.example.org", model.get("baseUrl"));
+    Assertions.assertEquals("https://hvoj.example.org", model.get("baseUrl"));
   }
 
   /** Test case: tests getMailContent(String, Map). Test data: a template name and a model. Expected: the template engine receives a Thymeleaf context carrying the model variables. */
@@ -116,7 +116,7 @@ public class MailSenderTest {
     org.mockito.Mockito.verify(templateEngine).process(eq("mail/welcome"), contextCaptor.capture());
     Context context = contextCaptor.getValue();
     Assertions.assertEquals("zjhzxhz", context.getVariable("username"));
-    Assertions.assertEquals("https://voj.example.org", context.getVariable("baseUrl"));
+    Assertions.assertEquals("https://hvoj.example.org", context.getVariable("baseUrl"));
   }
 
   /** Test case: tests sendAfterCommit(...) inside a transaction. Test data: an email requested while transaction synchronization is active. Expected: nothing is sent before the commit; it is sent once afterCommit runs. */

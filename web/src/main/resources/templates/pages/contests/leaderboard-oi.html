@@ -3,26 +3,26 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="${contest.contestName} + ' ' + #{voj.contests.leaderboard.leaderboard} + ' | ' + ${websiteName}">Leaderboard</title>
+    <title th:text="${contest.contestName} + ' ' + #{hvoj.contests.leaderboard.leaderboard} + ' | ' + ${websiteName}">Leaderboard</title>
 </head>
 <body>
     <div layout:fragment="content">
         <section class="vw-pagehead">
             <a class="vw-backlink" th:href="@{/contest/{id}(id=${contest.contestId})}">&larr; <span th:text="${contest.contestName}">Contest</span></a>
-            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{voj.include.header.nav-contests} + ' · IOI'">~/contests &middot; IOI</div>
-            <h1 th:text="#{voj.contests.leaderboard.leaderboard}">Leaderboard</h1>
+            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{hvoj.include.header.nav-contests} + ' · IOI'">~/contests &middot; IOI</div>
+            <h1 th:text="#{hvoj.contests.leaderboard.leaderboard}">Leaderboard</h1>
         </section>
 
         <section class="vw-section vw-section-narrow">
-            <p class="vw-muted" th:if="${frozenAt != null}" th:text="#{voj.contests.leaderboard.frozen(${contest.freeze})}">The leaderboard is frozen.</p>
+            <p class="vw-muted" th:if="${frozenAt != null}" th:text="#{hvoj.contests.leaderboard.frozen(${contest.freeze})}">The leaderboard is frozen.</p>
             <div class="vw-tablewrap">
                 <table class="vw-ltable">
                     <thead>
                         <tr>
-                            <th class="rank" th:text="#{voj.contests.leaderboard.rank}">Rank</th>
-                            <th class="contestant" th:text="#{voj.contests.leaderboard.contestant}">Contestant</th>
-                            <th th:text="#{voj.contests.leaderboard.score}">Score</th>
-                            <th th:text="#{voj.contests.leaderboard.time}">Time</th>
+                            <th class="rank" th:text="#{hvoj.contests.leaderboard.rank}">Rank</th>
+                            <th class="contestant" th:text="#{hvoj.contests.leaderboard.contestant}">Contestant</th>
+                            <th th:text="#{hvoj.contests.leaderboard.score}">Score</th>
+                            <th th:text="#{hvoj.contests.leaderboard.time}">Time</th>
                             <th th:each="problem : ${problems}"><a th:href="@{/contest/{cid}/p/{pid}(cid=${contest.contestId},pid=${problem.problemId})}" target="_blank" th:text="|P${problem.problemId}|">P1</a></th>
                         </tr>
                     </thead>

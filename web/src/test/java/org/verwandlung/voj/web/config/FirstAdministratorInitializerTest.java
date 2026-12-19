@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.config;
+package org.verwandlung.hweb.config;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.web.service.UserService;
+import org.verwandlung.hweb.service.UserService;
 
 /**
  * The test class for FirstAdministratorInitializer.

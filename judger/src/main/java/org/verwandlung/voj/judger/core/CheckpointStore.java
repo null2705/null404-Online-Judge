@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,10 +51,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.model.Checkpoint;
-import org.verwandlung.voj.judger.model.Problem;
-import org.verwandlung.voj.judger.util.ExclusiveFileLock;
-import org.verwandlung.voj.judger.util.FileSystemUtils;
+import org.verwandlung.hvoj.judger.model.Checkpoint;
+import org.verwandlung.hvoj.judger.model.Problem;
+import org.verwandlung.hvoj.judger.util.ExclusiveFileLock;
+import org.verwandlung.hvoj.judger.util.FileSystemUtils;
 
 /**
  * A local, version-aware cache of problem checkpoints (test data).

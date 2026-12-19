@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web;
+package org.verwandlung.hweb;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
@@ -28,14 +28,14 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * The entry point of the web application of Verwandlung Online Judge.
  *
  * <p>The application is packaged as a self-contained executable JAR and runs standalone via {@code
- * java -jar voj.web.jar} with embedded Tomcat. It runs scheduled jobs, such as
+ * java -jar hweb.jar} with embedded Tomcat. It runs scheduled jobs, such as
  * SubmissionService#failSubmissionsWithoutJudger.
  *
  * @author Haozhe Xie
  */
 @SpringBootApplication
-@MapperScan("org.verwandlung.voj.web.mapper")
-@PropertySource("classpath:voj.properties")
+@MapperScan("org.verwandlung.hweb.mapper")
+@PropertySource("classpath:hvoj.properties")
 @EnableScheduling
 public class VojWebApplication extends SpringBootServletInitializer {
   /** The entry point of the application. */

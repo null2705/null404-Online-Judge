@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/admin}" lang="en">
 <head>
-    <title th:text="#{voj.administration.all-submissions.title} + ' | ' + ${websiteName}">Submissions</title>
+    <title th:text="#{hvoj.administration.all-submissions.title} + ' | ' + ${websiteName}">Submissions</title>
 </head>
 <body>
     <div layout:fragment="content">
@@ -13,41 +13,41 @@
         <form class="adm-toolbar" method="GET" th:action="@{/administration/all-submissions}">
             <div class="adm-toolbar-search">
                 <span class="sigil">$</span>
-                <input name="username" type="text" th:value="${username}" th:placeholder="#{voj.administration.all-submissions.search-placeholder}" />
-                <span class="count"><span th:text="${#lists.size(submissions)}">0</span> <span th:text="#{voj.administration.all-submissions.records}">records</span></span>
+                <input name="username" type="text" th:value="${username}" th:placeholder="#{hvoj.administration.all-submissions.search-placeholder}" />
+                <span class="count"><span th:text="${#lists.size(submissions)}">0</span> <span th:text="#{hvoj.administration.all-submissions.records}">records</span></span>
             </div>
-            <input name="problemId" class="adm-toolbar-select adm-w120" type="text" th:value="${problemId != 0 ? problemId : ''}" th:placeholder="#{voj.administration.all-submissions.problem-id}" />
+            <input name="problemId" class="adm-toolbar-select adm-w120" type="text" th:value="${problemId != 0 ? problemId : ''}" th:placeholder="#{hvoj.administration.all-submissions.problem-id}" />
             <select name="judgeResult" class="adm-toolbar-select">
-                <option value="" th:text="#{voj.administration.all-submissions.all-verdicts}">All Verdicts</option>
+                <option value="" th:text="#{hvoj.administration.all-submissions.all-verdicts}">All Verdicts</option>
                 <option th:each="jr : ${judgeResults}" th:value="${jr.judgeResultSlug}"
                         th:selected="${jr.judgeResultSlug == judgeResult}"
                         th:text="${jr.judgeResultName}">Accepted</option>
             </select>
-            <button type="submit" class="adm-btn-ghost"><span>&#9698;</span> <span th:text="#{voj.administration.all-submissions.filter}">filter</span></button>
+            <button type="submit" class="adm-btn-ghost"><span>&#9698;</span> <span th:text="#{hvoj.administration.all-submissions.filter}">filter</span></button>
         </form>
 
         <!-- Bulk bar -->
         <div class="adm-bulk" data-adm="bulk">
-            <span class="sel"><span data-adm="bulk-count">0</span> <span th:text="#{voj.administration.all-submissions.selected}">selected</span></span>
+            <span class="sel"><span data-adm="bulk-count">0</span> <span th:text="#{hvoj.administration.all-submissions.selected}">selected</span></span>
             <div class="adm-flex1"></div>
-            <button type="button" class="adm-bulk-act c-accent" data-adm="bulk-rejudge">&#8635; <span th:text="#{voj.administration.all-submissions.restart}">rejudge</span></button>
-            <button type="button" class="adm-bulk-act c-err" data-adm="bulk-delete">&#10005; <span th:text="#{voj.administration.all-submissions.delete}">delete</span></button>
-            <button type="button" class="adm-bulk-clear" data-adm="bulk-clear" th:text="#{voj.administration.all-submissions.clear}">clear</button>
+            <button type="button" class="adm-bulk-act c-accent" data-adm="bulk-rejudge">&#8635; <span th:text="#{hvoj.administration.all-submissions.restart}">rejudge</span></button>
+            <button type="button" class="adm-bulk-act c-err" data-adm="bulk-delete">&#10005; <span th:text="#{hvoj.administration.all-submissions.delete}">delete</span></button>
+            <button type="button" class="adm-bulk-clear" data-adm="bulk-clear" th:text="#{hvoj.administration.all-submissions.clear}">clear</button>
         </div>
 
         <!-- Table -->
         <div class="adm-table" data-adm="table">
             <div class="adm-table-scroll"><div class="adm-table-inner cols-submissions">
                 <div class="adm-table-head">
-                    <input type="checkbox" class="adm-check" data-adm="check-all" th:aria-label="#{voj.administration.include.select-all}" />
+                    <input type="checkbox" class="adm-check" data-adm="check-all" th:aria-label="#{hvoj.administration.include.select-all}" />
                     <span>#</span>
-                    <span th:text="#{voj.administration.all-submissions.user}">USER</span>
-                    <span th:text="#{voj.administration.all-submissions.problem}">PROBLEM</span>
-                    <span th:text="#{voj.administration.all-submissions.submit-time}">WHEN</span>
-                    <span th:text="#{voj.administration.all-submissions.language}">LANG</span>
-                    <span th:text="#{voj.administration.all-submissions.time}">TIME</span>
-                    <span th:text="#{voj.administration.all-submissions.mem}">MEM</span>
-                    <span th:text="#{voj.administration.all-submissions.result}">VERDICT</span>
+                    <span th:text="#{hvoj.administration.all-submissions.user}">USER</span>
+                    <span th:text="#{hvoj.administration.all-submissions.problem}">PROBLEM</span>
+                    <span th:text="#{hvoj.administration.all-submissions.submit-time}">WHEN</span>
+                    <span th:text="#{hvoj.administration.all-submissions.language}">LANG</span>
+                    <span th:text="#{hvoj.administration.all-submissions.time}">TIME</span>
+                    <span th:text="#{hvoj.administration.all-submissions.mem}">MEM</span>
+                    <span th:text="#{hvoj.administration.all-submissions.result}">VERDICT</span>
                     <span></span>
                 </div>
                 <div class="adm-table-row" data-adm="row" th:each="submission : ${submissions}"
@@ -63,14 +63,14 @@
                     <span><span class="adm-pill" th:classappend="${vcls}" th:text="${vs}">AC</span></span>
                     <span class="adm-menu" aria-hidden="true">&#183;&#183;&#183;</span>
                 </div>
-                <div class="adm-table-empty" th:if="${#lists.isEmpty(submissions)}" th:text="#{voj.administration.all-submissions.no-records}">// no records</div>
+                <div class="adm-table-empty" th:if="${#lists.isEmpty(submissions)}" th:text="#{hvoj.administration.all-submissions.no-records}">// no records</div>
             </div></div>
         </div>
 
         <!-- Pager -->
         <div class="adm-pager" th:if="${totalPages > 1}"
              th:with="lowerBound=${currentPage - 3 > 0 ? currentPage - 3 : 1},upperBound=${currentPage + 3 < totalPages ? currentPage + 3 : totalPages}">
-            <span><span th:text="#{voj.administration.all-submissions.page}">page</span> <span th:text="${currentPage}">1</span> / <span th:text="${totalPages}">1</span></span>
+            <span><span th:text="#{hvoj.administration.all-submissions.page}">page</span> <span th:text="${currentPage}">1</span> / <span th:text="${totalPages}">1</span></span>
             <div class="adm-pager-btns">
                 <a class="nav" th:classappend="${currentPage <= 1} ? 'off'" th:href="@{/administration/all-submissions(problemId=${problemId},username=${username},judgeResult=${judgeResult},page=${currentPage - 1})}">&#8592;</a>
                 <a class="num" th:each="pageNumber : ${#numbers.sequence(lowerBound, upperBound)}" th:classappend="${pageNumber == currentPage} ? 'active'" th:href="@{/administration/all-submissions(problemId=${problemId},username=${username},judgeResult=${judgeResult},page=${pageNumber})}" th:text="${pageNumber}">1</a>
@@ -90,14 +90,14 @@
             if (del) del.addEventListener('click', function () {
                 var ids = selected();
                 if (ids.length === 0) return;
-                vojConfirm([[#{voj.administration.all-submissions.continue-or-not}]]).then(function (ok) {
+                vojConfirm([[#{hvoj.administration.all-submissions.continue-or-not}]]).then(function (ok) {
                     if (!ok) return;
                     $.ajax({
                         type: 'POST', url: [[@{/administration/deleteSubmissions.action}]],
                         data: { 'submissions': JSON.stringify(ids) }, dataType: 'JSON',
                         success: function (result) {
                             if (result['isSuccessful']) { window.location.reload(); }
-                            else { vojAlert([[#{voj.administration.all-submissions.delete-error}]]); }
+                            else { vojAlert([[#{hvoj.administration.all-submissions.delete-error}]]); }
                         }
                     });
                 });
@@ -110,7 +110,7 @@
                     data: { 'submissions': JSON.stringify(ids) }, dataType: 'JSON',
                     success: function (result) {
                         if (result['isSuccessful']) { window.location.reload(); }
-                        else { vojAlert([[#{voj.administration.all-submissions.restart-error}]]); }
+                        else { vojAlert([[#{hvoj.administration.all-submissions.restart-error}]]); }
                     }
                 });
             });

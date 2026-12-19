@@ -8,7 +8,7 @@
 		<version>${revision}</version>
 	</parent>
 
-	<artifactId>voj.web</artifactId>
+	<artifactId>hweb</artifactId>
 	<packaging>jar</packaging>
 	<name>Verwandlung Online Judge WebApp</name>
 
@@ -115,10 +115,10 @@
 	</dependencies>
 
 	<build>
-		<finalName>voj.web</finalName>
+		<finalName>hweb</finalName>
 		<resources>
 			<!-- Filter only version.properties, which carries the @...@ build
-			     placeholders. Everything else - notably voj.properties, which
+			     placeholders. Everything else - notably hvoj.properties, which
 			     contains a literal @ in an e-mail address - is copied verbatim,
 			     so the @-delimited filtering cannot corrupt it. -->
 			<resource>

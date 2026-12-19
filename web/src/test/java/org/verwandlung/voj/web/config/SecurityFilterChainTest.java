@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.config;
+package org.verwandlung.hweb.config;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -50,10 +50,10 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.model.VojUserDetails;
-import org.verwandlung.voj.web.service.UserService;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.model.VojUserDetails;
+import org.verwandlung.hweb.service.UserService;
 
 /**
  * Exercises the real {@link SecurityConfig} filter chain against stub endpoints: the per-request
@@ -67,7 +67,7 @@ import org.verwandlung.voj.web.service.UserService;
 public class SecurityFilterChainTest {
   /**
    * The profile guarding the nested configuration and stub controller: test-spring-context.xml
-   * component-scans the whole org.verwandlung.voj.web package, test classes included, and must not
+   * component-scans the whole org.verwandlung.hweb package, test classes included, and must not
    * pick them up.
    */
   static final String PROFILE = "security-filter-chain-test";

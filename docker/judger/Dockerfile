@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.authors="Haozhe Xie <root@haozhexie.com>"
 
 # The judger no longer bakes its config at build time — every deployment knob is
 # read from a VOJ_* environment variable at runtime (see the ENV block below and
-# voj.properties), so the image stays generic and is configured with
+# hvoj.properties), so the image stays generic and is configured with
 # `docker run -e ...`.
 
 # TARGETARCH is provided by BuildKit (amd64 / arm64) and matches the Ubuntu
@@ -22,15 +22,15 @@ ENV M2_HOME=/opt/maven
 
 # Runtime configuration (override any of these with `docker run -e ...`).
 # Defaults assume the judger shares a Docker network with a container named
-# "voj.web" (the bundled MariaDB + ActiveMQ + web app); point them at external
+# "hweb" (the bundled MariaDB + ActiveMQ + web app); point them at external
 # services for a split deployment. VOJ_DB_PASSWORD matches the web image's bundled
 # database. VOJ_JUDGER_API_TOKEN and VOJ_JUDGER_PASSWORD have no default: pass the
 # web container's values.
-ENV VOJ_DB_HOST=voj.web
+ENV VOJ_DB_HOST=hweb
 ENV VOJ_DB_USERNAME=voj
 ENV VOJ_DB_PASSWORD=voj
-ENV VOJ_JMS_BROKER_URL=tcp://voj.web:61616
-ENV VOJ_WEB_BASE_URL=http://voj.web:8080/voj
+ENV VOJ_JMS_BROKER_URL=tcp://hweb:61616
+ENV VOJ_WEB_BASE_URL=http://hweb:8080/voj
 # Go toolchain settings. GOROOT/PATH point at the official tarball unpacked into
 # /opt/go below. GOCACHE and GOPATH are deliberately not set: the judger gives
 # every submission its own, in its private work directory, because a build cache
@@ -110,7 +110,7 @@ RUN mkdir /tmp/go-warm && cd /tmp/go-warm && \
     find $VOJ_GO_BUILD_CACHE_SEED -type f -exec chmod 0444 {} + && \
     cd / && rm -rf /tmp/go-warm /root/.cache
 
-# Build the judger project from the build context (no network checkout). voj.properties
+# Build the judger project from the build context (no network checkout). hvoj.properties
 # ships with ${VOJ_*} placeholders that are resolved from the environment at runtime,
 # so nothing is baked in here — the image stays generic and is configured with
 # `docker run -e ...`.
@@ -127,4 +127,4 @@ RUN mkdir -p voj/target/classes && \
 # single-threaded GC and no C2 JIT. The judged program runs as a separate OS
 # process, so this heap only sizes the judger's own orchestration. Keep in sync
 # with scripts/run-judger.sh.
-CMD ["java", "--enable-native-access=ALL-UNNAMED", "-Xmx256m", "-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=128m", "-XX:TieredStopAtLevel=1", "-Xss512k", "-jar", "voj/judger/target/voj.judger.jar"]
+CMD ["java", "--enable-native-access=ALL-UNNAMED", "-Xmx256m", "-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=128m", "-XX:TieredStopAtLevel=1", "-Xss512k", "-jar", "voj/judger/target/hvoj.judger.jar"]

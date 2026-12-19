@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -33,9 +33,9 @@ import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.judger.model.Language;
-import org.verwandlung.voj.judger.model.Submission;
-import org.verwandlung.voj.judger.util.FileSystemUtils;
+import org.verwandlung.hvoj.judger.model.Language;
+import org.verwandlung.hvoj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.util.FileSystemUtils;
 
 /**
  * Database-free unit tests for the preprocessor.

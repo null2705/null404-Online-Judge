@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.mapper;
+package org.verwandlung.hweb.mapper;
 
 import java.util.List;
 
@@ -26,9 +26,9 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.model.ContestSubmission;
-import org.verwandlung.voj.web.model.Submission;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.model.ContestSubmission;
+import org.verwandlung.hweb.model.Submission;
 
 /**
  * The test class for ContestSubmissionMapper.

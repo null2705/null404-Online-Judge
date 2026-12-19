@@ -9,19 +9,19 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="#{voj.contests.contests.title} + ' | ' + ${websiteName}">Contests</title>
+    <title th:text="#{hvoj.contests.contests.title} + ' | ' + ${websiteName}">Contests</title>
 </head>
 <body>
     <div layout:fragment="content">
         <section class="vw-pagehead">
-            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{voj.include.header.nav-contests}">~/contests</div>
-            <h1 th:text="#{voj.contests.contests.title}">Contests</h1>
-            <div class="sub" th:text="#{voj.contests.contests.subtitle}">ACM &amp; OI rounds · solve against the clock</div>
+            <div class="vw-eyebrow vw-eyebrow-path" th:text="'~/' + #{hvoj.include.header.nav-contests}">~/contests</div>
+            <h1 th:text="#{hvoj.contests.contests.title}">Contests</h1>
+            <div class="sub" th:text="#{hvoj.contests.contests.subtitle}">ACM &amp; OI rounds · solve against the clock</div>
         </section>
 
         <!-- LIVE & UPCOMING -->
         <section class="vw-section vw-section-narrow">
-            <div class="vw-section-label" th:text="'// ' + #{voj.contests.contests.live-upcoming}">// LIVE &amp; UPCOMING</div>
+            <div class="vw-section-label" th:text="'// ' + #{hvoj.contests.contests.live-upcoming}">// LIVE &amp; UPCOMING</div>
             <div class="vw-contest-list">
                 <a class="vw-contest-card" th:each="contest : ${liveContests}"
                    th:with="durMin=${(contest.endTime.time - contest.startTime.time) / 60000},
@@ -32,31 +32,31 @@
                         <span class="vw-ctitle" th:text="${contest.contestName}">Contest</span>
                         <div class="vw-header-spacer"></div>
                         <span class="vw-cstatus" th:classappend="${isReady} ? 'vw-cstatus-ready' : 'vw-cstatus-live'">
-                            <span class="dot"></span><span th:text="${isReady ? #messages.msg('voj.contests.contests.status-upcoming') : #messages.msg('voj.contests.contests.status-live')}">Live</span>
+                            <span class="dot"></span><span th:text="${isReady ? #messages.msg('hvoj.contests.contests.status-upcoming') : #messages.msg('hvoj.contests.contests.status-live')}">Live</span>
                         </span>
                     </div>
                     <div class="vw-cmeta">
                         <span>&#128197; <span th:text="${@dateFormatter.dateTimeLongMedium(contest.startTime, language)}" th:data-time="${contest.startTime?.time}" data-format="datetime">start</span> &rarr; <span th:text="${@dateFormatter.dateTimeLongMedium(contest.endTime, language)}" th:data-time="${contest.endTime?.time}" data-format="datetime">end</span></span>
                         <span>&#9201; <span th:text="|${durMin / 60}h ${#numbers.formatInteger(durMin % 60, 2)}m|">2h 00m</span></span>
-                        <span>&#128221; <span th:text="${problemCountOfContests.get(contest.contestId)}">0</span> <span th:text="#{voj.contests.contests.problems}">problems</span></span>
-                        <span>&#128101; <span th:text="${entrantsOfContests.get(contest.contestId)}">0</span> <span th:text="#{voj.contests.contests.entrants}">entrants</span></span>
+                        <span>&#128221; <span th:text="${problemCountOfContests.get(contest.contestId)}">0</span> <span th:text="#{hvoj.contests.contests.problems}">problems</span></span>
+                        <span>&#128101; <span th:text="${entrantsOfContests.get(contest.contestId)}">0</span> <span th:text="#{hvoj.contests.contests.entrants}">entrants</span></span>
                     </div>
                 </a>
-                <p class="vw-muted vw-card-empty" th:if="${liveContests == null or liveContests.isEmpty()}" th:text="#{voj.contests.contests.no-contests}">No live or upcoming contests.</p>
+                <p class="vw-muted vw-card-empty" th:if="${liveContests == null or liveContests.isEmpty()}" th:text="#{hvoj.contests.contests.no-contests}">No live or upcoming contests.</p>
             </div>
         </section>
 
         <!-- PAST CONTESTS -->
         <section class="vw-section vw-section-narrow vw-section-table">
-            <div class="vw-section-label" th:text="'// ' + #{voj.contests.contests.past-contests}">// PAST CONTESTS</div>
+            <div class="vw-section-label" th:text="'// ' + #{hvoj.contests.contests.past-contests}">// PAST CONTESTS</div>
             <div class="vw-tablewrap">
                 <div class="vw-table vw-table-contests">
                     <div class="vw-table-head">
-                        <div th:text="#{voj.contests.contests.col-type}">TYPE</div>
-                        <div th:text="#{voj.contests.contests.col-title}">Title</div>
-                        <div th:text="#{voj.contests.contests.col-window}">WINDOW</div>
-                        <div th:text="#{voj.contests.contests.col-entrants}">ENTRANTS</div>
-                        <div th:text="#{voj.contests.contests.col-problems}">PROBLEMS</div>
+                        <div th:text="#{hvoj.contests.contests.col-type}">TYPE</div>
+                        <div th:text="#{hvoj.contests.contests.col-title}">Title</div>
+                        <div th:text="#{hvoj.contests.contests.col-window}">WINDOW</div>
+                        <div th:text="#{hvoj.contests.contests.col-entrants}">ENTRANTS</div>
+                        <div th:text="#{hvoj.contests.contests.col-problems}">PROBLEMS</div>
                     </div>
                     <div id="past-contests-body">
                         <a class="vw-table-row" th:each="contest : ${pastContests}"
@@ -71,7 +71,7 @@
                     </div>
                 </div>
             </div>
-            <div th:replace="~{fragments/chrome :: loadmore('more-contests', #{voj.contests.contests.more-contests})}"></div>
+            <div th:replace="~{fragments/chrome :: loadmore('more-contests', #{hvoj.contests.contests.more-contests})}"></div>
         </section>
     </div>
 
@@ -80,7 +80,7 @@
         var loadedContests = [[${loadedContests}]];
 
         createLoadMore('#more-contests', {
-            doneText: [[#{voj.contests.contests.no-more-contests}]],
+            doneText: [[#{hvoj.contests.contests.no-more-contests}]],
             url: [[@{/contest/getContests.action}]],
             data: function() { return { 'startIndex': loadedContests }; },
             render: function(result) {

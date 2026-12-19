@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.BulletinBoardMessageMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.BulletinBoardMessageMapper">
     <!-- ResultMap -->
-    <resultMap id="BulletinBoardMessageResultMap" type="org.verwandlung.voj.web.model.BulletinBoardMessage">
+    <resultMap id="BulletinBoardMessageResultMap" type="org.verwandlung.hweb.model.BulletinBoardMessage">
         <id property="messageId" column="message_id" />
         <result property="messageAuthorId" column="message_author_id" />
         <result property="messageTitle" column="message_title" />
@@ -13,9 +13,9 @@
         <result property="status" column="message_status" />
         <result property="messageCreateTime" column="message_create_time" />
         <association property="messageAuthor"
-            javaType="org.verwandlung.voj.web.model.User"
+            javaType="org.verwandlung.hweb.model.User"
             column="message_author_id"
-            select="org.verwandlung.voj.web.mapper.UserMapper.getUserUsingUid" />
+            select="org.verwandlung.hweb.mapper.UserMapper.getUserUsingUid" />
     </resultMap>
 
     <!-- Methods -->
@@ -49,13 +49,13 @@
         WHERE message_id = #{messageId}
     </select>
     <insert id="createBulletinBoardMessage"
-            parameterType="org.verwandlung.voj.web.model.BulletinBoardMessage"
+            parameterType="org.verwandlung.hweb.model.BulletinBoardMessage"
             useGeneratedKeys="true" keyProperty="messageId">
         INSERT INTO voj_bulletin_board_messages(message_author_id, message_title, message_body, message_is_pinned, message_status, message_create_time)
         VALUES (#{messageAuthorId}, #{messageTitle}, #{messageBody}, #{pinned}, #{status}, #{messageCreateTime})
     </insert>
     <update id="updateBulletinBoardMessage"
-            parameterType="org.verwandlung.voj.web.model.BulletinBoardMessage">
+            parameterType="org.verwandlung.hweb.model.BulletinBoardMessage">
         UPDATE voj_bulletin_board_messages
         SET message_title = #{messageTitle}, message_body = #{messageBody}, message_is_pinned = #{pinned}, message_status = #{status}, message_create_time = #{messageCreateTime}
         WHERE message_id = #{messageId}

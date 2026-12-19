@@ -67,7 +67,7 @@
 	<build>
 		<plugins>
 			<!-- Expose the current git commit hash as ${git.commit.id.abbrev} so
-			     web/src/main/resources/voj.properties can derive build.version
+			     web/src/main/resources/hvoj.properties can derive build.version
 			     automatically (used as the static-asset cache-busting key),
 			     instead of it being maintained by hand. -->
 			<plugin>

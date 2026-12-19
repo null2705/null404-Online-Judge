@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.model;
+package org.verwandlung.hvoj.judger.model;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -32,12 +32,12 @@ public class UserTest {
   @Test
   public void testConstructorWithoutId() {
     UserGroup userGroup = new UserGroup(4, "judgers", "Judgers");
-    User user = new User("judger", "password", "judger@voj.org", userGroup);
+    User user = new User("judger", "password", "judger@hvoj.org", userGroup);
 
     Assertions.assertEquals(0, user.getUid());
     Assertions.assertEquals("judger", user.getUsername());
     Assertions.assertEquals("password", user.getPassword());
-    Assertions.assertEquals("judger@voj.org", user.getEmail());
+    Assertions.assertEquals("judger@hvoj.org", user.getEmail());
     Assertions.assertSame(userGroup, user.getUserGroup());
   }
 
@@ -48,7 +48,7 @@ public class UserTest {
   @Test
   public void testConstructorWithId() {
     UserGroup userGroup = new UserGroup(4, "judgers", "Judgers");
-    User user = new User(1, "judger", "password", "judger@voj.org", userGroup);
+    User user = new User(1, "judger", "password", "judger@hvoj.org", userGroup);
 
     Assertions.assertEquals(1, user.getUid());
     Assertions.assertEquals("judger", user.getUsername());
@@ -65,20 +65,20 @@ public class UserTest {
     user.setUid(2);
     user.setUsername("alice");
     user.setPassword("secret");
-    user.setEmail("alice@voj.org");
+    user.setEmail("alice@hvoj.org");
     user.setUserGroup(userGroup);
 
     Assertions.assertEquals(2, user.getUid());
     Assertions.assertEquals("alice", user.getUsername());
     Assertions.assertEquals("secret", user.getPassword());
-    Assertions.assertEquals("alice@voj.org", user.getEmail());
+    Assertions.assertEquals("alice@hvoj.org", user.getEmail());
     Assertions.assertSame(userGroup, user.getUserGroup());
   }
 
   /** Test case: tests toString. Expected result: a string containing the username. */
   @Test
   public void testToString() {
-    User user = new User("judger", "password", "judger@voj.org", null);
+    User user = new User("judger", "password", "judger@hvoj.org", null);
     Assertions.assertTrue(user.toString().contains("judger"));
   }
 }

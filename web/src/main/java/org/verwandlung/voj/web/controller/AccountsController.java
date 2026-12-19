@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.util.Date;
 import java.util.HashMap;
@@ -45,20 +45,20 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import org.springframework.web.servlet.view.RedirectView;
-import org.verwandlung.voj.web.config.SecurityConfig;
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.model.Language;
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.VojUserDetails;
-import org.verwandlung.voj.web.service.ContestService;
-import org.verwandlung.voj.web.service.LanguageService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.service.SubmissionService;
-import org.verwandlung.voj.web.service.TurnstileService;
-import org.verwandlung.voj.web.service.UserService;
-import org.verwandlung.voj.web.util.DateUtils;
-import org.verwandlung.voj.web.util.HttpSessionParser;
-import org.verwandlung.voj.web.util.LogSanitizer;
+import org.verwandlung.hweb.config.SecurityConfig;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.model.Language;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.VojUserDetails;
+import org.verwandlung.hweb.service.ContestService;
+import org.verwandlung.hweb.service.LanguageService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.service.SubmissionService;
+import org.verwandlung.hweb.service.TurnstileService;
+import org.verwandlung.hweb.service.UserService;
+import org.verwandlung.hweb.util.DateUtils;
+import org.verwandlung.hweb.util.HttpSessionParser;
+import org.verwandlung.hweb.util.LogSanitizer;
 
 /**
  * Handles users' login/registration requests.

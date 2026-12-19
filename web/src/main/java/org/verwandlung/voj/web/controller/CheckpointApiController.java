@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -37,9 +37,9 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import org.verwandlung.voj.web.mapper.CheckpointMapper;
-import org.verwandlung.voj.web.mapper.ProblemMapper;
-import org.verwandlung.voj.web.model.Checkpoint;
+import org.verwandlung.hweb.mapper.CheckpointMapper;
+import org.verwandlung.hweb.mapper.ProblemMapper;
+import org.verwandlung.hweb.model.Checkpoint;
 
 /**
  * Serves a problem's checkpoints (test data) to the judgers over HTTP.

@@ -40,7 +40,7 @@ jobs:
           build-args: VOJ_VERSION=${{ steps.version.outputs.version }}
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/voj.web:latest
+          tags: ${{ secrets.DOCKER_USERNAME }}/hweb:latest
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
 
@@ -52,6 +52,6 @@ jobs:
           build-args: VOJ_VERSION=${{ steps.version.outputs.version }}
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/voj.judger:latest
+          tags: ${{ secrets.DOCKER_USERNAME }}/hvoj.judger:latest
           cache-from: type=gha,scope=judger
           cache-to: type=gha,mode=max,scope=judger

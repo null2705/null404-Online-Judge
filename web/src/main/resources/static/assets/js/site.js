@@ -184,7 +184,7 @@ $(function() {
     if ( $targets.length === 0 ) { return; }
 
     var repo     = 'hzxie/voj',
-        cacheKey = 'voj.githubStars',
+        cacheKey = 'hvoj.githubStars',
         ttl      = 60 * 60 * 1000;
 
     var render = function(stars) { $targets.text(Number(stars).toLocaleString()); };

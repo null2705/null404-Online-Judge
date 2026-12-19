@@ -2,23 +2,23 @@
 <!DOCTYPE mapper
 		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="org.verwandlung.voj.web.mapper.DiscussionReplyMapper">
+<mapper namespace="org.verwandlung.hweb.mapper.DiscussionReplyMapper">
 	<!-- ResultMap -->
-	<resultMap id="DiscussionReplyResultMap" type="org.verwandlung.voj.web.model.DiscussionReply">
+	<resultMap id="DiscussionReplyResultMap" type="org.verwandlung.hweb.model.DiscussionReply">
 		<id property="discussionReplyId" column="discussion_reply_id" />
 		<result property="discussionThreadId" column="discussion_thread_id" />
 		<result property="discussionReplyCreateTime" column="discussion_reply_time" />
 		<result property="discussionReplyContent" column="discussion_reply_content" />
 		<result property="visible" column="discussion_reply_visible" />
 		<association property="discussionReplyCreator"
-			javaType="org.verwandlung.voj.web.model.User" 
+			javaType="org.verwandlung.hweb.model.User" 
 			column="discussion_reply_uid"
-			select="org.verwandlung.voj.web.mapper.UserMapper.getUserUsingUid" />
+			select="org.verwandlung.hweb.mapper.UserMapper.getUserUsingUid" />
 	</resultMap>
 
 	<!-- The summary of a reply used as the latest reply of a thread in the thread lists: only its
 	     identity and time, never its content (which the lists do not display). -->
-	<resultMap id="DiscussionReplySummaryResultMap" type="org.verwandlung.voj.web.model.DiscussionReply">
+	<resultMap id="DiscussionReplySummaryResultMap" type="org.verwandlung.hweb.model.DiscussionReply">
 		<id property="discussionReplyId" column="discussion_reply_id" />
 		<result property="discussionThreadId" column="discussion_thread_id" />
 		<result property="discussionReplyCreateTime" column="discussion_reply_time" />
@@ -72,7 +72,7 @@
 		WHERE discussion_thread_id = #{discussionThreadId}
 	</select>
 	<insert id="createDiscussionReply" 
-		parameterType="org.verwandlung.voj.web.model.DiscussionReply"
+		parameterType="org.verwandlung.hweb.model.DiscussionReply"
 		keyProperty="discussionReplyId" 
 		keyColumn="discussion_reply_id"
 		useGeneratedKeys="true">
@@ -80,7 +80,7 @@
 		VALUES (#{discussionThreadId}, #{discussionReplyCreator.uid}, COALESCE(#{discussionReplyCreateTime}, CURRENT_TIMESTAMP), #{discussionReplyContent})
 	</insert>
 	<update id="updateDiscussionReply"
-		parameterType="org.verwandlung.voj.web.model.DiscussionThread">
+		parameterType="org.verwandlung.hweb.model.DiscussionThread">
 		UPDATE voj_discussion_replies
 		SET discussion_thread_id = #{discussionThreadId}, discussion_reply_uid = #{discussionReplyCreator.uid}, discussion_reply_time = #{discussionReplyCreateTime}, discussion_reply_content = #{discussionReplyContent}
 		WHERE discussion_reply_id = #{discussionReplyId}

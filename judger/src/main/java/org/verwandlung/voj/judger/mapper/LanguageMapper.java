@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.mapper;
+package org.verwandlung.hvoj.judger.mapper;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ import org.apache.ibatis.annotations.ResultMap;
 import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
 
-import org.verwandlung.voj.judger.model.Language;
+import org.verwandlung.hvoj.judger.model.Language;
 
 /**
  * Language Data Access Object.

@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -36,10 +36,10 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import org.verwandlung.voj.web.model.User;
-import org.verwandlung.voj.web.model.UserGroup;
-import org.verwandlung.voj.web.service.SubmissionService;
-import org.verwandlung.voj.web.service.UserService;
+import org.verwandlung.hweb.model.User;
+import org.verwandlung.hweb.model.UserGroup;
+import org.verwandlung.hweb.service.SubmissionService;
+import org.verwandlung.hweb.service.UserService;
 
 /**
  * The test class for UserAdministrationController - the user-administration area.
@@ -162,8 +162,8 @@ public class UserAdministrationControllerTest {
   @Test
   public void testEditUserActionKeepsTheSessionOfAnAdministratorEditingThemselves() {
     User administrator = userWithGroup("administrators");
-    org.verwandlung.voj.web.model.VojUserDetails userDetails =
-        new org.verwandlung.voj.web.model.VojUserDetails(administrator);
+    org.verwandlung.hweb.model.VojUserDetails userDetails =
+        new org.verwandlung.hweb.model.VojUserDetails(administrator);
     org.springframework.security.core.context.SecurityContextHolder.getContext()
         .setAuthentication(
             org.springframework.security.authentication.UsernamePasswordAuthenticationToken
@@ -196,7 +196,7 @@ public class UserAdministrationControllerTest {
                         .SPRING_SECURITY_CONTEXT_KEY);
     Assertions.assertEquals(
         "{bcrypt}new-hash",
-        ((org.verwandlung.voj.web.model.VojUserDetails)
+        ((org.verwandlung.hweb.model.VojUserDetails)
                 storedContext.getAuthentication().getPrincipal())
             .getUser()
             .getPassword());

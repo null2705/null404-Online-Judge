@@ -2,11 +2,11 @@
 #
 # Build (or pull) and run the Verwandlung Online Judge Docker stack:
 #
-#   - voj.web    : MariaDB + ActiveMQ + the Spring Boot web app (embedded Tomcat)
-#   - voj.judger : the judging worker, reaching voj.web over a shared network
+#   - hweb    : MariaDB + ActiveMQ + the Spring Boot web app (embedded Tomcat)
+#   - hvoj.judger : the judging worker, reaching hweb over a shared network
 #
 # The images are generic: every deployment knob is read from a VOJ_* environment
-# variable at runtime (see voj.properties), so this script configures the stack
+# variable at runtime (see hvoj.properties), so this script configures the stack
 # with `docker run -e ...` — no rebuild needed to change a password, URL or token.
 #
 # Zero-config and non-interactive: any secret you do not provide through an
@@ -20,7 +20,7 @@
 #   VOJ_JUDGER_API_TOKEN=s3cr3t scripts/run-docker.sh          # pin a secret instead of generating it
 #
 # Overridable environment variables (defaults shown):
-#   WEB_IMAGE=zjhzxhz/voj.web
+#   WEB_IMAGE=zjhzxhz/hweb
 #   JUDGER_IMAGE=zjhzxhz/voj.judger
 #   WEB_PORT=8080
 #   NETWORK=voj
@@ -29,7 +29,7 @@
 #   VOJ_JUDGER_API_TOKEN            # shared web<->judger secret; generated if unset
 #   VOJ_JUDGER_USERNAME=judger      # the account the judger signs in as
 #   VOJ_JUDGER_PASSWORD             # its password (the web app sets it); generated if unset
-#   VOJ_JMS_BROKER_EMBEDDED=true    # host the broker inside voj.web (saves a JVM, ~150 MB+)
+#   VOJ_JMS_BROKER_EMBEDDED=true    # host the broker inside hweb (saves a JVM, ~150 MB+)
 #   VOJ_MAIL_HOST= / VOJ_MAIL_PORT=587 / VOJ_MAIL_USERNAME= / VOJ_MAIL_PASSWORD=   # empty host -> email disabled
 #   MYSQL_USER_PASS                 # bundled-DB password (build mode only); generated if unset
 #   VOJ_PULL=                       # set to 1 to pull + run published images instead of building
@@ -39,7 +39,7 @@ set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"
 
-WEB_IMAGE="${WEB_IMAGE:-zjhzxhz/voj.web}"
+WEB_IMAGE="${WEB_IMAGE:-zjhzxhz/hweb}"
 JUDGER_IMAGE="${JUDGER_IMAGE:-zjhzxhz/voj.judger}"
 WEB_PORT="${WEB_PORT:-8080}"
 NETWORK="${NETWORK:-voj}"
@@ -123,16 +123,16 @@ fi
 echo "==> Ensuring network '${NETWORK}' exists ..."
 docker network inspect "${NETWORK}" >/dev/null 2>&1 || docker network create "${NETWORK}" >/dev/null
 
-echo "==> Removing any previous voj.web / voj.judger containers ..."
-docker rm -f voj.web voj.judger >/dev/null 2>&1 || true
+echo "==> Removing any previous hweb / hvoj.judger containers ..."
+docker rm -f hweb hvoj.judger >/dev/null 2>&1 || true
 
-echo "==> Starting voj.web ..."
+echo "==> Starting hweb ..."
 # The named volume persists the database (problems, users, submissions and the
 # problem test data all live in MariaDB), so recreating the container after an
 # image update does not lose data. Docker seeds the empty volume from the image's
 # bundled database on the first start. Docker starts it again if it stops (e.g.
 # after a crash, or when the host reboots), as it does the judger.
-docker run -d --name voj.web --network "${NETWORK}" --restart unless-stopped \
+docker run -d --name hweb --network "${NETWORK}" --restart unless-stopped \
   -p "${WEB_PORT}:8080" \
   -v "${DB_VOLUME}:/var/lib/mariadb" \
   -e "VOJ_DB_PASSWORD=${MYSQL_USER_PASS}" \
@@ -147,10 +147,10 @@ docker run -d --name voj.web --network "${NETWORK}" --restart unless-stopped \
   -e "VOJ_MAIL_PASSWORD=${VOJ_MAIL_PASSWORD}" \
   "${WEB_IMAGE}" >/dev/null
 
-echo "==> Starting voj.judger ..."
+echo "==> Starting hvoj.judger ..."
 # A judger that runs into a fatal error (e.g. out of memory) exits for its
 # supervisor to start it again: here, Docker's restart policy.
-docker run -d --name voj.judger --network "${NETWORK}" --restart unless-stopped \
+docker run -d --name hvoj.judger --network "${NETWORK}" --restart unless-stopped \
   -e "VOJ_DB_PASSWORD=${MYSQL_USER_PASS}" \
   -e "VOJ_JUDGER_API_TOKEN=${VOJ_JUDGER_API_TOKEN}" \
   -e "VOJ_JUDGER_USERNAME=${VOJ_JUDGER_USERNAME}" \
@@ -163,7 +163,7 @@ docker run -d --name voj.judger --network "${NETWORK}" --restart unless-stopped 
 echo
 echo "==> Verwandlung Online Judge is starting up."
 echo "    Web UI: ${VOJ_BASE_URL}"
-echo "    (MariaDB + ActiveMQ run inside voj.web; first boot takes a short while.)"
+echo "    (MariaDB + ActiveMQ run inside hweb; first boot takes a short while.)"
 if [ "${#GENERATED[@]}" -gt 0 ]; then
   echo
   echo "    Generated secrets (store them somewhere safe):"
@@ -173,5 +173,5 @@ if [ "${#GENERATED[@]}" -gt 0 ]; then
 fi
 echo
 echo "    Data:  persisted in the '${DB_VOLUME}' volume (survives container removal)."
-echo "    Logs:  docker logs -f voj.web   |   docker logs -f voj.judger"
-echo "    Stop:  docker rm -f voj.web voj.judger   (keeps data; add 'docker volume rm ${DB_VOLUME}' to wipe)"
+echo "    Logs:  docker logs -f hweb   |   docker logs -f hvoj.judger"
+echo "    Stop:  docker rm -f hweb hvoj.judger   (keeps data; add 'docker volume rm ${DB_VOLUME}' to wipe)"

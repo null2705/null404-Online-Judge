@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.messenger;
+package org.verwandlung.hweb.messenger;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -29,7 +29,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import org.verwandlung.voj.web.service.SubmissionService;
+import org.verwandlung.hweb.service.SubmissionService;
 
 /**
  * The application event listener. Forwards the progress of the judgings, which every instance

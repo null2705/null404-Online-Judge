@@ -19,14 +19,14 @@ both on a shared user-defined network (`--link` is deprecated):
 docker network create voj
 
 # Web (MySQL + ActiveMQ + the Spring Boot web app all live here)
-docker run -d --name voj.web --network voj --restart unless-stopped -p 8080:8080 \
+docker run -d --name hweb --network voj --restart unless-stopped -p 8080:8080 \
   -e VOJ_JUDGER_API_TOKEN=your-shared-secret \
-  -e VOJ_JUDGER_PASSWORD=your-judger-password zjhzxhz/voj.web
+  -e VOJ_JUDGER_PASSWORD=your-judger-password zjhzxhz/hweb
 
-# Judger (resolves "voj.web" over the shared network; the token and the password
+# Judger (resolves "hweb" over the shared network; the token and the password
 # must match the web's). A judger that runs into a fatal error exits for Docker to
 # restart it.
-docker run -d --name voj.judger --network voj --restart unless-stopped \
+docker run -d --name hvoj.judger --network voj --restart unless-stopped \
   -e VOJ_JUDGER_API_TOKEN=your-shared-secret \
   -e VOJ_JUDGER_PASSWORD=your-judger-password zjhzxhz/voj.judger
 ```
@@ -34,11 +34,11 @@ docker run -d --name voj.judger --network voj --restart unless-stopped \
 The web UI is then available at <http://localhost:8080/voj>.
 
 On its first start the web container creates an administrator with a random
-password and prints it once: `docker logs voj.web`. If you leave out
+password and prints it once: `docker logs hweb`. If you leave out
 `VOJ_JUDGER_API_TOKEN` or `VOJ_JUDGER_PASSWORD`, it also generates it, prints it
 once and keeps it in the database volume (read them again with
-`docker exec voj.web cat /var/lib/mariadb/voj-judger-api-token` and
-`docker exec voj.web cat /var/lib/mariadb/voj-judger-password`); run the judgers
+`docker exec hweb cat /var/lib/mariadb/voj-judger-api-token` and
+`docker exec hweb cat /var/lib/mariadb/voj-judger-password`); run the judgers
 with those values. The token must have at least 16 characters, or the judgers
 cannot download test data. On every start the web container makes
 `VOJ_JUDGER_USERNAME` (`judger` by default) a judger account with the password,
@@ -96,9 +96,9 @@ The image is built from the [repository](https://github.com/hzxie/voj) with the
 **repo root** as the build context:
 
 ```bash
-git clone https://github.com/hzxie/voj.git
+git clone https://github.com/hzxie/hvoj.git
 cd voj
-docker build -t zjhzxhz/voj.web -f docker/web/Dockerfile .
+docker build -t zjhzxhz/hweb -f docker/web/Dockerfile .
 ```
 
 No credentials are baked in — configure the running container with `-e VOJ_*`

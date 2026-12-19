@@ -12,18 +12,18 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/main}" lang="en">
 <head>
-    <title th:text="#{voj.discussion.new-thread.title} + ' | ' + ${websiteName}">Start a new thread</title>
+    <title th:text="#{hvoj.discussion.new-thread.title} + ' | ' + ${websiteName}">Start a new thread</title>
 </head>
 <body>
     <div layout:fragment="content">
         <section class="vw-section vw-section-narrow">
-            <a class="vw-backlink" th:href="@{/discussion}" th:text="'← ~/' + #{voj.include.header.nav-discussion}">&larr; ~/discussion</a>
+            <a class="vw-backlink" th:href="@{/discussion}" th:text="'← ~/' + #{hvoj.include.header.nav-discussion}">&larr; ~/discussion</a>
 
             <div class="vw-thread-layout">
                 <!-- MAIN -->
                 <div class="vw-minw0">
-                    <div class="vw-eyebrow" th:text="'// ' + #{voj.discussion.new-thread.eyebrow}">// NEW THREAD</div>
-                    <h1 class="vw-thread-h1" th:text="#{voj.discussion.new-thread.title}">Start a new thread</h1>
+                    <div class="vw-eyebrow" th:text="'// ' + #{hvoj.discussion.new-thread.eyebrow}">// NEW THREAD</div>
+                    <h1 class="vw-thread-h1" th:text="#{hvoj.discussion.new-thread.title}">Start a new thread</h1>
 
                     <div class="vw-alert vw-alert-error alert-error hide" role="alert"></div>
 
@@ -31,19 +31,19 @@
                         <!-- TITLE -->
                         <div>
                             <label class="vw-composer-label" for="discussion-thread-title">
-                                <span><span class="sigil">$</span> <span th:text="#{voj.discussion.new-thread.thread-title}">title</span></span>
+                                <span><span class="sigil">$</span> <span th:text="#{hvoj.discussion.new-thread.thread-title}">title</span></span>
                                 <span class="vw-composer-count"><span id="title-count">0</span> / 128</span>
                             </label>
                             <input id="discussion-thread-title" class="vw-composer-title-input" type="text" maxlength="128"
-                                   th:placeholder="#{voj.discussion.new-thread.thread-title}" />
+                                   th:placeholder="#{hvoj.discussion.new-thread.thread-title}" />
                         </div>
 
                         <!-- CATEGORY -->
                         <div>
                             <label class="vw-composer-label">
-                                <span><span class="sigil">$</span> <span th:text="#{voj.discussion.new-thread.discussion-topic}">category</span></span>
+                                <span><span class="sigil">$</span> <span th:text="#{hvoj.discussion.new-thread.discussion-topic}">category</span></span>
                             </label>
-                            <div class="vw-composer-cats" id="discussion-topics" role="group" th:aria-label="#{voj.discussion.new-thread.discussion-topic}">
+                            <div class="vw-composer-cats" id="discussion-topics" role="group" th:aria-label="#{hvoj.discussion.new-thread.discussion-topic}">
                                 <button type="button" aria-pressed="false" th:each="discussionTopic : ${discussionTopics}"
                                       th:if="${relatedProblem != null or discussionTopic.discussionTopicSlug != 'solutions'}"
                                       class="vw-cat-chip"
@@ -57,10 +57,10 @@
                         <!-- RELATED PROBLEM -->
                         <div>
                             <label class="vw-composer-label" for="related-problem-input">
-                                <span><span class="sigil">$</span> <span th:text="#{voj.discussion.new-thread.related-problem}">link-problem</span>
-                                    <span class="opt" th:text="'— ' + #{voj.discussion.new-thread.optional}">— optional</span></span>
+                                <span><span class="sigil">$</span> <span th:text="#{hvoj.discussion.new-thread.related-problem}">link-problem</span>
+                                    <span class="opt" th:text="'— ' + #{hvoj.discussion.new-thread.optional}">— optional</span></span>
                             </label>
-                            <input id="related-problem-input" class="vw-composer-problem-input" type="text" inputmode="numeric" th:placeholder="#{voj.discussion.new-thread.related-problem-placeholder}"
+                            <input id="related-problem-input" class="vw-composer-problem-input" type="text" inputmode="numeric" th:placeholder="#{hvoj.discussion.new-thread.related-problem-placeholder}"
                                    th:value="${relatedProblem != null ? relatedProblem.problemId : ''}" />
                         </div>
 
@@ -69,15 +69,15 @@
                             <div class="markdown-editor">
                                 <textarea id="wmd-input" class="wmd-input"></textarea>
                             </div>
-                            <div class="vw-composer-count vw-mt-10"><span id="body-count">0</span> <span th:text="#{voj.discussion.new-thread.characters}">characters</span></div>
+                            <div class="vw-composer-count vw-mt-10"><span id="body-count">0</span> <span th:text="#{hvoj.discussion.new-thread.characters}">characters</span></div>
                         </div>
 
                         <!-- ACTIONS -->
                         <div class="vw-composer-actions">
-                            <a class="vw-composer-cancel" th:href="@{/discussion}" th:text="#{voj.discussion.new-thread.cancel}">Cancel</a>
+                            <a class="vw-composer-cancel" th:href="@{/discussion}" th:text="#{hvoj.discussion.new-thread.cancel}">Cancel</a>
                             <input type="hidden" id="csrf-token" th:value="${_csrf.token}" />
                             <button id="create-discussion-thread" type="button" class="vw-btn vw-btn-accent"
-                                    th:text="#{voj.discussion.new-thread.create-discussion}">Create Discussion</button>
+                                    th:text="#{hvoj.discussion.new-thread.create-discussion}">Create Discussion</button>
                         </div>
                     </div>
                 </div>
@@ -87,14 +87,14 @@
                     <!-- POSTING AS -->
                     <div class="vw-card" th:if="${myProfile != null}">
                         <div class="vw-card-body">
-                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{voj.discussion.new-thread.posting-as}">// POSTING AS</div>
+                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{hvoj.discussion.new-thread.posting-as}">// POSTING AS</div>
                             <div class="vw-postingas">
                                 <div class="vw-postingas-avatar" th:text="${#strings.toUpperCase(#strings.substring(myProfile.username,0,1))}">M</div>
                                 <div class="vw-minw0">
                                     <a class="vw-postingas-name" th:href="@{/accounts/user/{id}(id=${myProfile.uid})}" th:text="${myProfile.username}">user</a>
                                     <div class="vw-postingas-meta">
                                         <span th:text="${mySubmissionStats != null ? mySubmissionStats.get('acceptedSubmission') : 0}">0</span>
-                                        <span th:text="#{voj.discussion.new-thread.solved}">solved</span> &middot;
+                                        <span th:text="#{hvoj.discussion.new-thread.solved}">solved</span> &middot;
                                         <span th:text="${myProfile.userGroup.userGroupName}">member</span>
                                     </div>
                                 </div>
@@ -105,22 +105,22 @@
                     <!-- GUIDELINES -->
                     <div class="vw-card">
                         <div class="vw-card-body">
-                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{voj.discussion.new-thread.guidelines}">// GUIDELINES</div>
-                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{voj.discussion.new-thread.guideline-search}">Search first.</span></div>
-                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{voj.discussion.new-thread.guideline-context}">Include the failing test.</span></div>
-                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{voj.discussion.new-thread.guideline-code}">Paste code in blocks.</span></div>
-                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{voj.discussion.new-thread.guideline-kind}">Be kind.</span></div>
+                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{hvoj.discussion.new-thread.guidelines}">// GUIDELINES</div>
+                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{hvoj.discussion.new-thread.guideline-search}">Search first.</span></div>
+                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{hvoj.discussion.new-thread.guideline-context}">Include the failing test.</span></div>
+                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{hvoj.discussion.new-thread.guideline-code}">Paste code in blocks.</span></div>
+                            <div class="vw-guide"><span class="vw-guide-mark">&rsaquo;</span><span th:text="#{hvoj.discussion.new-thread.guideline-kind}">Be kind.</span></div>
                         </div>
                     </div>
 
                     <!-- FORMATTING -->
                     <div class="vw-card">
                         <div class="vw-card-body">
-                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{voj.discussion.new-thread.formatting}">// FORMATTING</div>
-                            <div class="vw-cheat"><code>**bold**</code><span th:text="#{voj.discussion.new-thread.fmt-bold}">bold</span></div>
-                            <div class="vw-cheat"><code>`code`</code><span th:text="#{voj.discussion.new-thread.fmt-inline}">inline</span></div>
-                            <div class="vw-cheat"><code>```</code><span th:text="#{voj.discussion.new-thread.fmt-codeblock}">code block</span></div>
-                            <div class="vw-cheat"><code>&gt; text</code><span th:text="#{voj.discussion.new-thread.fmt-quote}">quote</span></div>
+                            <div class="vw-eyebrow vw-side-label" th:text="'// ' + #{hvoj.discussion.new-thread.formatting}">// FORMATTING</div>
+                            <div class="vw-cheat"><code>**bold**</code><span th:text="#{hvoj.discussion.new-thread.fmt-bold}">bold</span></div>
+                            <div class="vw-cheat"><code>`code`</code><span th:text="#{hvoj.discussion.new-thread.fmt-inline}">inline</span></div>
+                            <div class="vw-cheat"><code>```</code><span th:text="#{hvoj.discussion.new-thread.fmt-codeblock}">code block</span></div>
+                            <div class="vw-cheat"><code>&gt; text</code><span th:text="#{hvoj.discussion.new-thread.fmt-quote}">quote</span></div>
                         </div>
                     </div>
                 </aside>
@@ -159,7 +159,7 @@
                 threadContent    = threadEditor ? threadEditor.value() : '',
                 csrfToken        = $('#csrf-token').val();
             $('.alert-error').addClass('hide');
-            $('#create-discussion-thread').attr('disabled', 'disabled').html([[#{voj.discussion.new-thread.please-wait}]]);
+            $('#create-discussion-thread').attr('disabled', 'disabled').html([[#{hvoj.discussion.new-thread.please-wait}]]);
             return createDiscussionThread(relatedProblemId, discussionTopic, threadTitle, threadContent, csrfToken);
         });
         function createDiscussionThread(relatedProblemId, discussionTopic, threadTitle, threadContent, csrfToken) {
@@ -179,18 +179,18 @@
                 window.location.href = [[@{/discussion/}]] + result['discussionThreadId'];
             } else {
                 var errorMessage = '';
-                if ( !result['isThreadCreatorExists'] ) { errorMessage += [[#{voj.discussion.new-thread.not-allow-to-create-discussion}]] + '<br>'; }
-                if ( !result['isDiscussionTopicExists'] ) { errorMessage += [[#{voj.discussion.new-thread.discussion-topic-invalid}]] + '<br>'; }
-                if ( !result['isRelatedProblemExists'] ) { errorMessage += [[#{voj.discussion.new-thread.related-problem-not-exists}]] + '<br>'; }
-                if ( result['isThreadTitleEmpty'] ) { errorMessage += [[#{voj.discussion.new-thread.discussion-thread-title-empty}]] + '<br>'; }
-                else if ( !result['isThreadTitleLegal'] ) { errorMessage += [[#{voj.discussion.new-thread.discussion-thread-title-too-long}]] + '<br>'; }
-                if ( result['isThreadContentEmpty'] ) { errorMessage += [[#{voj.discussion.new-thread.discussion-thread-content-empty}]] + '<br>'; }
-                else if ( result['isThreadContentLegal'] === false ) { errorMessage += [[#{voj.discussion.new-thread.discussion-thread-content-too-long}]] + '<br>'; }
-                if ( result['isPostDelayElapsed'] === false ) { errorMessage += [[#{voj.discussion.new-thread.post-delay-active}]].replace('{0}', [[${postDelayMinutes}]]) + '<br>'; }
+                if ( !result['isThreadCreatorExists'] ) { errorMessage += [[#{hvoj.discussion.new-thread.not-allow-to-create-discussion}]] + '<br>'; }
+                if ( !result['isDiscussionTopicExists'] ) { errorMessage += [[#{hvoj.discussion.new-thread.discussion-topic-invalid}]] + '<br>'; }
+                if ( !result['isRelatedProblemExists'] ) { errorMessage += [[#{hvoj.discussion.new-thread.related-problem-not-exists}]] + '<br>'; }
+                if ( result['isThreadTitleEmpty'] ) { errorMessage += [[#{hvoj.discussion.new-thread.discussion-thread-title-empty}]] + '<br>'; }
+                else if ( !result['isThreadTitleLegal'] ) { errorMessage += [[#{hvoj.discussion.new-thread.discussion-thread-title-too-long}]] + '<br>'; }
+                if ( result['isThreadContentEmpty'] ) { errorMessage += [[#{hvoj.discussion.new-thread.discussion-thread-content-empty}]] + '<br>'; }
+                else if ( result['isThreadContentLegal'] === false ) { errorMessage += [[#{hvoj.discussion.new-thread.discussion-thread-content-too-long}]] + '<br>'; }
+                if ( result['isPostDelayElapsed'] === false ) { errorMessage += [[#{hvoj.discussion.new-thread.post-delay-active}]].replace('{0}', [[${postDelayMinutes}]]) + '<br>'; }
                 $('.alert-error').html(errorMessage);
                 $('.alert-error').removeClass('hide');
             }
-            $('#create-discussion-thread').html([[#{voj.discussion.new-thread.create-discussion}]]);
+            $('#create-discussion-thread').html([[#{hvoj.discussion.new-thread.create-discussion}]]);
             $('#create-discussion-thread').removeAttr('disabled');
         }
     </script>

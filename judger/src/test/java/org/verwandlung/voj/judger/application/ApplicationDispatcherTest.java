@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.application;
+package org.verwandlung.hvoj.judger.application;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -50,15 +50,15 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.support.SQLStateSQLExceptionTranslator;
 
-import org.verwandlung.voj.judger.core.CheckpointResult;
-import org.verwandlung.voj.judger.core.CompileResult;
-import org.verwandlung.voj.judger.core.Superseded;
-import org.verwandlung.voj.judger.core.Verdict;
-import org.verwandlung.voj.judger.mapper.JudgeResultMapper;
-import org.verwandlung.voj.judger.mapper.SubmissionMapper;
-import org.verwandlung.voj.judger.messenger.MessageSender;
-import org.verwandlung.voj.judger.model.JudgeResult;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.core.CheckpointResult;
+import org.verwandlung.hvoj.judger.core.CompileResult;
+import org.verwandlung.hvoj.judger.core.Superseded;
+import org.verwandlung.hvoj.judger.core.Verdict;
+import org.verwandlung.hvoj.judger.mapper.JudgeResultMapper;
+import org.verwandlung.hvoj.judger.mapper.SubmissionMapper;
+import org.verwandlung.hvoj.judger.messenger.MessageSender;
+import org.verwandlung.hvoj.judger.model.JudgeResult;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * Test class for ApplicationDispatcher.

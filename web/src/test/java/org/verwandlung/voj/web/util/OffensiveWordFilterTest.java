@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.util;
+package org.verwandlung.hweb.util;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
@@ -29,8 +29,8 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.OffensiveWordMapper;
-import org.verwandlung.voj.web.service.OptionService;
+import org.verwandlung.hweb.mapper.OffensiveWordMapper;
+import org.verwandlung.hweb.service.OptionService;
 
 /**
  * The test class for SensitiveWordFilter.

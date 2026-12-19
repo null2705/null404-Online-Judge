@@ -18,7 +18,7 @@
 #   scripts/build-docker.sh judger     # build only the judger image
 #
 # Overridable via environment variables (defaults shown):
-#   WEB_IMAGE=zjhzxhz/voj.web
+#   WEB_IMAGE=zjhzxhz/hweb
 #   JUDGER_IMAGE=zjhzxhz/voj.judger
 #   MYSQL_USER_PASS=voj                # bundled demo DB password (web image only)
 #
@@ -27,7 +27,7 @@ set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"
 
-WEB_IMAGE="${WEB_IMAGE:-zjhzxhz/voj.web}"
+WEB_IMAGE="${WEB_IMAGE:-zjhzxhz/hweb}"
 JUDGER_IMAGE="${JUDGER_IMAGE:-zjhzxhz/voj.judger}"
 MYSQL_USER_PASS="${MYSQL_USER_PASS:-voj}"
 TARGET="${1:-all}"

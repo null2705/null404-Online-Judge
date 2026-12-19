@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.mapper;
+package org.verwandlung.hweb.mapper;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ import org.apache.ibatis.annotations.Param;
 
 /**
  * The offensive word Data Access Object. The offensive words form the dictionary used to build the
- * {@link org.verwandlung.voj.web.util.OffensiveWordFilter} DFA; they are usually imported in bulk
+ * {@link org.verwandlung.hweb.util.OffensiveWordFilter} DFA; they are usually imported in bulk
  * from external word lists rather than maintained by hand.
  *
  * @author Haozhe Xie

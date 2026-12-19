@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -56,9 +56,9 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 
-import org.verwandlung.voj.judger.application.ApplicationDispatcher;
-import org.verwandlung.voj.judger.model.Problem;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.application.ApplicationDispatcher;
+import org.verwandlung.hvoj.judger.model.Problem;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * Test class for the judger Dispatcher: the judging queue, with the judgings mocked.

@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.mapper;
+package org.verwandlung.hvoj.judger.mapper;
 
 import java.util.List;
 
@@ -26,9 +26,9 @@ import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
-import org.verwandlung.voj.judger.model.Language;
-import org.verwandlung.voj.judger.model.Problem;
-import org.verwandlung.voj.judger.model.Submission;
+import org.verwandlung.hvoj.judger.model.Language;
+import org.verwandlung.hvoj.judger.model.Problem;
+import org.verwandlung.hvoj.judger.model.Submission;
 
 /**
  * Submission Data Access Object.
@@ -57,13 +57,13 @@ public interface SubmissionMapper {
         property = "problem",
         column = "problem_id",
         javaType = Problem.class,
-        one = @One(select = "org.verwandlung.voj.judger.mapper.ProblemMapper.getProblem")),
+        one = @One(select = "org.verwandlung.hvoj.judger.mapper.ProblemMapper.getProblem")),
     @Result(property = "uid", column = "uid"),
     @Result(
         property = "language",
         column = "language_id",
         javaType = Language.class,
-        one = @One(select = "org.verwandlung.voj.judger.mapper.LanguageMapper.getLanguageUsingId")),
+        one = @One(select = "org.verwandlung.hvoj.judger.mapper.LanguageMapper.getLanguageUsingId")),
     @Result(property = "submitTime", column = "submission_submit_time"),
     @Result(property = "executeTime", column = "submission_execute_time"),
     @Result(property = "failedJudgings", column = "submission_judge_attempts"),

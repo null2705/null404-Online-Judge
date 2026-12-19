@@ -24,7 +24,7 @@
 </head>
 <body>
     <button th:fragment="theme-toggle(cls)" type="button" th:class="${cls}" data-vw="theme-toggle" aria-pressed="true"
-            th:aria-label="#{voj.include.header.dark-theme}" th:title="#{voj.include.header.dark-theme}">
+            th:aria-label="#{hvoj.include.header.dark-theme}" th:title="#{hvoj.include.header.dark-theme}">
         <span class="moon" aria-hidden="true">&#9790;</span><span class="sun" aria-hidden="true">&#9728;</span><span class="knob"></span>
     </button>
 
@@ -32,30 +32,30 @@
         <form method="dialog">
             <p id="vw-dialog-message" class="vw-dialog-message"></p>
             <div class="vw-dialog-actions">
-                <button type="submit" value="cancel" class="vw-btn vw-btn-ghost vw-btn-sm" th:text="#{voj.include.dialog.cancel}">Cancel</button>
-                <button type="submit" value="ok" class="vw-btn vw-btn-accent vw-btn-sm" th:text="#{voj.include.dialog.ok}">OK</button>
+                <button type="submit" value="cancel" class="vw-btn vw-btn-ghost vw-btn-sm" th:text="#{hvoj.include.dialog.cancel}">Cancel</button>
+                <button type="submit" value="ok" class="vw-btn vw-btn-accent vw-btn-sm" th:text="#{hvoj.include.dialog.ok}">OK</button>
             </div>
         </form>
     </dialog>
 
     <div th:fragment="loadmore(id, label)" th:id="${id}" class="vw-loadmore">
         <p class="availble"><button type="button" class="vw-loadmore-btn" th:text="${label}">More...</button></p>
-        <span class="vw-spinner hide" role="status" th:aria-label="#{voj.include.loading}"></span>
-        <div class="vw-loadmore-error" role="alert" th:data-message="#{voj.include.load-more-failed}"></div>
+        <span class="vw-spinner hide" role="status" th:aria-label="#{hvoj.include.loading}"></span>
+        <div class="vw-loadmore-error" role="alert" th:data-message="#{hvoj.include.load-more-failed}"></div>
     </div>
 
     <script th:fragment="client-messages" type="text/javascript" th:inline="javascript">
         window.vojMessages = {
-            'markdown.bold':          [[#{voj.include.markdown.bold}]],
-            'markdown.italic':        [[#{voj.include.markdown.italic}]],
-            'markdown.heading':       [[#{voj.include.markdown.heading}]],
-            'markdown.quote':         [[#{voj.include.markdown.quote}]],
-            'markdown.list':          [[#{voj.include.markdown.list}]],
-            'markdown.numbered-list': [[#{voj.include.markdown.numbered-list}]],
-            'markdown.code':          [[#{voj.include.markdown.code}]],
-            'markdown.link':          [[#{voj.include.markdown.link}]],
-            'markdown.write':         [[#{voj.include.markdown.write}]],
-            'markdown.preview':       [[#{voj.include.markdown.preview}]]
+            'markdown.bold':          [[#{hvoj.include.markdown.bold}]],
+            'markdown.italic':        [[#{hvoj.include.markdown.italic}]],
+            'markdown.heading':       [[#{hvoj.include.markdown.heading}]],
+            'markdown.quote':         [[#{hvoj.include.markdown.quote}]],
+            'markdown.list':          [[#{hvoj.include.markdown.list}]],
+            'markdown.numbered-list': [[#{hvoj.include.markdown.numbered-list}]],
+            'markdown.code':          [[#{hvoj.include.markdown.code}]],
+            'markdown.link':          [[#{hvoj.include.markdown.link}]],
+            'markdown.write':         [[#{hvoj.include.markdown.write}]],
+            'markdown.preview':       [[#{hvoj.include.markdown.preview}]]
         };
     </script>
 </body>

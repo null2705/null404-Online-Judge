@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.util.List;
 import java.util.Map;
@@ -27,11 +27,11 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.UserMapper;
-import org.verwandlung.voj.web.model.DiscussionReply;
-import org.verwandlung.voj.web.model.DiscussionThread;
-import org.verwandlung.voj.web.model.DiscussionTopic;
-import org.verwandlung.voj.web.model.User;
+import org.verwandlung.hweb.mapper.UserMapper;
+import org.verwandlung.hweb.model.DiscussionReply;
+import org.verwandlung.hweb.model.DiscussionThread;
+import org.verwandlung.hweb.model.DiscussionTopic;
+import org.verwandlung.hweb.model.User;
 
 /**
  * The test class for DiscussionService.

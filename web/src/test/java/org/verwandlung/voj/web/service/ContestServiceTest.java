@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.service;
+package org.verwandlung.hweb.service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,15 +35,15 @@ import org.springframework.test.util.AopTestUtils;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.annotation.Transactional;
 
-import org.verwandlung.voj.web.mapper.ContestContestantMapper;
-import org.verwandlung.voj.web.mapper.ContestMapper;
-import org.verwandlung.voj.web.model.Contest;
-import org.verwandlung.voj.web.model.ContestContestant;
-import org.verwandlung.voj.web.model.ContestSubmission;
-import org.verwandlung.voj.web.model.Problem;
-import org.verwandlung.voj.web.model.PublicationStatus;
-import org.verwandlung.voj.web.model.Submission;
-import org.verwandlung.voj.web.model.User;
+import org.verwandlung.hweb.mapper.ContestContestantMapper;
+import org.verwandlung.hweb.mapper.ContestMapper;
+import org.verwandlung.hweb.model.Contest;
+import org.verwandlung.hweb.model.ContestContestant;
+import org.verwandlung.hweb.model.ContestSubmission;
+import org.verwandlung.hweb.model.Problem;
+import org.verwandlung.hweb.model.PublicationStatus;
+import org.verwandlung.hweb.model.Submission;
+import org.verwandlung.hweb.model.User;
 
 /**
  * The test class for ContestService.
@@ -452,7 +452,7 @@ public class ContestServiceTest {
 
     User administrator = userWithUid(1000);
     administrator.setUserGroup(
-        new org.verwandlung.voj.web.model.UserGroup(8, "administrators", "Administrators"));
+        new org.verwandlung.hweb.model.UserGroup(8, "administrators", "Administrators"));
     leaderBoard = contestService.getLeaderBoardForAcm(FIXTURE_CONTEST_ID, administrator);
     Assertions.assertNull(leaderBoard.get("frozenAt"));
     contestants = (List<ContestContestant>) leaderBoard.get("contestants");
@@ -909,7 +909,7 @@ public class ContestServiceTest {
   private User administrator() {
     User administrator = userWithUid(1);
     administrator.setUserGroup(
-        new org.verwandlung.voj.web.model.UserGroup(8, "administrators", "Administrators"));
+        new org.verwandlung.hweb.model.UserGroup(8, "administrators", "Administrators"));
     return administrator;
   }
 
@@ -970,7 +970,7 @@ public class ContestServiceTest {
   public void testIsContestProblemsViewable() {
     User administrator = userWithUid(1001);
     administrator.setUserGroup(
-        new org.verwandlung.voj.web.model.UserGroup(8, "administrators", "Administrators"));
+        new org.verwandlung.hweb.model.UserGroup(8, "administrators", "Administrators"));
 
     // Contest #3 has not started; user 1000 attends it.
     publishContest(3);
@@ -1162,14 +1162,14 @@ public class ContestServiceTest {
   @Autowired private ContestMapper contestMapper;
 
   /** The ContestContestantMapper object, used to check the raw leaderboard query results. */
-  @Autowired private org.verwandlung.voj.web.mapper.ContestContestantMapper contestContestantMapper;
+  @Autowired private org.verwandlung.hweb.mapper.ContestContestantMapper contestContestantMapper;
 
   /** The SubmissionService object, used to read back contest submissions. */
   @Autowired private SubmissionService submissionService;
 
   /** The ContestSubmissionMapper object, used to check the stored contest records. */
   @Autowired
-  private org.verwandlung.voj.web.mapper.ContestSubmissionMapper contestSubmissionMapper;
+  private org.verwandlung.hweb.mapper.ContestSubmissionMapper contestSubmissionMapper;
 
   /** The DataSource of the test database, used to insert leaderboard fixtures. */
   @Autowired private javax.sql.DataSource dataSource;

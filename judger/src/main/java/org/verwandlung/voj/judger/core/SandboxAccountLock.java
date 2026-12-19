@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.judger.core;
+package org.verwandlung.hvoj.judger.core;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,8 +28,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import org.verwandlung.voj.judger.util.ExclusiveFileLock;
-import org.verwandlung.voj.judger.util.FileSystemUtils;
+import org.verwandlung.hvoj.judger.util.ExclusiveFileLock;
+import org.verwandlung.hvoj.judger.util.FileSystemUtils;
 
 /**
  * Makes sure no two judgers on a host run their submissions as the same sandbox account.

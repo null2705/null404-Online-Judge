@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.verwandlung.voj.web.controller;
+package org.verwandlung.hweb.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,16 +26,16 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
-import org.verwandlung.voj.web.exception.ResourceNotFoundException;
-import org.verwandlung.voj.web.model.*;
-import org.verwandlung.voj.web.service.DiscussionService;
-import org.verwandlung.voj.web.service.OptionService;
-import org.verwandlung.voj.web.service.ProblemService;
-import org.verwandlung.voj.web.service.SubmissionService;
-import org.verwandlung.voj.web.util.HttpSessionParser;
-import org.verwandlung.voj.web.util.LogSanitizer;
-import org.verwandlung.voj.web.util.SeoUtils;
-import org.verwandlung.voj.web.util.Pagination;
+import org.verwandlung.hweb.exception.ResourceNotFoundException;
+import org.verwandlung.hweb.model.*;
+import org.verwandlung.hweb.service.DiscussionService;
+import org.verwandlung.hweb.service.OptionService;
+import org.verwandlung.hweb.service.ProblemService;
+import org.verwandlung.hweb.service.SubmissionService;
+import org.verwandlung.hweb.util.HttpSessionParser;
+import org.verwandlung.hweb.util.LogSanitizer;
+import org.verwandlung.hweb.util.SeoUtils;
+import org.verwandlung.hweb.util.Pagination;
 
 import java.util.HashMap;
 import java.util.List;

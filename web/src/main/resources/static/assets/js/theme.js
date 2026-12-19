@@ -1,5 +1,5 @@
 /*!
- * Verwandlung Online Judge - UI chrome behaviour (vanilla JS, no jQuery).
+ * HÙNG VƯƠNG ONLINE JUDGE - UI chrome behaviour (vanilla JS, no jQuery).
  *
  *  - Theme: dark/light toggle. With nothing stored the page follows the system
  *    colour scheme (and keeps following it live); toggling stores an override only

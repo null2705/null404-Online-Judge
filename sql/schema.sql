@@ -1,5 +1,5 @@
 -- Verwandlung Online Judge - database schema (DDL only).
--- Split out of the legacy voj.sql. Reference rows live in seed.sql,
+-- Split out of the legacy hvoj.sql. Reference rows live in seed.sql,
 -- sample content in demo.sql, and test fixtures in test-data.sql.
 SET NAMES utf8mb4;
 SET SQL_MODE = "STRICT_TRANS_TABLES";
